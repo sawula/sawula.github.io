@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="2w-web-1128-2035">
+<meta name="build" content="2x-web-1128-2044">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -116,6 +116,7 @@
   .h { position:absolute; width:12px; height:12px; background:#fff; border:2px solid var(--accent); border-radius:3px; z-index:6; pointer-events:auto; transform:translate(-50%,-50%) scale(var(--ik,1)); }
   .h.nw { left:0; top:0; cursor:nwse-resize; } .h.se { left:100%; top:100%; cursor:nwse-resize; }
   .h.ne { left:100%; top:0; cursor:nesw-resize; } .h.sw { left:0; top:100%; cursor:nesw-resize; }
+  .h.menu { left:100%; top:0; width:28px; height:20px; line-height:13px; text-align:center; font-style:normal; font-weight:700; font-size:14px; color:var(--accent); border-radius:6px; cursor:pointer; transform:translate(calc(-50% - 28px * var(--ik,1)), -50%) scale(var(--ik,1)); }
   .h.link { left:100%; top:50%; width:18px; height:18px; border-radius:50%; background:var(--accent); color:#fff; font-size:12px; line-height:14px; text-align:center; cursor:crosshair; transform:translate(calc(-50% + 18px * var(--ik,1)), -50%) scale(var(--ik,1)); }
   #zoomctl { position:absolute; left:10px; bottom:10px; display:flex; gap:4px; align-items:center; background:#fffc; border:1px solid var(--line); border-radius:10px; padding:3px; z-index:20; }
   #zoomctl span { min-width:42px; text-align:center; color:var(--muted); font-size:12.5px; }
@@ -617,7 +618,8 @@
     if (typeof positionBar === 'function') positionBar();
   }
   const isSel = it => state.sel && state.sel.kind !== 'link' && state.sel.id === it.id;
-  function handles(it){
+  function handles(it){ return '<i class="h menu" data-h="menu" title="Box menu (or right-click the box)">⋯</i>' + gripsOf(it); }
+  function gripsOf(it){
     const LK = '<i class="h link" data-h="link" title="Drag to another box to draw an arrow">→</i>';
     if (it.kind === 'frame') return it.collapsed ? LK : '<i class="h nw" data-h="nw"></i><i class="h ne" data-h="ne"></i><i class="h sw" data-h="sw"></i><i class="h se" data-h="se"></i>' + LK;
     if (it.collapsed) return '<i class="h link" data-h="link" title="Drag to another card to draw an arrow">→</i>';
@@ -730,8 +732,10 @@
     const k = Math.max(1, Math.min(Math.max(state.v.k, 1.6), (r.width - 60) / b.w));
     const x = b.w * k <= r.width - 40 ? (r.width - b.w * k) / 2 : 20;
     const y = Math.max(Math.min(90, r.height / 5), (r.height - b.h * k) / 2);
-    state.v = { k, x:x - b.x * k, y:y - b.y * k }; applyView();
+    state.v = { k, x:x - b.x * k, y:y - b.y * k }; applyView(); state.zoomT = Date.now();
   }
+  // The second click of a double-click arrives after the view has moved: ignore it, so typing stays open.
+  ['pointerdown', 'dblclick'].forEach(n => $('cv').addEventListener(n, e => { if (Date.now() - (state.zoomT || 0) < 450 && !e.target.closest('#zoomctl, #bar')){ e.preventDefault(); e.stopImmediatePropagation(); } }, true));
   // While typing, a growing box must not run off the bottom of the window.
   function keepInView(el){
     const over = el.getBoundingClientRect().bottom - (rectOf().bottom - 24);
@@ -741,8 +745,9 @@
   // ----- pointer interactions -----
   let drag = null;
   cv.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || e.target.closest('#zoomctl, #addbar, #bar, #empty button')) return;
+    if (e.button !== 0 || e.ctrlKey || e.target.closest('#zoomctl, #addbar, #bar, #empty button')) return;   // Control-click is a right-click on a Mac
     const t = e.target, hEl = t.closest('[data-h]'), lk = t.closest('[data-lk]'), itEl = t.closest('[data-id]');
+    if (hEl && itEl && hEl.dataset.h === 'menu'){ e.preventDefault(); showMenu(itEl.dataset.id, !state.barOn); return; }
     if (t.isContentEditable || t.tagName === 'TEXTAREA') return;
     if (t.closest('[data-toggle]') && itEl){ toggleFrame(itEl.dataset.id); return; }
     if (t.closest('[data-det]') && itEl){ e.preventDefault(); openDetMenu(itEl.dataset.id, t.closest('[data-det]')); return; }
@@ -803,7 +808,7 @@
     cv.classList.remove('panning'); cv.style.cursor = '';
     if (dr.kind === 'pan'){ if (!dr.moved) select(null); return; }
     if (dr.kind === 'move' && !dr.moved){
-      state.barOn = true; inspector();   // the bar opens only on a deliberate click, never after a drag, a toggle or a menu move
+      state.barOn = false; inspector();   // a click only selects: the menu opens from its button or a right-click
       const now = Date.now(), twice = !dr.it.collapsed && state.lastTap && state.lastTap.id === dr.it.id && now - state.lastTap.t < 450;
       state.lastTap = { id:dr.it.id, t:now };
       if (dr.body){ state.lastTap = null; startBody(dr.it.id); return; }
@@ -824,6 +829,18 @@
     }
   }
   cv.addEventListener('pointerup', endDrag);
+  function showMenu(id, on){
+    const it = byId(id); if (!it) return;
+    if (!isSel(it)) select({ kind:it.kind, id });
+    state.barOn = on; inspector();
+  }
+  cv.addEventListener('contextmenu', e => {
+    const t = e.target;
+    if (t.isContentEditable || t.tagName === 'TEXTAREA' || t.closest('#zoomctl, #addbar, #bar')) return;
+    const lk = t.closest('[data-lk]'), itEl = t.closest('[data-id]');
+    if (lk){ e.preventDefault(); select({ kind:'link', key:lk.dataset.lk }); state.barOn = true; inspector(); }
+    else if (itEl){ e.preventDefault(); showMenu(itEl.dataset.id, true); }
+  });
   cv.addEventListener('pointercancel', endDrag);
   cv.addEventListener('dblclick', e => {
     const itEl = e.target.closest('[data-id]');
@@ -866,6 +883,7 @@
   function startBody(id){
     const it = byId(id), el = els.get(id); if (!it || !el) return;
     const box = el.querySelector(it.kind === 'card' ? '.bd' : '.ftxt'); if (!box || box.querySelector('textarea')) return;
+    state.barOn = false; inspector();
     const before = snap(), ta = document.createElement('textarea'); ta.value = it.text || ''; ta.rows = 1;
     box.textContent = ''; box.classList.remove('empty'); box.appendChild(ta);
     const grow = () => { if (it.kind !== 'card') return; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
@@ -878,6 +896,7 @@
   // Rename a box in place: edit its title where it sits on the canvas.
   function startInline(id){
     const el = els.get(id), t = el && el.querySelector('.ttl'); if (!t || t.isContentEditable) return;
+    state.barOn = false; $('bar').hidden = true;
     t.contentEditable = 'true'; t.spellcheck = false; const q0 = byId(id); if (q0) zoomToWrite(q0); t.focus({ preventScroll:true });
     const rg = document.createRange(); rg.selectNodeContents(t); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg);
     let done = false;
