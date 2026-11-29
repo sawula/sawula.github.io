@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="2u-web-1128-1618">
+<meta name="build" content="2v-web-1128-1927">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -722,6 +722,20 @@
   $('zi').onclick = () => { const r = rectOf(); zoomAt(1.25, r.width / 2, r.height / 2); };
   $('zo').onclick = () => { const r = rectOf(); zoomAt(0.8, r.width / 2, r.height / 2); };
   $('fit').onclick = fit;
+  // When writing starts, bring that box up close; Fit goes back. A box with boxes inside: only its title and text count.
+  function zoomToWrite(it){
+    const r = rectOf(), b = vr(it); if (!r.width || !r.height) return;
+    if (it.kind === 'frame' && !it.collapsed) b.h = Math.min(b.h, 44 + (it.th || 0) + 40);
+    const k = Math.max(1, Math.min(Math.max(state.v.k, 1.6), (r.width - 60) / b.w));
+    const x = b.w * k <= r.width - 40 ? (r.width - b.w * k) / 2 : 20;
+    const y = Math.max(Math.min(90, r.height / 5), (r.height - b.h * k) / 2);
+    state.v = { k, x:x - b.x * k, y:y - b.y * k }; applyView();
+  }
+  // While typing, a growing box must not run off the bottom of the window.
+  function keepInView(el){
+    const over = el.getBoundingClientRect().bottom - (rectOf().bottom - 24);
+    if (over > 0){ state.v.y -= over; applyView(); }
+  }
 
   // ----- pointer interactions -----
   let drag = null;
@@ -854,16 +868,16 @@
     const before = snap(), ta = document.createElement('textarea'); ta.value = it.text || ''; ta.rows = 1;
     box.textContent = ''; box.classList.remove('empty'); box.appendChild(ta);
     const grow = () => { if (it.kind !== 'card') return; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
-    grow(); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    grow(); zoomToWrite(it); ta.focus({ preventScroll:true }); ta.setSelectionRange(ta.value.length, ta.value.length); keepInView(ta);
     let done = false;
-    ta.addEventListener('input', () => { it.text = ta.value; grow(); if (it.kind === 'card') fitCard(it, true); else { syncTh(it); box.style.height = (it.th - 4) + 'px'; const d = deck(); d.items.forEach(o => { const e2 = els.get(o.id); if (e2) place(o, e2); }); renderLinks(); } save(); });
+    ta.addEventListener('input', () => { it.text = ta.value; grow(); if (it.kind === 'card') fitCard(it, true); else { syncTh(it); box.style.height = (it.th - 4) + 'px'; const d = deck(); d.items.forEach(o => { const e2 = els.get(o.id); if (e2) place(o, e2); }); renderLinks(); } keepInView(ta); save(); });
     ta.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape'){ e.preventDefault(); ta.blur(); } });
     ta.addEventListener('blur', () => { if (done) return; done = true; if (it.kind === 'frame') syncTh(it); if (snap() !== before) pushHist(before); save(); renderAll(); });
   }
   // Rename a box in place: edit its title where it sits on the canvas.
   function startInline(id){
     const el = els.get(id), t = el && el.querySelector('.ttl'); if (!t || t.isContentEditable) return;
-    t.contentEditable = 'true'; t.spellcheck = false; t.focus();
+    t.contentEditable = 'true'; t.spellcheck = false; const q0 = byId(id); if (q0) zoomToWrite(q0); t.focus({ preventScroll:true });
     const rg = document.createRange(); rg.selectNodeContents(t); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg);
     let done = false;
     const finish = (ok, next) => {
@@ -1176,6 +1190,7 @@
         '<div class="r"><select id="f-label" title="Label"><option value="">No label</option>' + LABELS.map(x => '<option value="' + x[0] + '"' + (x[0].toLowerCase() === (it.label || '').toLowerCase() ? ' selected' : '') + '>' + x[2] + ' ' + x[0] + '</option>').join('') +
           ((it.label && !LABELS.some(x => x[0].toLowerCase() === it.label.toLowerCase())) ? '<option value="' + esc(it.label) + '" selected>' + esc(it.label) + '</option>' : '') + '</select>' +
         '<input type="number" min="1" id="f-step" placeholder="Step" title="Step number (optional)" value="' + (it.step || '') + '"></div>') +
+      (isDet ? '' : '<div class="r"><button class="btn" id="code" title="Copy for AI: add a cell for this box to your notebook">Code this box</button></div>') +
       '<div class="r">' + (isDet ? '' : '<button class="btn" id="inside" title="Add a new box inside this one">+ Inside</button>') + (isF || isDet ? '' : '<button class="btn" id="dup">Duplicate</button>') +
       '<button class="btn danger" id="del">Delete</button>' +
       (isDet ? '' : '<button class="btn" id="more">More ▾</button>') + '</div>' +
@@ -1190,6 +1205,7 @@
       bind('f-step', v => { const n = parseInt(v, 10), c = cur(); if (n > 0) c.step = n; else delete c.step; });
       $('more').onclick = () => { $('morebox').hidden = !$('morebox').hidden; };
       $('inside').onclick = () => addIn(s.id, false);
+      $('code').onclick = codeBox;
       if ($('qs')) $('qs').onclick = () => openDetMenu(s.id, $('qs'));
       $('f-par').onchange = e => moveInto(cur(), e.target.value === '__top' ? '' : e.target.value);
       $('wrap').onclick = () => wrapInFrame(cur());
@@ -1278,7 +1294,13 @@
   $('vars').addEventListener('input', e => { const v = e.target.value.trim(); if (state.ix >= 0){ if (v) deck().vars = v; else delete deck().vars; save(); } fresh(); }); $('lay').onchange = fresh; $('ct').onchange = fresh;
   $('hdr').onchange = () => { if ($('hdr').checked) $('lay').checked = true; fresh(); };
   $('copy').onclick = () => { if (!outEdited) $('out').value = exportText(); $('out').select(); copyOut($('out').value, $('status'), $('out')); };
-  $('toAI').onclick = () => { outEdited = false; openDlg('ai'); $('out').value = exportText(); $('out').select(); copyOut($('out').value, $('status'), $('out')); };
+  let fromBox = false;
+  const setMode = v => { $('mode').value = v; $('mode').onchange(); };
+  function codeBox(){
+    fromBox = true; openDlg('ai'); setMode('cell');
+    $('out').select(); copyOut($('out').value, $('status'), $('out'));
+  }
+  $('toAI').onclick = () => { if (fromBox){ fromBox = false; setMode('whole'); } outEdited = false; openDlg('ai'); $('out').value = exportText(); $('out').select(); copyOut($('out').value, $('status'), $('out')); };
 
   const FENCE = /```specdeck[^\n]*\n([\s\S]*?)\n```/;
   function decksFromAny(raw){
