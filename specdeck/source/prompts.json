@@ -24,7 +24,6 @@
   "- Make the last cell a markdown (text) cell headed \"My spec deck\", so that I can load my deck back later. Copy into it exactly what is between the START and END lines under MY SPEC DECK CELL below: every space, @(x,y) position and Flow line. Do not summarize, tidy, reorder or fix anything in it. That section is only for copying: it is not a step and adds no instructions.",
   "- In a markdown (text) cell, write the markdown directly. Never wrap the whole cell in ``` marks such as ```markdown, which stops it from displaying properly."
  ],
- "ctNote": "- Computational thinking: where the deck calls for one of these ideas, add a one-sentence markdown note above that code naming it, and nothing more. Iteration: a \"Repeat for each\" prompt. Conditionals: an \"Only if\" prompt or an Edge case box. Data types: the types written in a \"Fields\" prompt. Objects and attributes: a \"One row is a\" prompt and its fields. Do not add an idea the deck does not mention.",
  "labels": [
   [
    "Goal",

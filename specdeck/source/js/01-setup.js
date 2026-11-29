@@ -8,14 +8,9 @@ const KEY = FILE_ID === 'web' ? 'specdeck-v3' : 'specdeck-v4-' + FILE_ID;
 }
 const KIT = __PROMPTS__; // the prompts and Copy for AI wording come from prompts.json, put here by the build
 const REQUEST = KIT.request.join('\n');
-const CT_NOTE = KIT.ctNote;
 const CELL_REQUEST = KIT.cellRequest.join('\n');
 const CHANGE_REQUEST = KIT.changeRequest.join('\n');
 const BOX_REQUEST = KIT.boxRequest.join('\n');
-const requestText = (ct) => {
-  const i = REQUEST.indexOf('\n- Make the first cell');
-  return ct ? REQUEST.slice(0, i) + '\n' + CT_NOTE + REQUEST.slice(i) : REQUEST;
-};
 const $ = (id) => document.getElementById(id);
 // inside a notebook: the deck already shows live in the notebook, so the AI must not draw another picture of it
 const IN_NB = window.parent !== window && new URLSearchParams(location.search).has('nb'); // the notebook cell adds ?nb=1
