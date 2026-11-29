@@ -1,0 +1,263 @@
+// ----- adding things -----
+const newBox = (label) => ({ id: nid(), kind: 'card', name: 'New box', label: label || '', text: '', w: CW, h: 120 });
+function addBox(at, label) {
+  const it = newBox(label);
+  place0(it, at);
+  commit(() => {
+    deck().items.push(it);
+    settle(deck(), [it]);
+  });
+  select({ kind: 'card', id: it.id });
+  focusTitle();
+}
+// Add a new box directly inside box `fid`, below what is already there.
+function addIn(fid, deferFocus, label) {
+  const d = deck(),
+    f = byId(fid);
+  if (!f) return;
+  const it = newBox(label);
+  commit(() =>
+    growTracked(d, () => {
+      let q = f;
+      while (q) {
+        delete q.collapsed;
+        q = q.parent && byId(q.parent);
+      }
+      const kids = d.items.filter((x) => x.parent === f.id);
+      if (!kids.length) f.th = thOf(f);
+      Object.assign(it, nextSpot(f, kids));
+      it.parent = f.id;
+      d.items.push(it);
+      syncKinds(d);
+      let a = f,
+        rr = vr(it);
+      while (a) {
+        a.w = Math.max(a.w, rr.x + rr.w + 20 - a.x);
+        a.h = Math.max(a.h, rr.y + rr.h + 20 - a.y);
+        rr = { x: a.x, y: a.y, w: a.w, h: a.h };
+        a = a.parent && byId(a.parent);
+      }
+      settle(d); // slide what sits below down once the box has its final size (growTracked); never re-pack the whole deck
+    })
+  );
+  select({ kind: 'card', id: it.id });
+  deferFocus ? setTimeout(focusTitle, 60) : focusTitle();
+}
+function addPrompts(fid, names) {
+  const d = deck(),
+    f = byId(fid);
+  if (!f) return;
+  const have = new Set(d.items.filter((x) => x.parent === f.id).map((x) => x.name.toLowerCase()));
+  const ps = (names || STARTERS[kindFor(f)] || promptsFor(f)).filter(
+    (p) => !have.has(pName(p).toLowerCase()) || (names && names.length === 1 && isRep(p))
+  );
+  if (!ps.length) return;
+  const n0 = d.items.length;
+  commit(() =>
+    growTracked(d, () => {
+      let q = f;
+      while (q) {
+        delete q.collapsed;
+        q = q.parent && byId(q.parent);
+      }
+      const kids = d.items.filter((x) => x.parent === f.id);
+      if (!kids.length) f.th = thOf(f);
+      let y = kids.length ? Math.max(...kids.map((k) => k.y + k.h)) + 12 : f.y + hdOf(f) + 14,
+        x = kids.length ? kids[0].x : f.x + 20;
+      ps.forEach((p) => {
+        d.items.push({
+          id: nid(),
+          kind: 'card',
+          name: pName(p),
+          label: 'Detail',
+          text: p.includes('=') ? p.split('=').slice(1).join('=') : '',
+          x,
+          y,
+          w: CW,
+          h: 76,
+          parent: f.id
+        });
+        y += 76 + 12;
+      });
+      syncKinds(d);
+      let a = f,
+        rr = { x, y: f.y, w: CW, h: y - 12 - f.y };
+      while (a) {
+        a.w = Math.max(a.w, rr.x + rr.w + 20 - a.x);
+        a.h = Math.max(a.h, rr.y + rr.h + 20 - a.y);
+        rr = { x: a.x, y: a.y, w: a.w, h: a.h };
+        a = a.parent && byId(a.parent);
+      }
+      settle(d);
+    })
+  );
+  const first = d.items[n0];
+  if (first) {
+    select({ kind: 'card', id: first.id });
+    setTimeout(() => startBody(first.id), 30);
+  } else select({ kind: 'frame', id: f.id });
+}
+const kindFor = (it) => kindKey(it);
+// A small menu under the "+ details" button: pick one detail at a time, or a starter set.
+function openDetMenu(id, btn) {
+  closeDetMenu();
+  const d = deck(),
+    f = byId(id);
+  if (!f) return;
+  const left = leftOf(d, f);
+  if (!left.length) return;
+  const have = haveOf(d, f),
+    fresh = left.filter((p) => !p.includes('=') && !have.has(pName(p).toLowerCase()));
+  const st = (STARTERS[kindFor(f)] || fresh).filter((p) => fresh.includes(p));
+  const m = document.createElement('div');
+  m.id = 'detmenu';
+  const row = (t, names, cls) =>
+    '<button class="' + (cls || '') + '" data-names="' + esc(JSON.stringify(names)) + '">' + esc(t) + '</button>';
+  const top =
+    (st.length
+      ? row(STARTERS[kindFor(f)] ? 'Starter set: ' + st.map((p) => p.replace(/ \(.*|:$/g, '')).join(', ') : 'Add all', st, 'all')
+      : '') + (STARTERS[kindFor(f)] && fresh.length > st.length ? row('Add all (' + fresh.length + ')', fresh, 'all') : '');
+  if (kindFor(f) === 'data viz') {
+    // two separate lists, one at a time: Altair / Vega-Lite encodings, or chart types
+    const enc = left.filter((p) => !p.includes('=') && COMMON.some((c) => pName(p).startsWith(c))),
+      rare = left.filter((p) => !p.includes('=') && !COMMON.some((c) => pName(p).startsWith(c))),
+      types = left.filter((p) => p.includes('='));
+    const back = '<button class="blank" type="button" data-view="top">‹ Back</button>';
+    const views = {
+      top:
+        top +
+        (enc.length || rare.length ? '<button type="button" data-view="enc">Altair / Vega-Lite (declarative) ▸</button>' : '') +
+        (types.length ? '<button type="button" data-view="types">Chart types ▸</button>' : ''),
+      enc:
+        back +
+        '<div class="gh">Altair / Vega-Lite (declarative)</div>' +
+        enc.map((p) => row(pName(p), [p])).join('') +
+        (rare.length
+          ? '<button class="moreenc" type="button">More encodings ▸</button><div class="rare" hidden>' +
+            rare.map((p) => row(pName(p), [p])).join('') +
+            '</div>'
+          : ''),
+      types: back + '<div class="gh">Chart types</div>' + types.map((p) => row(p.split('=')[1], [p])).join('')
+    };
+    m.innerHTML = views.top;
+    m._views = views;
+  } else m.innerHTML = top + left.map((p) => row(pName(p), [p])).join('');
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect();
+  m.style.left = Math.min(r.left, innerWidth - 250) + 'px';
+  m.style.top = Math.min(r.bottom + 4, innerHeight - 320) + 'px';
+  m.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (b.dataset.view) {
+      m.innerHTML = m._views[b.dataset.view];
+      m.scrollTop = 0;
+      return;
+    }
+    if (b.classList.contains('moreenc')) {
+      const r = m.querySelector('.rare');
+      r.hidden = !r.hidden;
+      b.textContent = r.hidden ? 'More encodings ▸' : 'Fewer encodings ▾';
+      return;
+    }
+    closeDetMenu();
+    addPrompts(id, JSON.parse(b.dataset.names));
+  });
+}
+function closeDetMenu() {
+  const m = $('detmenu');
+  if (m) m.remove();
+}
+document.addEventListener(
+  'pointerdown',
+  (e) => {
+    if (!e.target.closest('#detmenu, [data-det]')) closeDetMenu();
+  },
+  true
+);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDetMenu();
+});
+function place0(it, at) {
+  const r = rectOf(),
+    v = state.v;
+  const c = at || { x: (r.width / 2 - v.x) / v.k, y: (r.height / 2 - v.y) / v.k };
+  let x = Math.round((c.x - it.w / 2) / 10) * 10,
+    y = Math.round((c.y - it.h / 2) / 10) * 10;
+  const hid = hiddenSet(deck()); // nudge the new box off any card or tile it would land on top of
+  const clash = (px, py) =>
+    deck().items.some((o) => {
+      if (hid.has(o.id) || !(o.kind === 'card' || o.collapsed)) return false;
+      const q = vr(o);
+      return px < q.x + q.w + 10 && px + it.w + 10 > q.x && py < q.y + q.h + 10 && py + it.h + 10 > q.y;
+    });
+  for (let n = 0; n < 60 && clash(x, y); n++) {
+    x += 30;
+    y += 30;
+  }
+  it.x = x;
+  it.y = y;
+}
+function focusTitle() {
+  const s = state.sel;
+  if (s && s.kind !== 'link' && els.get(s.id)) {
+    startInline(s.id);
+  }
+}
+function addStarter() {
+  const r = rectOf(),
+    v = state.v,
+    gap = 90,
+    total = 3 * CW + 2 * gap;
+  const cx = (r.width / 2 - v.x) / v.k,
+    cy = (r.height / 2 - v.y) / v.k,
+    x0 = Math.round((cx - total / 2) / 10) * 10,
+    y0 = Math.round((cy - 10) / 10) * 10;
+  const mk = (n, i) => ({
+    id: nid(),
+    kind: 'card',
+    name: { Data: 'Name this data', Process: 'Name this step', 'Data viz': 'Name this chart' }[n],
+    label: n,
+    ph: true,
+    text: '',
+    x: x0 + i * (CW + gap),
+    y: y0,
+    w: CW,
+    h: 130
+  });
+  const goal = {
+    id: nid(),
+    kind: 'card',
+    name: 'Name this goal',
+    label: 'Goal',
+    ph: true,
+    text: '',
+    x: x0 + CW + gap,
+    y: y0 - 170,
+    w: CW,
+    h: 110
+  };
+  const bs = ['Data', 'Process', 'Data viz'].map(mk);
+  commit(() => {
+    deck().items.push(goal);
+    bs.forEach((b) => deck().items.push(b));
+    deck().links.push({ a: bs[0].id, b: bs[1].id }, { a: bs[1].id, b: bs[2].id });
+  });
+  select(null);
+}
+function buildPalette() {
+  $('startBtn').onclick = addStarter;
+  $('addCard').onclick = () => {
+    // next to the selected box (inside the same parent), else on the open canvas
+    const s0 = state.sel,
+      it = s0 && s0.kind !== 'link' ? byId(s0.id) : null;
+    if (it && it.parent && byId(it.parent)) addIn(it.parent, false, it.label);
+    else if (it) {
+      const r = vr(it);
+      addBox({ x: r.x + r.w + 40 + CW / 2, y: r.y + r.h / 2 }, it.label);
+    } // top-level: to the right of it
+    else addBox();
+  };
+}

@@ -1,0 +1,75 @@
+const FILE_ID = (document.querySelector('meta[name=file-id]') || {}).content || 'web';
+const KEY = FILE_ID === 'web' ? 'specdeck-v3' : 'specdeck-v4-' + FILE_ID;
+{
+  const bi = document.getElementById('buildInfo');
+  if (bi)
+    bi.textContent =
+      'This file: build ' + ((document.querySelector('meta[name=build]') || {}).content || 'dev') + ' · save slot ' + FILE_ID;
+}
+const KIT = __PROMPTS__; // the prompts and Copy for AI wording come from prompts.json, put here by the build
+const REQUEST = KIT.request.join('\n');
+const CT_NOTE = KIT.ctNote;
+const CELL_REQUEST = KIT.cellRequest.join('\n');
+const CHANGE_REQUEST = KIT.changeRequest.join('\n');
+const BOX_REQUEST = KIT.boxRequest.join('\n');
+const requestText = (ct) => {
+  const i = REQUEST.indexOf('\n- Make the first cell');
+  return ct ? REQUEST.slice(0, i) + '\n' + CT_NOTE + REQUEST.slice(i) : REQUEST;
+};
+const $ = (id) => document.getElementById(id);
+// inside a notebook: the deck already shows live in the notebook, so the AI must not draw another picture of it
+const IN_NB = window.parent !== window && new URLSearchParams(location.search).has('nb'); // the notebook cell adds ?nb=1
+const forNotebook = (t) =>
+  t
+    .split('\n')
+    .filter((l) => !l.startsWith('- DIAGRAM (SVG)'))
+    .map((l) =>
+      l.startsWith('- Make the first cell')
+        ? '- My notebook is already open and its first cell already shows this deck. Do not draw a diagram or picture of the deck, do not change or remove that first cell, and add your cells after the ones already in my notebook.'
+        : l.replace(' It is only useful for placing boxes in the diagram.', '')
+    )
+    .join('\n');
+// Label -> color. The color is never stored: it always follows the label word.
+const LABELS = KIT.labels;
+const ALIAS = KIT.alias;
+// Optional prompts for each type. "Add detail boxes" puts one small box per prompt inside the box; the answer is that box's text.
+const PROMPTS = KIT.prompts;
+const STARTERS = KIT.starters;
+const showLab = (it) => (lab(it) === 'Detail' ? '' : lab(it)); // Detail boxes are recognised by the AI header, so no chip is drawn on them
+const kindKey = (it) => {
+  const k = lab(it).toLowerCase();
+  return ALIAS[k] || k;
+};
+const CHART_TYPES = KIT.chartTypes;
+const promptsFor = (it) => {
+  let k = lab(it).toLowerCase();
+  k = ALIAS[k] || k;
+  const ps = PROMPTS[k];
+  return ps
+    ? k === 'process'
+      ? ps
+      : ps.concat(['Insight:'], k === 'data viz' ? CHART_TYPES.map((t) => 'Chart type=' + t) : [])
+    : [];
+};
+// A prompt like "Chart type=Bar chart" makes a Detail box titled "Chart type" with the text already filled in.
+const COMMON = KIT.common;
+const pName = (p) => p.split('=')[0].replace(/:$/, '');
+const colorOf = (it) => {
+  let k = lab(it).toLowerCase();
+  k = ALIAS[k] || k;
+  const m = LABELS.find((x) => x[0].toLowerCase() === k);
+  return m ? m[1] : '';
+};
+const lab = (it) => ((it && it.label) || '').trim();
+const cap = (w) => {
+  w = String(w || '').trim();
+  return w ? w.charAt(0).toUpperCase() + w.slice(1) : '';
+};
+const esc = (s) =>
+  String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const plural = (k, w) => k + ' ' + (k === 1 ? w : w === 'box' ? 'boxes' : w + 's');
+let uid = 0;
+const nid = () => 'i' + Date.now().toString(36) + uid++;
+
+const state = { lib: [], ix: -1, sel: null, barOn: false, v: { x: 40, y: 40, k: 1 }, hist: [], fut: [], tab: 'edit' };
+const deck = () => state.lib[state.ix];

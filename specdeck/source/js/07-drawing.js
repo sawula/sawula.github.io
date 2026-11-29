@@ -1,0 +1,311 @@
+// ================= canvas =================
+const cv = $('cv'),
+  world = $('world'),
+  linksSvg = $('links');
+const els = new Map();
+function applyView() {
+  const v = state.v;
+  world.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px) scale(' + v.k + ')';
+  world.style.setProperty('--ik', 1 / v.k);
+  $('zl').textContent = Math.round(v.k * 100) + '%';
+  if (typeof positionBar === 'function') positionBar();
+}
+const isSel = (it) => state.sel && state.sel.kind !== 'link' && state.sel.id === it.id;
+function handles(it) {
+  return '<i class="h menu" data-h="menu" title="Box menu (or right-click the box)">⋯</i>' + gripsOf(it);
+}
+function gripsOf(it) {
+  const LK = '<i class="h link" data-h="link" title="Drag to another box to draw an arrow">→</i>';
+  if (it.kind === 'frame')
+    return it.collapsed
+      ? LK
+      : '<i class="h nw" data-h="nw"></i><i class="h ne" data-h="ne"></i><i class="h sw" data-h="sw"></i><i class="h se" data-h="se"></i>' +
+          LK;
+  if (it.collapsed) return '<i class="h link" data-h="link" title="Drag to another card to draw an arrow">→</i>';
+  return '<i class="h nw" data-h="nw"></i><i class="h ne" data-h="ne"></i><i class="h sw" data-h="sw"></i><i class="h se" data-h="se"></i><i class="h link" data-h="link" title="Drag to another card to draw an arrow">→</i>';
+}
+// One line saying what a box does: its own text, else its answered Detail boxes (Insight last).
+// Operations a program can do more than once (one box per column, say) stay in the menu after one is added.
+const REPEATS = new Set(KIT.repeats);
+const isRep = (p) => REPEATS.has(pName(p).toLowerCase());
+const haveOf = (d, it) => new Set(d.items.filter((x) => x.parent === it.id).map((x) => x.name.toLowerCase()));
+const leftOf = (d, it) => {
+  const have = haveOf(d, it);
+  return promptsFor(it).filter((p) => isRep(p) || !have.has(pName(p).toLowerCase()));
+};
+const pc = (it) => (it.ph ? ' ph' : '');
+const dn = (it) => (it.ph ? 'Name this' : it.name); // a placeholder shows short text; its stored title stays unique so arrows still match
+const canAdd = (it) => lab(it) !== 'Detail'; // the bottom + adds a new box inside; the questions list lives in the bar's More ▾
+const BOXPLUS =
+  '<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><rect x="1" y="1" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v6M6 7h6" stroke="currentColor" stroke-width="1.6"/></svg>';
+const foot = (d, it) =>
+  '<div class="ffoot">' +
+  (leftOf(d, it).length ? '<button class="fdet star" data-det="1" title="Prompts">*</button>' : '') +
+  '<button class="fdet" data-add="1" title="Add a box inside">' +
+  BOXPLUS +
+  '</button></div>';
+function itemHTML(it, d) {
+  const h = isSel(it) ? handles(it) : '',
+    l = showLab(it);
+  if (it.kind === 'frame') {
+    const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
+    if (it.collapsed) {
+      return (
+        '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
+        (meta || '&nbsp;') +
+        '</div><b class="ttl' +
+        pc(it) +
+        '">' +
+        esc(dn(it)) +
+        '</b></div></div>' +
+        h
+      );
+    }
+    const fc = colorOf(it),
+      meta2 = it.step ? 'step ' + it.step : '';
+    return (
+      '<div class="ft" data-ft="1"' +
+      (fc ? ' style="background:' + fc + '"' : '') +
+      '><button class="tgl" data-toggle="1" title="Collapse">▾</button><b class="ttl' +
+      pc(it) +
+      '">' +
+      esc(dn(it)) +
+      '</b>' +
+      (meta2 ? '<span>' + meta2 + '</span>' : '') +
+      '</div>' +
+      (it.th ? '<div class="ftxt" style="height:' + (it.th - 4) + 'px">' + esc(it.text || '') + '</div>' : '') +
+      (canAdd(it) ? foot(d, it) : '') +
+      h
+    );
+  }
+  if (it.collapsed) {
+    const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
+    return (
+      '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
+      (meta || '&nbsp;') +
+      '</div><b class="ttl' +
+      pc(it) +
+      '">' +
+      esc(dn(it)) +
+      '</b></div></div>' +
+      h
+    );
+  }
+  const colbl = lab(it) !== 'Detail' ? '<button class="tgl ctg" data-toggle="1" title="Collapse">▾</button>' : '';
+  return (
+    '<div class="in' +
+    (colbl ? ' ci' : '') +
+    '">' +
+    (it.step || l
+      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(l) + '</div>'
+      : colbl
+        ? '<div class="tg">&nbsp;</div>'
+        : '') +
+    '<div class="nm ttl' +
+    pc(it) +
+    '">' +
+    esc(dn(it)) +
+    '</div>' +
+    '<div class="bd' +
+    (it.text ? '' : ' empty') +
+    '">' +
+    esc(it.text || '') +
+    '</div></div>' +
+    (canAdd(it) ? foot(d, it) : '') +
+    colbl +
+    h
+  );
+}
+function place(it, el) {
+  const r = vr(it);
+  el.style.left = r.x + 'px';
+  el.style.top = r.y + 'px';
+  el.style.width = r.w + 'px';
+  el.style.height = r.h + 'px';
+}
+function renderCanvas() {
+  {
+    const ae = document.activeElement;
+    if (ae && ae.closest && ae.closest('#world') && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) ae.blur();
+  } // finish any open editor first; redrawing under it re-enters this function
+  const d = deck(),
+    hid = hiddenSet(d),
+    seen = new Set();
+  if (state.sel && state.sel.kind !== 'link' && hid.has(state.sel.id)) state.sel = null;
+  d.items.forEach((it) => {
+    if (hid.has(it.id)) return;
+    seen.add(it.id);
+    let el = els.get(it.id);
+    if (!el) {
+      el = document.createElement('div');
+      el.dataset.id = it.id;
+      world.appendChild(el);
+      els.set(it.id, el);
+    }
+    el.className =
+      (it.kind === 'frame' ? 'frame' + (it.collapsed ? ' collapsed' : '') : 'card') +
+      (isSel(it) ? ' sel' : '') +
+      (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '');
+    place(it, el);
+    el.style.background = it.kind === 'card' || it.collapsed ? colorOf(it) : '';
+    el.innerHTML = itemHTML(it, d);
+  });
+  els.forEach((el, id) => {
+    if (!seen.has(id)) {
+      const ae = document.activeElement;
+      if (ae && ae !== document.body && el.contains(ae)) ae.blur();
+      if (el.parentNode) el.remove();
+      els.delete(id);
+    }
+  });
+  renderLinks();
+  $('empty').style.display = d.items.length ? 'none' : 'flex';
+  positionBar();
+}
+function edge(r, toward) {
+  const c = { x: r.x + r.w / 2, y: r.y + r.h / 2 },
+    dx = toward.x - c.x,
+    dy = toward.y - c.y;
+  if (!dx && !dy) return c;
+  const t = Math.min(r.w / 2 / (Math.abs(dx) || 1e-9), r.h / 2 / (Math.abs(dy) || 1e-9));
+  return { x: c.x + dx * t, y: c.y + dy * t };
+}
+function renderLinks() {
+  const d = deck(),
+    m = mapOf(d);
+  let h =
+    '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4148"/></marker><marker id="ars" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fb3"/></marker></defs>';
+  d.links.forEach((l) => {
+    const a0 = m.get(l.a),
+      b0 = m.get(l.b);
+    if (!a0 || !b0) return;
+    const a = proxyOf(m, a0),
+      b = proxyOf(m, b0);
+    if (a === b) return;
+    const ra = vr(a),
+      rb = vr(b),
+      ca = { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 },
+      cb = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
+    const p = edge(ra, cb),
+      q = edge(rb, ca),
+      key = l.a + '>' + l.b;
+    const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
+      dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '';
+    h +=
+      '<line x1="' +
+      p.x +
+      '" y1="' +
+      p.y +
+      '" x2="' +
+      q.x +
+      '" y2="' +
+      q.y +
+      '" stroke="' +
+      (sel ? '#2f5fb3' : '#3b4148') +
+      '" stroke-width="' +
+      (sel ? 3.5 : 2.2) +
+      '"' +
+      dash +
+      ' marker-end="url(#' +
+      (sel ? 'ars' : 'ar') +
+      ')"/>' +
+      '<line class="lk" data-lk="' +
+      key +
+      '" x1="' +
+      p.x +
+      '" y1="' +
+      p.y +
+      '" x2="' +
+      q.x +
+      '" y2="' +
+      q.y +
+      '" stroke="transparent" stroke-width="16"/>';
+  });
+  h += '<line id="tmp" stroke="#2f5fb3" stroke-width="2.5" stroke-dasharray="6 4" style="display:none"/>';
+  linksSvg.innerHTML = h;
+}
+const rectOf = () => cv.getBoundingClientRect();
+function toWorld(e) {
+  const r = rectOf(),
+    v = state.v;
+  return { x: (e.clientX - r.left - v.x) / v.k, y: (e.clientY - r.top - v.y) / v.k };
+}
+const snapv = (n, e) => (e && e.altKey ? n : Math.round(n / 10) * 10);
+
+function fit() {
+  const d = deck(),
+    r = rectOf(),
+    hid = hiddenSet(d),
+    vis = d.items.filter((i) => !hid.has(i.id)).map(vr);
+  if (!vis.length) {
+    state.v = { x: r.width / 2 - 200, y: 80, k: 1 };
+    applyView();
+    return;
+  }
+  const x0 = Math.min(...vis.map((i) => i.x)),
+    y0 = Math.min(...vis.map((i) => i.y));
+  const x1 = Math.max(...vis.map((i) => i.x + i.w)),
+    y1 = Math.max(...vis.map((i) => i.y + i.h));
+  const k = Math.max(0.15, Math.min(1.1, (r.width - 90) / (x1 - x0), (r.height - 90) / (y1 - y0)));
+  state.v = { k, x: (r.width - (x1 - x0) * k) / 2 - x0 * k, y: (r.height - (y1 - y0) * k) / 2 - y0 * k };
+  applyView();
+}
+function zoomAt(f, sx, sy) {
+  const v = state.v,
+    k2 = Math.max(0.15, Math.min(2.5, v.k * f)),
+    r = k2 / v.k;
+  state.v = { k: k2, x: sx - (sx - v.x) * r, y: sy - (sy - v.y) * r };
+  applyView();
+}
+cv.addEventListener(
+  'wheel',
+  (e) => {
+    e.preventDefault();
+    const r = rectOf();
+    zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
+  },
+  { passive: false }
+);
+$('zi').onclick = () => {
+  const r = rectOf();
+  zoomAt(1.25, r.width / 2, r.height / 2);
+};
+$('zo').onclick = () => {
+  const r = rectOf();
+  zoomAt(0.8, r.width / 2, r.height / 2);
+};
+$('fit').onclick = fit;
+// When writing starts, bring that box up close; Fit goes back. A box with boxes inside: only its title and text count.
+function zoomToWrite(it) {
+  const r = rectOf(),
+    b = vr(it);
+  if (!r.width || !r.height) return;
+  if (it.kind === 'frame' && !it.collapsed) b.h = Math.min(b.h, 44 + (it.th || 0) + 40);
+  const k = Math.max(1, Math.min(Math.max(state.v.k, 1.6), (r.width - 60) / b.w));
+  const x = b.w * k <= r.width - 40 ? (r.width - b.w * k) / 2 : 20;
+  const y = Math.max(Math.min(90, r.height / 5), (r.height - b.h * k) / 2);
+  state.v = { k, x: x - b.x * k, y: y - b.y * k };
+  applyView();
+  state.zoomT = Date.now();
+}
+// The second click of a double-click arrives after the view has moved: ignore it, so typing stays open.
+['pointerdown', 'dblclick'].forEach((n) =>
+  $('cv').addEventListener(
+    n,
+    (e) => {
+      if (Date.now() - (state.zoomT || 0) < 450 && !e.target.closest('#zoomctl, #bar')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    },
+    true
+  )
+);
+// While typing, a growing box must not run off the bottom of the window.
+function keepInView(el) {
+  const over = el.getBoundingClientRect().bottom - (rectOf().bottom - 24);
+  if (over > 0) {
+    state.v.y -= over;
+    applyView();
+  }
+}
