@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="2x-web-1128-2044">
+<meta name="build" content="2y-web-1128-2120">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -103,6 +103,8 @@
   .card .in.ci .nm { margin-left:29px; font-size:14.5px; line-height:1.4; padding-top:2px; }
   .card .ctg:hover { opacity:1; }
   .card.sel { outline:2px solid var(--accent); outline-offset:2px; }
+  #world .lifted { z-index:8; }
+  #world .droptgt { outline:4px solid var(--accent); outline-offset:5px; background-color:#dbe8ff; }
   .card .in { position:absolute; inset:0; overflow:hidden; border-radius:7px; padding:6px 9px 16px; -webkit-mask-image:linear-gradient(#000 calc(100% - 16px), transparent); mask-image:linear-gradient(#000 calc(100% - 16px), transparent); }
   .card.hd .in { bottom:30px; }
   .tg { font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#3b4148; }
@@ -374,26 +376,51 @@
   }
   // Membership only changes when the user does it: dragging a box in or out (adopt = the dragged box) or a menu action.
   // Expanding, collapsing, resizing and reloading never move a box into or out of another.
-  // A dragged box joins the smallest expanded frame that contains its centre; a frame it leaves shrinks to fit what is left.
-  function settle(d, adopt){
+  // A dragged box joins the smallest open box that contains its centre; a frame it leaves shrinks to fit what is left.
+  // `onto` (a drag): a box with nothing inside takes it too, when the centre is near its middle, and the newcomer is put in a free spot.
+  function dropTarget(d, it, onto){
+    const hid = hiddenSet(d), r = vr(it), c = { x:r.x + r.w / 2, y:r.y + r.h / 2 };
+    const own = new Set([it.id, ...descendants(d, it).map(x => x.id)]);
+    let best = null;
+    d.items.forEach(f => {
+      if (own.has(f.id) || hid.has(f.id) || f.collapsed) return;
+      const plain = f.kind !== 'frame';
+      if (plain && (!onto || lab(f) === 'Detail')) return;
+      if (it.kind === 'frame' && f.w * f.h <= r.w * r.h) return;
+      const m = plain ? 0.15 : 0, q = vr(f);
+      if (c.x >= q.x + q.w * m && c.x <= q.x + q.w * (1 - m) && c.y >= q.y + q.h * m && c.y <= q.y + q.h * (1 - m) && (!best || q.w * q.h < vr(best).w * vr(best).h)) best = f;
+    });
+    return best;
+  }
+  // Put a box that has just been dropped into `f` where it does not cover what is already there.
+  function tuck(d, it, f){
+    const kids = d.items.filter(x => x.parent === f.id && x !== it);
+    if (!kids.length){ f.w = Math.max(f.w, vr(it).w + 40); f.th = thOf(f); }
+    const r = vr(it);
+    let x = Math.max(r.x, f.x + GAP), y = Math.max(r.y, f.y + hdOf(f) + GAP);
+    const covers = kids.some(k => { const q = vr(k); return x < q.x + q.w && q.x < x + r.w && y < q.y + q.h && q.y < y + r.h; });
+    if (!kids.length){ x = f.x + 20; y = f.y + hdOf(f) + 14; }
+    else if (covers){ x = f.x + 20; y = Math.max(...kids.map(k => { const q = vr(k); return q.y + q.h; })) + 16; }
+    const dx = x - it.x, dy = y - it.y;
+    [it, ...descendants(d, it)].forEach(g => { g.x += dx; g.y += dy; });
+    if (!kids.length) fitFrame(d, f);
+  }
+  function settle(d, adopt, onto){
     syncKinds(d);
-    const hid = hiddenSet(d), frames = d.items.filter(i => i.kind === 'frame' && !i.collapsed && !hid.has(i.id)), left = new Set();
+    const hid = hiddenSet(d), left = new Set(), joined = [], old = onto ? rectsNow(d) : null;
     (adopt || []).forEach(it => {
       if (hid.has(it.id)) return;
-      const r = vr(it), c = { x:r.x + r.w / 2, y:r.y + r.h / 2 };
-      const below = it.kind === 'frame' ? new Set(descendants(d, it).map(x => x.id)) : null;
-      let best = null;
-      frames.forEach(f => {
-        if (f === it) return;
-        if (it.kind === 'frame' && (f.w * f.h <= vr(it).w * vr(it).h || below.has(f.id))) return;
-        if (c.x >= f.x && c.x <= f.x + f.w && c.y >= f.y && c.y <= f.y + f.h && (!best || f.w * f.h < best.w * best.h)) best = f;
-      });
-      const np = best ? best.id : null;
-      if ((it.parent || null) !== np){ if (it.parent) left.add(it.parent); if (np) it.parent = np; else delete it.parent; }
+      const best = dropTarget(d, it, onto), np = best ? best.id : null;
+      if ((it.parent || null) !== np){ if (it.parent) left.add(it.parent); if (np){ it.parent = np; joined.push([it, best]); } else delete it.parent; }
     });
+    if (onto) joined.forEach(([it, f]) => tuck(d, it, f));
     syncKinds(d);
     left.forEach(id => fitChain(d, id));
     growFrames(d);
+    if (onto && joined.length){   // the box that took it in may be bigger now: push its neighbours out of the way
+      joined.forEach(([it]) => [it, ...descendants(d, it)].forEach(g => old.delete(g.id)));
+      reflow(d, old);
+    }
   }
   // Shrink a box to just hold the boxes inside it (and its parents likewise). Never changes who is inside what.
   function fitFrame(d, f){
@@ -787,7 +814,7 @@
       drag.moved = true; $('bar').hidden = true;
       dx = snapv(drag.starts[0].x + dx, e) - drag.starts[0].x; dy = snapv(drag.starts[0].y + dy, e) - drag.starts[0].y;
       drag.group.forEach((g, i) => { g.x = drag.starts[i].x + dx; g.y = drag.starts[i].y + dy; const el = els.get(g.id); if (el) place(g, el); });
-      renderLinks(); return;
+      renderLinks(); showDrop(drag.it); return;
     }
     if (drag.kind === 'resize'){
       const it = drag.it, o = drag.o, minW = it.kind === 'frame' ? 160 : 120, minH = it.kind === 'frame' ? 100 : 60;
@@ -802,6 +829,11 @@
       tmp.setAttribute('x1', p.x); tmp.setAttribute('y1', p.y); tmp.setAttribute('x2', w.x); tmp.setAttribute('y2', w.y);
     }
   });
+  // While a box is dragged it rides on top, and the box it would go into is outlined.
+  function showDrop(it){
+    const d = deck(), t = dropTarget(d, it, true), mine = new Set([it.id, ...descendants(d, it).map(x => x.id)]);
+    els.forEach((el, id) => { el.classList.toggle('lifted', mine.has(id)); el.classList.toggle('droptgt', !!t && t.id === id && it.parent !== id); });
+  }
   function endDrag(e){
     if (!drag) return;
     const dr = drag; drag = null;
@@ -815,7 +847,8 @@
       if (dr.rename || twice){ state.lastTap = null; startInline(dr.it.id); return; }
     }
     if (dr.kind === 'move' || dr.kind === 'resize'){
-      if (dr.moved){ state.barOn = false; growTracked(deck(), () => settle(deck(), dr.kind === 'move' ? [dr.it] : null)); if (snap() !== dr.before){ pushHist(dr.before); save(); } }
+      if (dr.moved){ state.barOn = false; growTracked(deck(), () => settle(deck(), dr.kind === 'move' ? [dr.it] : null, dr.kind === 'move')); if (snap() !== dr.before){ pushHist(dr.before); save(); } }
+      if (dr.kind === 'move' && dr.moved) dr.group.forEach(g => { const el = els.get(g.id); if (el) world.appendChild(el); });   // what was dragged stays on top
       renderAll(); return;
     }
     if (dr.kind === 'connect'){
@@ -851,7 +884,11 @@
     }
     if (Date.now() - (state.pressT || 0) < 600) return;   // a double-click on a box whose element was just redrawn
     if (e.target.closest('#zoomctl, #addbar, #bar, #empty button, [data-add], [data-det]')) return;
-    const w = toWorld(e); addBox(w);
+    const w = toWorld(e), d = deck(), hid = hiddenSet(d);
+    // inside a box that has boxes inside: type its description (the box-plus button adds a box there)
+    const around = d.items.filter(i => i.kind === 'frame' && !i.collapsed && !hid.has(i.id) && w.x >= i.x && w.x <= i.x + i.w && w.y >= i.y && w.y <= i.y + i.h).sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (around){ select({ kind:'frame', id:around.id }); openFrameText(around); return; }
+    addBox(w);
   });
 
   // A card grows to fit what is written in it (never shrinks): boxes below it in the same group slide down, parents stretch.
