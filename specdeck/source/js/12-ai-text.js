@@ -77,7 +77,7 @@ function exportText(how) {
   const svg = $('hdr').checked && !IN_NB ? deckSVG(d) : '';
   return (
     ($('hdr').checked
-      ? (IN_NB ? forNotebook(requestText($('ct').checked)) : requestText($('ct').checked)) +
+      ? (IN_NB ? forNotebook(REQUEST) : REQUEST) +
         '\n\n' +
         (notes ? 'LAYOUT (how the boxes are arranged on my canvas)\n' + notes + '\n\n' : '')
       : '') +
@@ -124,7 +124,7 @@ $('out').addEventListener('input', () => {
 });
 $('mode').onchange = () => {
   const c = $('mode').value === 'cell' || $('mode').value === 'change';
-  ['hdr', 'ct', 'lay'].forEach((k) => {
+  ['hdr', 'lay'].forEach((k) => {
     $(k).disabled = c;
     $(k).parentNode.style.opacity = c ? 0.45 : 1;
   });
@@ -141,7 +141,6 @@ $('vars').addEventListener('input', (e) => {
   fresh();
 });
 $('lay').onchange = fresh;
-$('ct').onchange = fresh;
 $('hdr').onchange = () => {
   if ($('hdr').checked) $('lay').checked = true;
   fresh();
