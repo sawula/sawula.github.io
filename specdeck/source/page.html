@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="file-id" content="poolish">
+<meta name="build" content="/*BUILD*/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Deck</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <h1>Spec Deck</h1>
+    <button class="btn" id="homeBtn">⌂ Decks</button>
+    <input id="deckName" type="text" aria-label="Deck name" placeholder="Deck name">
+    <input id="deckFolder" type="text" list="folderList" aria-label="Folder" placeholder="Folder" title="Decks with the same folder name are grouped on the Decks screen">
+    <datalist id="folderList"></datalist>
+    <span class="muted" id="savedNote" aria-live="polite"></span>
+    <span class="sp"></span>
+    <span id="deckTools" style="display:flex;gap:8px;align-items:center">
+      <button class="btn" id="undo" title="Undo (Ctrl/Cmd+Z)">↶</button>
+      <button class="btn" id="redo" title="Redo (Ctrl/Cmd+Shift+Z)">↷</button>
+      <button class="btn" id="dlDeck2" title="Download this deck as a text file, to keep it or hand it in">Download deck</button>
+      <button class="btn" id="saveBtn" title="Download a copy of this page with all your decks inside it">Save a copy…</button>
+      <button class="btn primary" id="toAI">Copy for AI</button>
+    </span>
+    <details class="menu" id="menu"><summary>⋯</summary>
+      <div class="pop">
+        <span class="filebtn"><button class="btn" type="button" style="width:100%;text-align:left">Load deck text or notebook…</button><input type="file" id="file" accept=".txt,.md,.json,.ipynb,text/plain,application/json" aria-label="Load a deck text file, JSON file or notebook"></span>
+        <button class="btn" id="reset">Discard my changes (back to this file’s decks)</button>
+        <button class="btn" id="impBtn" title="Bring in decks saved by other copies of this app in this browser">Import decks from an older copy…</button>
+        <div id="impList"></div>
+        <button class="btn" id="txtBtn">Edit this deck as text…</button>
+        <button class="btn" id="dlDeck">Download this deck as a text file</button>
+        <button class="btn" id="dlImg">Save this deck as an image (PNG)</button>
+        <button class="btn" id="dlPage">Save a copy of this page with my decks inside</button>
+        <div class="muted" id="menuMsg" style="padding:2px 6px"></div>
+        <div class="muted" id="buildInfo" style="padding:2px 6px;font-size:11px"></div>
+        <button class="btn danger" id="delDeck">Delete this deck</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="homeView">
+    <p>Each circle is a deck. Click one to open its canvas, or start a new deck with the dashed circle.</p>
+    <svg id="homeSvg" role="group" aria-label="Decks"></svg>
+  </div>
+
+  <div id="work">
+    <div id="cv" aria-label="Canvas">
+      <div id="world"><svg id="links"></svg></div>
+      <div id="empty"><div><button class="btn primary" id="startBtn">Start with Goal, Data, Process, Data viz</button><p>or double-click anywhere to add a box</p></div></div>
+      <div id="bar" hidden></div>
+      <div id="addbar"><button class="btn primary" id="addCard" title="Add a box next to the selected one (or double-click empty canvas)">+ Box</button></div>
+      <div id="zoomctl"><button class="btn" id="zo" aria-label="Zoom out">−</button><span id="zl">100%</span><button class="btn" id="zi" aria-label="Zoom in">+</button><button class="btn" id="fit">Fit</button><button class="btn" id="colAll" title="Collapse every box that has others inside">Collapse all</button><button class="btn" id="expAll" title="Expand every box">Expand all</button></div>
+    </div>
+    <div id="side"><div id="dlgbox"><button id="dlgx" aria-label="Close">×</button>
+      <div class="tabs"><button data-t="text">Text</button><button data-t="ai">For AI</button></div>
+      <div class="pane" id="pane-text">
+        <label class="f" style="margin-top:0">Deck description (optional)<textarea id="f-ddesc" rows="2" style="display:block;width:100%;margin-top:2px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit"></textarea></label>
+        <h2 style="margin-top:12px">Deck as plain text</h2>
+        <p class="muted" style="margin:0">Same deck, written as an outline. <b>#</b> = deck, <b>- Label: Title</b> = a box with its text indented below, and boxes indented under it are inside it. <b>Flow: A → B</b> = arrow. Positions are the <code>@(x,y) wxh</code> at the end of a line and can be deleted.</p>
+        <textarea class="mono" id="txt" rows="22" spellcheck="false" aria-label="Deck as plain text" style="margin-top:8px"></textarea>
+        <p class="muted" style="margin:4px 0 0">Edits here only take effect when you press a button. Without positions, I lay the boxes out for you.</p>
+        <div class="row"><button class="btn" id="repl">Replace this deck</button><button class="btn" id="addj">Add as new deck</button><button class="btn" id="copyAll">Copy all decks</button></div>
+        <div class="status" id="tstatus" role="status"></div>
+      </div>
+      <div class="pane" id="pane-ai">
+        <h2>Hand this to an AI</h2>
+        <p class="muted" style="margin:0">Text carries every box and arrow; a screenshot of a big deck loses detail.</p>
+        <label class="f">What to include
+          <select id="mode">
+            <option value="whole">Whole deck, every box in full</option>
+            <option value="selection">Selected box in full, rest collapsed</option>
+            <option value="titles">Whole deck, titles only</option>
+            <option value="json">Whole deck as JSON</option>
+            <option value="cell">Add this box to my open notebook (just the cell)</option>
+            <option value="change">Change a cell I already have</option>
+          </select></label>
+        <label class="f" id="varsRow" style="display:none">My variable names in the notebook (optional)<input type="text" id="vars" placeholder="for example: df is the cars table, top10 is the top ten"></label>
+        <label style="display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13.5px"><input type="checkbox" id="hdr"> Start with a “write me a notebook” request</label>
+        <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13.5px"><input type="checkbox" id="ct" checked> Ask the notebook to name computational-thinking ideas (iteration, conditionals, data types)</label>
+        <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13.5px"><input type="checkbox" id="lay" checked> Include box positions (lets a notebook restore your layout)</label>
+        <div class="row"><button class="btn primary" id="copy">Copy text</button><span class="status" id="status" role="status"></span></div>
+        <textarea class="mono" id="out" rows="16" aria-label="Export text (you can edit it)" style="margin-top:8px"></textarea>
+      </div>
+    </div></div>
+  </div>
+</div>
+<div id="drop">Drop a deck file or notebook to add it</div>
+
+<script type="text/plain" id="seed"></script>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
