@@ -390,3 +390,17 @@ $('copyAll').onclick = () => {
   document.body.appendChild(ta);
   copyOut(t, $('tstatus'), ta).then(() => ta.remove());
 };
+
+// Notebook only: copy the text of the "My spec deck" cell, so it can be pasted into a text cell without asking an AI.
+$('cellBtn').onclick = async () => {
+  const text = deckCellBlock(deck()).split('\nSTART\n')[1].split('\nEND')[0];
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    ok = false;
+  }
+  $('menuMsg').textContent = ok
+    ? 'Copied. In your notebook add a text cell, delete any older "My spec deck" cell, and paste.'
+    : 'The browser blocked copying. Use Edit this deck as text instead.';
+};
