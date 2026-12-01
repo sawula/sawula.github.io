@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="3d-web-1201-1527">
+<meta name="build" content="3e-web-1201-1613">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -949,6 +949,7 @@ textarea.mono {
         <button class="btn" id="impBtn" title="Bring in decks saved by other copies of this app in this browser">Import decks from an older copy…</button>
         <div id="impList"></div>
         <button class="btn" id="txtBtn">Edit this deck as text…</button>
+        <button class="btn" id="cellBtn" style="display:none" title="Copy the text for a My spec deck cell, to paste into a text cell in your notebook">Copy text for the My spec deck cell</button>
         <button class="btn" id="dlDeck">Download this deck as a text file</button>
         <button class="btn" id="dlImg">Save this deck as an image (PNG)</button>
         <button class="btn" id="dlPage">Save a copy of this page with my decks inside</button>
@@ -3865,6 +3866,20 @@ $('copyAll').onclick = () => {
   document.body.appendChild(ta);
   copyOut(t, $('tstatus'), ta).then(() => ta.remove());
 };
+
+// Notebook only: copy the text of the "My spec deck" cell, so it can be pasted into a text cell without asking an AI.
+$('cellBtn').onclick = async () => {
+  const text = deckCellBlock(deck()).split('\nSTART\n')[1].split('\nEND')[0];
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    ok = false;
+  }
+  $('menuMsg').textContent = ok
+    ? 'Copied. In your notebook add a text cell, delete any older "My spec deck" cell, and paste.'
+    : 'The browser blocked copying. Use Edit this deck as text instead.';
+};
 // ================= top bar, home, routing =================
 document.addEventListener('pointerdown', (e) => {
   const m = $('menu');
@@ -3953,6 +3968,7 @@ function showView() {
   $('delDeck').style.display = home ? 'none' : '';
   $('dlDeck').style.display = home ? 'none' : '';
   $('dlImg').style.display = home ? 'none' : '';
+  $('cellBtn').style.display = IN_NB && !home ? '' : 'none';
   if (IN_NB) {
     ['deckFolder', 'dlDeck2', 'saveBtn', 'reset', 'impBtn', 'impList', 'dlDeck', 'dlPage'].forEach(
       (k) => ($(k).style.display = 'none')

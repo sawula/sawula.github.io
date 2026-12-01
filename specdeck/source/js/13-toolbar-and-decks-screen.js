@@ -86,6 +86,7 @@ function showView() {
   $('delDeck').style.display = home ? 'none' : '';
   $('dlDeck').style.display = home ? 'none' : '';
   $('dlImg').style.display = home ? 'none' : '';
+  $('cellBtn').style.display = IN_NB && !home ? '' : 'none';
   if (IN_NB) {
     ['deckFolder', 'dlDeck2', 'saveBtn', 'reset', 'impBtn', 'impList', 'dlDeck', 'dlPage'].forEach(
       (k) => ($(k).style.display = 'none')
