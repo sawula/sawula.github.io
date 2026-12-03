@@ -6,6 +6,18 @@ const deckCellBlock = (d) =>
   '\n\n```specdeck\n' +
   toText(d, { layout: true }) +
   '\n```\nEND';
+// Where the notebook will run: picked at copy time, remembered in this browser, never stored in the deck.
+const RUN_KEY = 'specdeck-runin';
+const runTarget = (kind) => {
+  const t = KIT.targets[$('runin').value] || KIT.targets.colab;
+  return t.all.concat(t[kind]).join('\n') + '\n\n';
+};
+function showRunRow() {
+  const m = $('mode').value,
+    used = m === 'cell' || m === 'change' || (m !== 'json' && $('hdr').checked);
+  $('runin').disabled = !used;
+  $('runRow').style.opacity = used ? 1 : 0.45;
+}
 function exportText(how) {
   const d = deck(),
     mode = how || $('mode').value;
@@ -63,6 +75,7 @@ function exportText(how) {
     const dc = deckCellBlock(d);
     if (mode === 'change')
       return (
+        runTarget('cell') +
         CHANGE_REQUEST +
         '\n\nTHE BOX WHOSE CELL TO CHANGE: ' +
         target.name +
@@ -71,13 +84,22 @@ function exportText(how) {
         dk +
         dc
       );
-    return (mode === 'box' ? BOX_REQUEST : CELL_REQUEST) + '\n\nTHE BOX TO WRITE A CELL FOR: ' + target.name + vl + dk + dc;
+    return (
+      runTarget('cell') +
+      (mode === 'box' ? BOX_REQUEST : CELL_REQUEST) +
+      '\n\nTHE BOX TO WRITE A CELL FOR: ' +
+      target.name +
+      vl +
+      dk +
+      dc
+    );
   }
   const notes = $('hdr').checked ? layoutNotes(d) : '';
   const svg = $('hdr').checked && !IN_NB ? deckSVG(d) : '';
   return (
     ($('hdr').checked
-      ? (IN_NB ? forNotebook(REQUEST) : REQUEST) +
+      ? runTarget('notebook') +
+        (IN_NB ? forNotebook(REQUEST) : REQUEST) +
         '\n\n' +
         (notes ? 'LAYOUT (how the boxes are arranged on my canvas)\n' + notes + '\n\n' : '')
       : '') +
@@ -129,6 +151,7 @@ $('mode').onchange = () => {
     $(k).parentNode.style.opacity = c ? 0.45 : 1;
   });
   $('varsRow').style.display = c ? '' : 'none';
+  showRunRow();
   fresh();
 };
 $('vars').addEventListener('input', (e) => {
@@ -143,14 +166,29 @@ $('vars').addEventListener('input', (e) => {
 $('lay').onchange = fresh;
 $('hdr').onchange = () => {
   if ($('hdr').checked) $('lay').checked = true;
+  showRunRow();
   fresh();
 };
+$('runin').onchange = () => {
+  try {
+    localStorage.setItem(RUN_KEY, $('runin').value);
+  } catch {
+    /* not available here: carry on */
+  }
+  fresh();
+};
+try {
+  const saved = localStorage.getItem(RUN_KEY);
+  if (KIT.targets[saved]) $('runin').value = saved;
+} catch {
+  /* not available here: carry on */
+}
 $('copy').onclick = () => {
   if (!outEdited) $('out').value = exportText();
   $('out').select();
   copyOut($('out').value, $('status'), $('out'));
 };
-// "Copy box for Gemini": no window. Only if the browser refuses the clipboard is the text shown to copy by hand.
+// "Copy box for AI": no window. Only if the browser refuses the clipboard is the text shown to copy by hand.
 let codeTimer;
 async function codeBox() {
   const btn = $('code'),
@@ -180,9 +218,9 @@ async function codeBox() {
     return;
   }
   clearTimeout(codeTimer);
-  btn.textContent = 'Copied: paste into Gemini';
+  btn.textContent = 'Copied: paste into your AI';
   codeTimer = setTimeout(() => {
-    btn.textContent = 'Copy box for Gemini';
+    btn.textContent = 'Copy box for AI';
   }, 4000);
 }
 $('toAI').onclick = () => {
