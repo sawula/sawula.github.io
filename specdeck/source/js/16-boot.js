@@ -1,12 +1,11 @@
 // ---------- boot ----------
 if (IN_NB) {
   [...$('mode').options].forEach((o) => {
-    if (['selection', 'titles', 'json'].includes(o.value)) o.remove();
+    if (o.value === 'selection') o.remove();
   });
   $('mode').options[0].textContent = 'Write the whole notebook (every box)';
   $('hdr').checked = true;
-  $('lay').checked = false;
-  ['hdr', 'lay'].forEach((k) => ($(k).parentNode.style.display = 'none'));
+  $('hdr').parentNode.style.display = 'none';
 }
 buildPalette();
 state.lib = loadLib();

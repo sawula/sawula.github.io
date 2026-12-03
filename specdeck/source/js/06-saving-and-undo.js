@@ -33,7 +33,6 @@ function loadLib() {
   return seedDecks();
 }
 const fromB64 = (s) => decodeURIComponent(escape(atob(s)));
-const toB64 = (s) => btoa(unescape(encodeURIComponent(s)));
 function seedDecks() {
   const el = $('seed');
   let t = el.textContent;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="3g-web-1202-2213">
+<meta name="build" content="3h-web-1202-2314">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -939,20 +939,14 @@ textarea.mono {
       <button class="btn" id="undo" title="Undo (Ctrl/Cmd+Z)">↶</button>
       <button class="btn" id="redo" title="Redo (Ctrl/Cmd+Shift+Z)">↷</button>
       <button class="btn" id="dlDeck2" title="Download this deck as a text file, to keep it or hand it in">Download deck</button>
-      <button class="btn" id="saveBtn" title="Download a copy of this page with all your decks inside it">Save a copy…</button>
       <button class="btn primary" id="toAI">Copy for AI</button>
     </span>
     <details class="menu" id="menu"><summary>⋯</summary>
       <div class="pop">
         <span class="filebtn"><button class="btn" type="button" style="width:100%;text-align:left">Load deck text or notebook…</button><input type="file" id="file" accept=".txt,.md,.json,.ipynb,text/plain,application/json" aria-label="Load a deck text file, JSON file or notebook"></span>
-        <button class="btn" id="reset">Discard my changes (back to this file’s decks)</button>
-        <button class="btn" id="impBtn" title="Bring in decks saved by other copies of this app in this browser">Import decks from an older copy…</button>
-        <div id="impList"></div>
         <button class="btn" id="txtBtn">Edit this deck as text…</button>
         <button class="btn" id="cellBtn" style="display:none" title="Copy the text for a My spec deck cell, to paste into a text cell in your notebook">Copy text for the My spec deck cell</button>
-        <button class="btn" id="dlDeck">Download this deck as a text file</button>
         <button class="btn" id="dlImg">Save this deck as an image (PNG)</button>
-        <button class="btn" id="dlPage">Save a copy of this page with my decks inside</button>
         <div class="muted" id="menuMsg" style="padding:2px 6px"></div>
         <div class="muted" id="buildInfo" style="padding:2px 6px;font-size:11px"></div>
         <button class="btn danger" id="delDeck">Delete this deck</button>
@@ -991,8 +985,6 @@ textarea.mono {
           <select id="mode">
             <option value="whole">Whole deck, every box in full</option>
             <option value="selection">Selected box in full, rest collapsed</option>
-            <option value="titles">Whole deck, titles only</option>
-            <option value="json">Whole deck as JSON</option>
             <option value="cell">Add this box to my open notebook (just the cell)</option>
             <option value="change">Change a cell I already have</option>
           </select></label>
@@ -1004,7 +996,6 @@ textarea.mono {
           </select></label>
         <label class="f" id="varsRow" style="display:none">My variable names in the notebook (optional)<input type="text" id="vars" placeholder="for example: df is the cars table, top10 is the top ten"></label>
         <label style="display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13.5px"><input type="checkbox" id="hdr" checked> Start with a “write me a notebook” request</label>
-        <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13.5px"><input type="checkbox" id="lay" checked> Include box positions (lets a notebook restore your layout)</label>
         <div class="row"><button class="btn primary" id="copy">Copy text</button><span class="status" id="status" role="status"></span></div>
         <textarea class="mono" id="out" rows="16" aria-label="Export text (you can edit it)" style="margin-top:8px"></textarea>
       </div>
@@ -1795,7 +1786,6 @@ function loadLib() {
   return seedDecks();
 }
 const fromB64 = (s) => decodeURIComponent(escape(atob(s)));
-const toB64 = (s) => btoa(unescape(encodeURIComponent(s)));
 function seedDecks() {
   const el = $('seed');
   let t = el.textContent;
@@ -3496,17 +3486,15 @@ const runTarget = (kind) => {
 };
 function showRunRow() {
   const m = $('mode').value,
-    used = m === 'cell' || m === 'change' || (m !== 'json' && $('hdr').checked);
+    used = m === 'cell' || m === 'change' || $('hdr').checked;
   $('runin').disabled = !used;
   $('runRow').style.opacity = used ? 1 : 0.45;
 }
 function exportText(how) {
   const d = deck(),
     mode = how || $('mode').value;
-  if (mode === 'json') return JSON.stringify(d, null, 2);
-  const lay = $('lay').checked;
+  const lay = !IN_NB; // box positions go along, except inside a notebook, which keeps the deck itself
   let o = { layout: lay, dropEmpty: $('hdr').checked, noFolder: true };
-  if (mode === 'titles') o.state = (n) => (n.children.length ? 'expand' : 'title');
   let target = null;
   const isCell = mode === 'cell' || mode === 'change' || mode === 'box';
   if (mode === 'selection' || isCell) {
@@ -3628,10 +3616,8 @@ $('out').addEventListener('input', () => {
 });
 $('mode').onchange = () => {
   const c = $('mode').value === 'cell' || $('mode').value === 'change';
-  ['hdr', 'lay'].forEach((k) => {
-    $(k).disabled = c;
-    $(k).parentNode.style.opacity = c ? 0.45 : 1;
-  });
+  $('hdr').disabled = c;
+  $('hdr').parentNode.style.opacity = c ? 0.45 : 1;
   $('varsRow').style.display = c ? '' : 'none';
   showRunRow();
   fresh();
@@ -3645,9 +3631,7 @@ $('vars').addEventListener('input', (e) => {
   }
   fresh();
 });
-$('lay').onchange = fresh;
 $('hdr').onchange = () => {
-  if ($('hdr').checked) $('lay').checked = true;
   showRunRow();
   fresh();
 };
@@ -3820,81 +3804,6 @@ $('repl').onclick = () => {
     tmsg('Could not apply: ' + e.message, true);
   }
 };
-// Import: other copies of this app, opened from disk in the same browser, keep their decks in the same browser storage under their own slot.
-$('impBtn').onclick = () => {
-  const box = $('impList');
-  if (box.dataset.open) {
-    box.innerHTML = '';
-    delete box.dataset.open;
-    return;
-  }
-  box.dataset.open = '1';
-  const found = [],
-    seen = new Set(state.lib.map((d) => JSON.stringify(d.items.map((i) => [i.name, i.label, i.text, i.parent]))));
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!/^specdeck-v[34]/.test(k) || k === KEY) continue;
-      let arr;
-      try {
-        arr = JSON.parse(localStorage.getItem(k));
-      } catch {
-        continue;
-      }
-      if (!Array.isArray(arr)) continue;
-      arr.forEach((d) => {
-        if (!d || !Array.isArray(d.items) || !d.items.length) return;
-        const sig = JSON.stringify(d.items.map((i) => [i.name, i.label || i.type || '', i.text || i.desc || '', i.parent]));
-        if (seen.has(sig)) return;
-        seen.add(sig);
-        found.push({ d, slot: k.replace(/^specdeck-v\d-?/, '') || 'older' });
-      });
-    }
-  } catch {
-    /* not available here: carry on */
-  }
-  if (!found.length) {
-    box.innerHTML =
-      '<div class="muted" style="padding:4px 6px">No decks from other copies were found in this browser. (Browsers can keep copies of the file separate; if so, use Copy all decks in the old file and paste into the Text tab here.)</div>';
-    return;
-  }
-  box.innerHTML =
-    '<div class="muted" style="padding:4px 6px">Decks found in other copies. Click one to add it here.</div>' +
-    found
-      .map(
-        (f, i) =>
-          '<button class="btn" data-i="' +
-          i +
-          '" style="text-align:left;width:100%">' +
-          esc(f.d.name || 'Untitled') +
-          ' <span class="muted">· ' +
-          f.d.items.length +
-          ' boxes · copy ' +
-          esc(f.slot) +
-          '</span></button>'
-      )
-      .join('');
-  box.onclick = (e) => {
-    const b = e.target.closest('button[data-i]');
-    if (!b) return;
-    const f = found[+b.dataset.i];
-    try {
-      const c = JSON.parse(JSON.stringify(f.d));
-      const taken = (n) => state.lib.some((x) => x.name === n);
-      if (taken(c.name)) {
-        let n = c.name + ' (imported)',
-          k = 2;
-        while (taken(n)) n = c.name + ' (imported ' + k++ + ')';
-        c.name = n;
-      }
-      addDecks([c]);
-      b.disabled = true;
-      b.insertAdjacentHTML('beforeend', ' ✓ added');
-    } catch {
-      b.insertAdjacentHTML('beforeend', ' (could not add)');
-    }
-  };
-};
 $('addj').onclick = () => {
   try {
     addDecks(decksFromAny($('txt').value));
@@ -3971,18 +3880,6 @@ $('deckName').addEventListener('change', () => {
   save();
   refreshText();
 });
-$('reset').onclick = () => {
-  try {
-    if (!IN_NB) localStorage.removeItem(KEY);
-  } catch {
-    /* not available here: carry on */
-  }
-  state.lib = seedDecks();
-  state.ix = -1;
-  state.sel = null;
-  $('menu').open = false;
-  boot();
-};
 armDelete($('delDeck'), () => {
   if (state.ix < 0) return;
   state.lib.splice(state.ix, 1);
@@ -4010,13 +3907,10 @@ function showView() {
   $('deckFolder').style.display = home ? 'none' : '';
   $('homeBtn').style.display = home ? 'none' : '';
   $('delDeck').style.display = home ? 'none' : '';
-  $('dlDeck').style.display = home ? 'none' : '';
   $('dlImg').style.display = home ? 'none' : '';
   $('cellBtn').style.display = IN_NB && !home ? '' : 'none';
   if (IN_NB) {
-    ['deckFolder', 'dlDeck2', 'saveBtn', 'reset', 'impBtn', 'impList', 'dlDeck', 'dlPage'].forEach(
-      (k) => ($(k).style.display = 'none')
-    );
+    ['deckFolder', 'dlDeck2'].forEach((k) => ($(k).style.display = 'none'));
     // a notebook normally holds one deck; if it holds more, keep the way to reach and delete them
     if (state.lib.length <= 1) {
       $('homeBtn').style.display = 'none';
@@ -4318,60 +4212,19 @@ const slug = (s) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '') || 'deck';
-function pageCopy() {
-  const c = document.documentElement.cloneNode(true);
-  c.querySelector('#world').innerHTML = '<svg id="links"></svg>';
-  ['homeSvg', 'pal', 'bar', 'crumbs'].forEach((id) => {
-    const e = c.querySelector('#' + id);
-    if (e) e.innerHTML = '';
-  });
-  const dn = c.querySelector('#deckName');
-  if (dn) dn.removeAttribute('value');
-  const menu = c.querySelector('#menu');
-  if (menu) menu.removeAttribute('open');
-  const sd = c.querySelector('#side');
-  if (sd) sd.classList.remove('open');
-  const seed = c.querySelector('#seed'),
-    text = state.lib.map((d) => toText(d, { layout: true })).join('\n\n\n');
-  if (/<\//.test(text)) {
-    seed.setAttribute('data-b64', '1');
-    seed.textContent = toB64(text);
-  } else {
-    seed.removeAttribute('data-b64');
-    seed.textContent = text;
-  }
-  c.querySelector('meta[name=file-id]').setAttribute('content', Math.random().toString(36).slice(2, 10));
-  return '<!DOCTYPE html>\n' + c.outerHTML;
-}
-function menuMsg(ok) {
-  $('menuMsg').textContent = ok
-    ? 'Saved to your downloads.'
-    : 'The browser blocked the download here. Use Copy all decks in the Text tab instead.';
-}
-function dlDeckNow(fromMenu) {
+function dlDeckNow() {
   if (state.ix < 0) return;
   const ok = download(slug(deck().name) + '.txt', toText(deck(), { layout: true }) + '\n', 'text/plain');
-  if (fromMenu) menuMsg(ok);
   const n = $('savedNote');
   if (n)
     n.textContent = ok
       ? 'Deck downloaded to your Downloads folder.'
       : 'This page cannot download files. Use the Text tab to copy your deck instead.';
 }
-$('dlDeck').onclick = () => dlDeckNow(true);
-$('dlDeck2').onclick = () => dlDeckNow(false);
+$('dlDeck2').onclick = dlDeckNow;
 $('menu').addEventListener('toggle', () => {
   if (!$('menu').open) $('menuMsg').textContent = '';
 });
-function savePage() {
-  const ok = download('spec-deck.html', pageCopy(), 'text/html');
-  menuMsg(ok);
-  const n = $('savedNote');
-  if (n)
-    n.textContent = ok
-      ? 'Copy downloaded — look in your Downloads folder.'
-      : 'This page cannot download files. Use the Text tab to copy your decks instead.';
-}
 // ---- save as image (PNG), drawn straight onto a canvas ----
 function downloadBlob(name, blob) {
   try {
@@ -4775,8 +4628,6 @@ $('dlImg').onclick = () => {
   saveImage(null);
   $('menuMsg').textContent = 'Image saved to your downloads (if your browser allows downloads here).';
 };
-$('dlPage').onclick = savePage;
-$('saveBtn').onclick = savePage;
 // ---------- bridge: when this page sits inside another page (a notebook cell), keep that page's copy of the decks current ----------
 const embedded = window.parent !== window;
 let lastSent = null,
@@ -4822,12 +4673,11 @@ window.addEventListener('message', (e) => {
 // ---------- boot ----------
 if (IN_NB) {
   [...$('mode').options].forEach((o) => {
-    if (['selection', 'titles', 'json'].includes(o.value)) o.remove();
+    if (o.value === 'selection') o.remove();
   });
   $('mode').options[0].textContent = 'Write the whole notebook (every box)';
   $('hdr').checked = true;
-  $('lay').checked = false;
-  ['hdr', 'lay'].forEach((k) => ($(k).parentNode.style.display = 'none'));
+  $('hdr').parentNode.style.display = 'none';
 }
 buildPalette();
 state.lib = loadLib();

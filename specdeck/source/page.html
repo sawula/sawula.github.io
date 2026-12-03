@@ -24,20 +24,14 @@
       <button class="btn" id="undo" title="Undo (Ctrl/Cmd+Z)">↶</button>
       <button class="btn" id="redo" title="Redo (Ctrl/Cmd+Shift+Z)">↷</button>
       <button class="btn" id="dlDeck2" title="Download this deck as a text file, to keep it or hand it in">Download deck</button>
-      <button class="btn" id="saveBtn" title="Download a copy of this page with all your decks inside it">Save a copy…</button>
       <button class="btn primary" id="toAI">Copy for AI</button>
     </span>
     <details class="menu" id="menu"><summary>⋯</summary>
       <div class="pop">
         <span class="filebtn"><button class="btn" type="button" style="width:100%;text-align:left">Load deck text or notebook…</button><input type="file" id="file" accept=".txt,.md,.json,.ipynb,text/plain,application/json" aria-label="Load a deck text file, JSON file or notebook"></span>
-        <button class="btn" id="reset">Discard my changes (back to this file’s decks)</button>
-        <button class="btn" id="impBtn" title="Bring in decks saved by other copies of this app in this browser">Import decks from an older copy…</button>
-        <div id="impList"></div>
         <button class="btn" id="txtBtn">Edit this deck as text…</button>
         <button class="btn" id="cellBtn" style="display:none" title="Copy the text for a My spec deck cell, to paste into a text cell in your notebook">Copy text for the My spec deck cell</button>
-        <button class="btn" id="dlDeck">Download this deck as a text file</button>
         <button class="btn" id="dlImg">Save this deck as an image (PNG)</button>
-        <button class="btn" id="dlPage">Save a copy of this page with my decks inside</button>
         <div class="muted" id="menuMsg" style="padding:2px 6px"></div>
         <div class="muted" id="buildInfo" style="padding:2px 6px;font-size:11px"></div>
         <button class="btn danger" id="delDeck">Delete this deck</button>
@@ -76,8 +70,6 @@
           <select id="mode">
             <option value="whole">Whole deck, every box in full</option>
             <option value="selection">Selected box in full, rest collapsed</option>
-            <option value="titles">Whole deck, titles only</option>
-            <option value="json">Whole deck as JSON</option>
             <option value="cell">Add this box to my open notebook (just the cell)</option>
             <option value="change">Change a cell I already have</option>
           </select></label>
@@ -89,7 +81,6 @@
           </select></label>
         <label class="f" id="varsRow" style="display:none">My variable names in the notebook (optional)<input type="text" id="vars" placeholder="for example: df is the cars table, top10 is the top ten"></label>
         <label style="display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13.5px"><input type="checkbox" id="hdr" checked> Start with a “write me a notebook” request</label>
-        <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13.5px"><input type="checkbox" id="lay" checked> Include box positions (lets a notebook restore your layout)</label>
         <div class="row"><button class="btn primary" id="copy">Copy text</button><span class="status" id="status" role="status"></span></div>
         <textarea class="mono" id="out" rows="16" aria-label="Export text (you can edit it)" style="margin-top:8px"></textarea>
       </div>

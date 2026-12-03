@@ -18,60 +18,19 @@ const slug = (s) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '') || 'deck';
-function pageCopy() {
-  const c = document.documentElement.cloneNode(true);
-  c.querySelector('#world').innerHTML = '<svg id="links"></svg>';
-  ['homeSvg', 'pal', 'bar', 'crumbs'].forEach((id) => {
-    const e = c.querySelector('#' + id);
-    if (e) e.innerHTML = '';
-  });
-  const dn = c.querySelector('#deckName');
-  if (dn) dn.removeAttribute('value');
-  const menu = c.querySelector('#menu');
-  if (menu) menu.removeAttribute('open');
-  const sd = c.querySelector('#side');
-  if (sd) sd.classList.remove('open');
-  const seed = c.querySelector('#seed'),
-    text = state.lib.map((d) => toText(d, { layout: true })).join('\n\n\n');
-  if (/<\//.test(text)) {
-    seed.setAttribute('data-b64', '1');
-    seed.textContent = toB64(text);
-  } else {
-    seed.removeAttribute('data-b64');
-    seed.textContent = text;
-  }
-  c.querySelector('meta[name=file-id]').setAttribute('content', Math.random().toString(36).slice(2, 10));
-  return '<!DOCTYPE html>\n' + c.outerHTML;
-}
-function menuMsg(ok) {
-  $('menuMsg').textContent = ok
-    ? 'Saved to your downloads.'
-    : 'The browser blocked the download here. Use Copy all decks in the Text tab instead.';
-}
-function dlDeckNow(fromMenu) {
+function dlDeckNow() {
   if (state.ix < 0) return;
   const ok = download(slug(deck().name) + '.txt', toText(deck(), { layout: true }) + '\n', 'text/plain');
-  if (fromMenu) menuMsg(ok);
   const n = $('savedNote');
   if (n)
     n.textContent = ok
       ? 'Deck downloaded to your Downloads folder.'
       : 'This page cannot download files. Use the Text tab to copy your deck instead.';
 }
-$('dlDeck').onclick = () => dlDeckNow(true);
-$('dlDeck2').onclick = () => dlDeckNow(false);
+$('dlDeck2').onclick = dlDeckNow;
 $('menu').addEventListener('toggle', () => {
   if (!$('menu').open) $('menuMsg').textContent = '';
 });
-function savePage() {
-  const ok = download('spec-deck.html', pageCopy(), 'text/html');
-  menuMsg(ok);
-  const n = $('savedNote');
-  if (n)
-    n.textContent = ok
-      ? 'Copy downloaded — look in your Downloads folder.'
-      : 'This page cannot download files. Use the Text tab to copy your decks instead.';
-}
 // ---- save as image (PNG), drawn straight onto a canvas ----
 function downloadBlob(name, blob) {
   try {
@@ -475,5 +434,3 @@ $('dlImg').onclick = () => {
   saveImage(null);
   $('menuMsg').textContent = 'Image saved to your downloads (if your browser allows downloads here).';
 };
-$('dlPage').onclick = savePage;
-$('saveBtn').onclick = savePage;

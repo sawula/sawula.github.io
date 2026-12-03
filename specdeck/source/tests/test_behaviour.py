@@ -166,16 +166,6 @@ def session(browser, html, embedded):
                 L('#homeSvg g.deck').first.click(); L('#dlDeck2').click()
             trace.append(('deck file', tidy(open(d.value.path(), encoding='utf-8').read())))
         step('download deck', download)
-        def copy_of_page():
-            with page.expect_download() as d:
-                L('#saveBtn').click()
-            saved = open(d.value.path(), encoding='utf-8').read()
-            other = browser.new_page(); bad = []
-            other.on('pageerror', lambda e: bad.append(str(e)))
-            other.route('http://localhost/**', lambda r: r.fulfill(content_type='text/html; charset=utf-8', body=saved))
-            other.goto('http://localhost/copy.html'); other.wait_for_timeout(900)
-            trace.append(('saved copy opens', [len(bad), other.locator('#world > [data-id], #homeSvg g.deck').count()])); other.close()
-        step('save a copy of the page', copy_of_page)
     ctx.close()
     return trace, errors
 

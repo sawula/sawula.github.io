@@ -14,17 +14,15 @@ const runTarget = (kind) => {
 };
 function showRunRow() {
   const m = $('mode').value,
-    used = m === 'cell' || m === 'change' || (m !== 'json' && $('hdr').checked);
+    used = m === 'cell' || m === 'change' || $('hdr').checked;
   $('runin').disabled = !used;
   $('runRow').style.opacity = used ? 1 : 0.45;
 }
 function exportText(how) {
   const d = deck(),
     mode = how || $('mode').value;
-  if (mode === 'json') return JSON.stringify(d, null, 2);
-  const lay = $('lay').checked;
+  const lay = !IN_NB; // box positions go along, except inside a notebook, which keeps the deck itself
   let o = { layout: lay, dropEmpty: $('hdr').checked, noFolder: true };
-  if (mode === 'titles') o.state = (n) => (n.children.length ? 'expand' : 'title');
   let target = null;
   const isCell = mode === 'cell' || mode === 'change' || mode === 'box';
   if (mode === 'selection' || isCell) {
@@ -146,10 +144,8 @@ $('out').addEventListener('input', () => {
 });
 $('mode').onchange = () => {
   const c = $('mode').value === 'cell' || $('mode').value === 'change';
-  ['hdr', 'lay'].forEach((k) => {
-    $(k).disabled = c;
-    $(k).parentNode.style.opacity = c ? 0.45 : 1;
-  });
+  $('hdr').disabled = c;
+  $('hdr').parentNode.style.opacity = c ? 0.45 : 1;
   $('varsRow').style.display = c ? '' : 'none';
   showRunRow();
   fresh();
@@ -163,9 +159,7 @@ $('vars').addEventListener('input', (e) => {
   }
   fresh();
 });
-$('lay').onchange = fresh;
 $('hdr').onchange = () => {
-  if ($('hdr').checked) $('lay').checked = true;
   showRunRow();
   fresh();
 };
@@ -337,81 +331,6 @@ $('repl').onclick = () => {
   } catch (e) {
     tmsg('Could not apply: ' + e.message, true);
   }
-};
-// Import: other copies of this app, opened from disk in the same browser, keep their decks in the same browser storage under their own slot.
-$('impBtn').onclick = () => {
-  const box = $('impList');
-  if (box.dataset.open) {
-    box.innerHTML = '';
-    delete box.dataset.open;
-    return;
-  }
-  box.dataset.open = '1';
-  const found = [],
-    seen = new Set(state.lib.map((d) => JSON.stringify(d.items.map((i) => [i.name, i.label, i.text, i.parent]))));
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!/^specdeck-v[34]/.test(k) || k === KEY) continue;
-      let arr;
-      try {
-        arr = JSON.parse(localStorage.getItem(k));
-      } catch {
-        continue;
-      }
-      if (!Array.isArray(arr)) continue;
-      arr.forEach((d) => {
-        if (!d || !Array.isArray(d.items) || !d.items.length) return;
-        const sig = JSON.stringify(d.items.map((i) => [i.name, i.label || i.type || '', i.text || i.desc || '', i.parent]));
-        if (seen.has(sig)) return;
-        seen.add(sig);
-        found.push({ d, slot: k.replace(/^specdeck-v\d-?/, '') || 'older' });
-      });
-    }
-  } catch {
-    /* not available here: carry on */
-  }
-  if (!found.length) {
-    box.innerHTML =
-      '<div class="muted" style="padding:4px 6px">No decks from other copies were found in this browser. (Browsers can keep copies of the file separate; if so, use Copy all decks in the old file and paste into the Text tab here.)</div>';
-    return;
-  }
-  box.innerHTML =
-    '<div class="muted" style="padding:4px 6px">Decks found in other copies. Click one to add it here.</div>' +
-    found
-      .map(
-        (f, i) =>
-          '<button class="btn" data-i="' +
-          i +
-          '" style="text-align:left;width:100%">' +
-          esc(f.d.name || 'Untitled') +
-          ' <span class="muted">· ' +
-          f.d.items.length +
-          ' boxes · copy ' +
-          esc(f.slot) +
-          '</span></button>'
-      )
-      .join('');
-  box.onclick = (e) => {
-    const b = e.target.closest('button[data-i]');
-    if (!b) return;
-    const f = found[+b.dataset.i];
-    try {
-      const c = JSON.parse(JSON.stringify(f.d));
-      const taken = (n) => state.lib.some((x) => x.name === n);
-      if (taken(c.name)) {
-        let n = c.name + ' (imported)',
-          k = 2;
-        while (taken(n)) n = c.name + ' (imported ' + k++ + ')';
-        c.name = n;
-      }
-      addDecks([c]);
-      b.disabled = true;
-      b.insertAdjacentHTML('beforeend', ' ✓ added');
-    } catch {
-      b.insertAdjacentHTML('beforeend', ' (could not add)');
-    }
-  };
 };
 $('addj').onclick = () => {
   try {
