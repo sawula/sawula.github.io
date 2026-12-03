@@ -81,8 +81,14 @@
             <option value="cell">Add this box to my open notebook (just the cell)</option>
             <option value="change">Change a cell I already have</option>
           </select></label>
+        <label class="f" id="runRow">Notebook will run in
+          <select id="runin">
+            <option value="colab" selected>Colab</option>
+            <option value="lab">JupyterLab</option>
+            <option value="lite">JupyterLite (untested)</option>
+          </select></label>
         <label class="f" id="varsRow" style="display:none">My variable names in the notebook (optional)<input type="text" id="vars" placeholder="for example: df is the cars table, top10 is the top ten"></label>
-        <label style="display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13.5px"><input type="checkbox" id="hdr"> Start with a “write me a notebook” request</label>
+        <label style="display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13.5px"><input type="checkbox" id="hdr" checked> Start with a “write me a notebook” request</label>
         <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13.5px"><input type="checkbox" id="lay" checked> Include box positions (lets a notebook restore your layout)</label>
         <div class="row"><button class="btn primary" id="copy">Copy text</button><span class="status" id="status" role="status"></span></div>
         <textarea class="mono" id="out" rows="16" aria-label="Export text (you can edit it)" style="margin-top:8px"></textarea>

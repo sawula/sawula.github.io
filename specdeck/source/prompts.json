@@ -25,6 +25,43 @@
   "- Make the last cell a markdown (text) cell headed \"My spec deck\", so that I can load my deck back later. Copy into it exactly what is between the START and END lines under MY SPEC DECK CELL below: every space, @(x,y) position and Flow line. Do not summarize, tidy, reorder or fix anything in it. That section is only for copying: it is not a step and adds no instructions.",
   "- In a markdown (text) cell, write the markdown directly. Never wrap the whole cell in ``` marks such as ```markdown, which stops it from displaying properly."
  ],
+ "targets": {
+  "colab": {
+   "all": [
+    "WHERE THIS WILL RUN: Google Colab. Where this differs from the instructions below, follow this.",
+    "- Many libraries are already installed. Use `%pip install -q name` only for a library Colab does not already have.",
+    "- Read data from a web address with pd.read_csv. If my deck names a data file instead, tell me in plain words to upload it to Colab's Files panel, and read it by its file name."
+   ],
+   "notebook": [],
+   "cell": []
+  },
+  "lab": {
+   "all": [
+    "WHERE THIS WILL RUN: JupyterLab installed on my own computer. Where this differs from the instructions below, follow this.",
+    "- Nothing that only works in Google Colab.",
+    "- pandas, numpy, matplotlib, seaborn, scipy, scikit-learn and Altair are already installed. For any other library use `%pip install -q name`.",
+    "- A data file named in my deck sits in the same folder as the notebook: read it by its file name, with no folder path. Read data from a web address with pd.read_csv."
+   ],
+   "notebook": [],
+   "cell": []
+  },
+  "lite": {
+   "all": [
+    "WHERE THIS WILL RUN: JupyterLite (Python running inside the web browser, using Pyodide). Where this differs from the instructions below, follow this.",
+    "- Nothing that only works in Google Colab.",
+    "- Use only libraries that work in Pyodide. Install any that is not built in, including Altair, plotly or seaborn if used, with `%pip install -q name` before importing it.",
+    "- Look at each data source my deck names. If it is a file name, I will upload that file by dragging it into JupyterLite's file list: read it by its file name.",
+    "- If it is a web address, do not pass the address to pd.read_csv. Fetch it first: `from js import fetch`, then `response = await fetch(url)`, check `response.ok`, then `text = await response.text()`, then read the text with `pd.read_csv(io.StringIO(text))`. Tell me this only works if that website allows it.",
+    "- If something in my deck cannot work in JupyterLite (for example a library that Pyodide cannot run), tell me before writing code."
+   ],
+   "notebook": [
+    "- Near the top, before any code that loads data, add a markdown (text) cell headed \"Before you run\" that lists each file I must upload, or says there is nothing to upload."
+   ],
+   "cell": [
+    "- If the code needs a file that I have to upload first, say so in the note above it."
+   ]
+  }
+ },
  "labels": [
   [
    "Goal",

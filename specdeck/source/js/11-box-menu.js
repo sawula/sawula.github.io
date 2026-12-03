@@ -183,7 +183,7 @@ function inspector() {
         '"></div>') +
     (isDet
       ? ''
-      : '<div class="r"><button class="btn" id="code" title="Copies a request: Gemini adds or updates the cell for this box">Copy box for Gemini</button></div>') +
+      : '<div class="r"><button class="btn" id="code" title="Copies a request: your AI adds or updates the cell for this box">Copy box for AI</button></div>') +
     '<div class="r">' +
     (isDet ? '' : '<button class="btn" id="inside" title="Add a new box inside this one">+ Inside</button>') +
     (isF || isDet ? '' : '<button class="btn" id="dup">Duplicate</button>') +
