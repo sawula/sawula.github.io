@@ -45,18 +45,6 @@ $('deckName').addEventListener('change', () => {
   save();
   refreshText();
 });
-$('reset').onclick = () => {
-  try {
-    if (!IN_NB) localStorage.removeItem(KEY);
-  } catch {
-    /* not available here: carry on */
-  }
-  state.lib = seedDecks();
-  state.ix = -1;
-  state.sel = null;
-  $('menu').open = false;
-  boot();
-};
 armDelete($('delDeck'), () => {
   if (state.ix < 0) return;
   state.lib.splice(state.ix, 1);
@@ -84,13 +72,10 @@ function showView() {
   $('deckFolder').style.display = home ? 'none' : '';
   $('homeBtn').style.display = home ? 'none' : '';
   $('delDeck').style.display = home ? 'none' : '';
-  $('dlDeck').style.display = home ? 'none' : '';
   $('dlImg').style.display = home ? 'none' : '';
   $('cellBtn').style.display = IN_NB && !home ? '' : 'none';
   if (IN_NB) {
-    ['deckFolder', 'dlDeck2', 'saveBtn', 'reset', 'impBtn', 'impList', 'dlDeck', 'dlPage'].forEach(
-      (k) => ($(k).style.display = 'none')
-    );
+    ['deckFolder', 'dlDeck2'].forEach((k) => ($(k).style.display = 'none'));
     // a notebook normally holds one deck; if it holds more, keep the way to reach and delete them
     if (state.lib.length <= 1) {
       $('homeBtn').style.display = 'none';
