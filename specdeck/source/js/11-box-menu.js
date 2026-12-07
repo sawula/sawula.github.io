@@ -95,9 +95,6 @@ function bind(id, set) {
     refreshText();
   });
 }
-bind('f-ddesc', (v) => {
-  deck().desc = v;
-});
 function armDelete(btn, fn, msg) {
   let armed = false,
     t;

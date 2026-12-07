@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="3i-web-1203-0908">
+<meta name="build" content="web-1206-2209">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -970,7 +970,6 @@ textarea.mono {
     <div id="side"><div id="dlgbox"><button id="dlgx" aria-label="Close">×</button>
       <div class="tabs"><button data-t="text">Text</button><button data-t="ai">For AI</button></div>
       <div class="pane" id="pane-text">
-        <label class="f" style="margin-top:0">Deck description (optional)<textarea id="f-ddesc" rows="2" style="display:block;width:100%;margin-top:2px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit"></textarea></label>
         <h2 style="margin-top:12px">Deck as plain text</h2>
         <p class="muted" style="margin:0">Same deck, written as an outline. <b>#</b> = deck, <b>- Label: Title</b> = a box with its text indented below, and boxes indented under it are inside it. <b>Flow: A → B</b> = arrow. Positions are the <code>@(x,y) wxh</code> at the end of a line and can be deleted.</p>
         <textarea class="mono" id="txt" rows="22" spellcheck="false" aria-label="Deck as plain text" style="margin-top:8px"></textarea>
@@ -3239,9 +3238,6 @@ function bind(id, set) {
     refreshText();
   });
 }
-bind('f-ddesc', (v) => {
-  deck().desc = v;
-});
 function armDelete(btn, fn, msg) {
   let armed = false,
     t;
@@ -3583,7 +3579,6 @@ function refreshText() {
   if (state.ix < 0) return;
   if (state.tab === 'text') {
     $('txt').value = toText(deck(), { layout: true });
-    if (document.activeElement !== $('f-ddesc')) $('f-ddesc').value = deck().desc || '';
   }
   if (state.tab === 'ai' && document.activeElement !== $('vars')) $('vars').value = deck().vars || '';
   if (state.tab === 'ai' && !outEdited) {
