@@ -65,6 +65,11 @@
  },
  "labels": [
   [
+   "Question",
+   "#cdb4f6",
+   "🟪"
+  ],
+  [
    "Goal",
    "#cdb4f6",
    "🟪"
@@ -98,6 +103,16 @@
    "Style",
    "#dcdce4",
    "⬜"
+  ],
+  [
+   "Output",
+   "#b4e29a",
+   "🟩"
+  ],
+  [
+   "Answer",
+   "#e3d6fb",
+   "🟪"
   ]
  ],
  "alias": {
@@ -105,7 +120,6 @@
   "model": "process",
   "train": "process",
   "edge": "edge case",
-  "output": "file",
   "chart": "data viz",
   "viz": "data viz",
   "visualization": "data viz",
@@ -117,25 +131,13 @@
    "Success looks like:"
   ],
   "data": [
-   "Source:",
-   "One row is a:",
-   "Fields (name – type):",
-   "Exceptions:"
+   ">Source",
+   ">Fields",
+   ">Cleaning",
+   ">Merge"
   ],
   "process": [
-   "Add column:",
-   "Change type:",
-   "Count:",
-   "Filter rows:",
-   "Group by:",
-   "Handle missing values:",
-   "Merge with:",
-   "Pivot:",
-   "Remove duplicates:",
-   "Rename column:",
-   "Select columns:",
-   "Sort by:",
-   "Transform values:"
+   ">Transform"
   ],
   "file": [
    "Format:",
@@ -180,6 +182,11 @@
    "Code:",
    "Avoid:",
    "Explanations:"
+  ],
+  "output": [
+   ">Data structure",
+   ">Visualization|Data viz",
+   ">Interpretation"
   ]
  },
  "starters": {
@@ -299,5 +306,57 @@
   "- In a markdown (text) cell, write the markdown directly. Never wrap the whole cell in ``` marks such as ```markdown, which stops it from displaying properly.",
   "",
   "(If no box is named below, tell me to select a box on my canvas first and stop.)"
- ]
+ ],
+ "sub": {
+  "source": [
+   "Where to find it:",
+   "Name or web address:"
+  ],
+  "fields": [
+   "dtypes:",
+   "definitions:",
+   "One row is a:"
+  ],
+  "cleaning": [
+   ">Expectations",
+   ">Missing values"
+  ],
+  "expectations": [
+   "Should be true:"
+  ],
+  "missing values": [
+   "Which columns:",
+   "What to do:"
+  ],
+  "merge": [
+   "Merge with:",
+   "Join on:",
+   "Rows with no match:"
+  ],
+  "transform": [
+   "Add column:",
+   "Select columns:",
+   "Filter rows:",
+   "Sort by:",
+   "Group by:",
+   "Pivot:"
+  ],
+  "compute statistics": [
+   "Descriptive statistics:",
+   "Inferential statistics:"
+  ],
+  "model": [
+   "Hyperparameters:",
+   "Fit:",
+   "Predict:",
+   "Evaluate:"
+  ],
+  "data structure": [
+   "One row is a:",
+   "Fields (name – type):"
+  ],
+  "interpretation": [
+   "What the result means:"
+  ]
+ }
 }

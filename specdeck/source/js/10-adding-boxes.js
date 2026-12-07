@@ -55,6 +55,8 @@ function addPrompts(fid, names) {
   const n0 = d.items.length;
   commit(() =>
     growTracked(d, () => {
+      const oldBot = new Map();
+      for (let q = f; q; q = q.parent && byId(q.parent)) oldBot.set(q.id, q.y + q.h);
       let q = f;
       while (q) {
         delete q.collapsed;
@@ -69,7 +71,7 @@ function addPrompts(fid, names) {
           id: nid(),
           kind: 'card',
           name: pName(p),
-          label: 'Detail',
+          label: pBox(p) ? p.split('|')[1] || lab(f) : 'Detail',
           text: p.includes('=') ? p.split('=').slice(1).join('=') : '',
           x,
           y,
@@ -87,6 +89,20 @@ function addPrompts(fid, names) {
         a.h = Math.max(a.h, rr.y + rr.h + 20 - a.y);
         rr = { x: a.x, y: a.y, w: a.w, h: a.h };
         a = a.parent && byId(a.parent);
+      }
+      // a box inside another that grew: slide its later neighbours down, and grow the box around them
+      for (let b = f; b.parent; b = byId(b.parent)) {
+        const p = byId(b.parent),
+          ob = oldBot.get(b.id),
+          delta = b.y + b.h - ob;
+        if (delta <= 0) continue;
+        const mv = (it) => {
+          it.y += delta;
+          d.items.filter((c) => c.parent === it.id).forEach(mv);
+        };
+        d.items.filter((s) => s.parent === p.id && s.id !== b.id && s.y >= ob - 2).forEach(mv);
+        const ks = d.items.filter((s) => s.parent === p.id);
+        p.h = Math.max(p.h, Math.max(...ks.map((s) => s.y + s.h)) + 20 - p.y);
       }
       settle(d);
     })
@@ -210,15 +226,17 @@ function addStarter() {
   const r = rectOf(),
     v = state.v,
     gap = 90,
-    total = 3 * CW + 2 * gap;
+    names = ['Question', 'Data', 'Process', 'Output', 'Answer'],
+    total = names.length * CW + (names.length - 1) * gap;
   const cx = (r.width / 2 - v.x) / v.k,
     cy = (r.height / 2 - v.y) / v.k,
     x0 = Math.round((cx - total / 2) / 10) * 10,
     y0 = Math.round((cy - 10) / 10) * 10;
-  const mk = (n, i) => ({
+  const ph = { Question: 'Write your question', Data: 'Name this data', Process: 'Name this process', Output: 'Name this output', Answer: 'Write your answer' };
+  const bs = names.map((n, i) => ({
     id: nid(),
     kind: 'card',
-    name: { Data: 'Name this data', Process: 'Name this step', 'Data viz': 'Name this chart' }[n],
+    name: ph[n],
     label: n,
     ph: true,
     text: '',
@@ -226,24 +244,10 @@ function addStarter() {
     y: y0,
     w: CW,
     h: 130
-  });
-  const goal = {
-    id: nid(),
-    kind: 'card',
-    name: 'Name this goal',
-    label: 'Goal',
-    ph: true,
-    text: '',
-    x: x0 + CW + gap,
-    y: y0 - 170,
-    w: CW,
-    h: 110
-  };
-  const bs = ['Data', 'Process', 'Data viz'].map(mk);
+  }));
   commit(() => {
-    deck().items.push(goal);
     bs.forEach((b) => deck().items.push(b));
-    deck().links.push({ a: bs[0].id, b: bs[1].id }, { a: bs[1].id, b: bs[2].id });
+    for (let i = 0; i < bs.length - 1; i++) deck().links.push({ a: bs[i].id, b: bs[i + 1].id });
   });
   select(null);
 }
