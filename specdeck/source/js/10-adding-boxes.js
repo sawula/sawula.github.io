@@ -48,7 +48,7 @@ function addPrompts(fid, names) {
     f = byId(fid);
   if (!f) return;
   const have = new Set(d.items.filter((x) => x.parent === f.id).map((x) => x.name.toLowerCase()));
-  const ps = (names || STARTERS[kindFor(f)] || promptsFor(f)).filter(
+  const ps = (names || STARTERS[kindFor(f)] || promptsFor(f).filter((p) => !isOpt(p))).filter(
     (p) => !have.has(pName(p).toLowerCase()) || (names && names.length === 1 && isRep(p))
   );
   if (!ps.length) return;
@@ -124,7 +124,7 @@ function openDetMenu(id, btn) {
   if (!left.length) return;
   const have = haveOf(d, f),
     fresh = left.filter((p) => !p.includes('=') && !have.has(pName(p).toLowerCase()));
-  const st = (STARTERS[kindFor(f)] || fresh).filter((p) => fresh.includes(p));
+  const st = (STARTERS[kindFor(f)] || fresh.filter((p) => !isOpt(p))).filter((p) => fresh.includes(p));
   const m = document.createElement('div');
   m.id = 'detmenu';
   const row = (t, names, cls) =>
