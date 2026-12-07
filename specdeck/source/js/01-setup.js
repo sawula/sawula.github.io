@@ -36,19 +36,23 @@ const kindKey = (it) => {
   return ALIAS[k] || k;
 };
 const CHART_TYPES = KIT.chartTypes;
+const SUB = KIT.sub || {};
 const promptsFor = (it) => {
+  const t = ((it && it.name) || '').trim().toLowerCase();
+  if (lab(it) !== 'Detail' && SUB[t]) return SUB[t]; // a box named Transform, Fields, ... has its own short list
   let k = lab(it).toLowerCase();
   k = ALIAS[k] || k;
   const ps = PROMPTS[k];
   return ps
-    ? k === 'process'
+    ? k === 'process' || (ps.length && ps.every((p) => p[0] === '>'))
       ? ps
       : ps.concat(['Insight:'], k === 'data viz' ? CHART_TYPES.map((t) => 'Chart type=' + t) : [])
     : [];
 };
 // A prompt like "Chart type=Bar chart" makes a Detail box titled "Chart type" with the text already filled in.
 const COMMON = KIT.common;
-const pName = (p) => p.split('=')[0].replace(/:$/, '');
+const pName = (p) => p.split('=')[0].replace(/^>/, '').split('|')[0].replace(/:$/, ''); // ">Title|Label" is a prompt that adds a box, not a detail
+const pBox = (p) => p[0] === '>';
 const colorOf = (it) => {
   let k = lab(it).toLowerCase();
   k = ALIAS[k] || k;
