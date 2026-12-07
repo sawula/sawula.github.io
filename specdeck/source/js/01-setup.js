@@ -44,7 +44,7 @@ const promptsFor = (it) => {
   k = ALIAS[k] || k;
   const ps = PROMPTS[k];
   return ps
-    ? k === 'process' || (ps.length && ps.every((p) => p[0] === '>'))
+    ? k === 'process' || ps.some((p) => p[0] === '>')
       ? ps
       : ps.concat(['Insight:'], k === 'data viz' ? CHART_TYPES.map((t) => 'Chart type=' + t) : [])
     : [];
@@ -53,6 +53,8 @@ const promptsFor = (it) => {
 const COMMON = KIT.common;
 const pName = (p) => p.split('=')[0].replace(/^>/, '').split('|')[0].replace(/:$/, ''); // ">Title|Label" is a prompt that adds a box, not a detail
 const pBox = (p) => p[0] === '>';
+const OPTIONAL = new Set(KIT.optional || []); // prompts left out of "Add all" (still in the list)
+const isOpt = (p) => OPTIONAL.has(pName(p).toLowerCase());
 const colorOf = (it) => {
   let k = lab(it).toLowerCase();
   k = ALIAS[k] || k;
