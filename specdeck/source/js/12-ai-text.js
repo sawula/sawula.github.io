@@ -111,7 +111,6 @@ function refreshText() {
   if (state.ix < 0) return;
   if (state.tab === 'text') {
     $('txt').value = toText(deck(), { layout: true });
-    if (document.activeElement !== $('f-ddesc')) $('f-ddesc').value = deck().desc || '';
   }
   if (state.tab === 'ai' && document.activeElement !== $('vars')) $('vars').value = deck().vars || '';
   if (state.tab === 'ai' && !outEdited) {
