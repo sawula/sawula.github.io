@@ -45,6 +45,26 @@ const foot = (d, it) =>
   BOXPLUS +
   '</button></div>';
 // A big block shows its kind before its title ("PROCESS · Rank countries"); a box inside one of the same kind does not repeat it.
+// Box text with the words a prompt fills in (group:, select:, ...) in italics; the text itself stays plain.
+const PROMPT_WORDS = new Set(
+  Object.values(KIT.prompts)
+    .concat(Object.values(SUB))
+    .flat()
+    .filter((p) => p.includes('=') && !p.startsWith('Chart type='))
+    .flatMap((p) =>
+      [
+        ...p
+          .split('=')
+          .slice(1)
+          .join('=')
+          .matchAll(/^\s*([A-Za-z][\w ]*):/gm)
+      ].map((m) => m[1].toLowerCase())
+    )
+);
+const textHTML = (t) =>
+  esc(t || '').replace(/^(\s*(?:• )?)([A-Za-z][\w ]*):/gm, (all, pre, w) =>
+    PROMPT_WORDS.has(w.toLowerCase()) ? pre + '<em>' + w + ':</em>' : all
+  );
 function showKind(it, d) {
   const l = showLab(it),
     p = it.parent && d.items.find((i) => i.id === it.parent);
@@ -71,10 +91,12 @@ function itemHTML(it, d) {
     const fc = colorOf(it),
       meta2 = it.step ? 'step ' + it.step : '';
     return (
-      '<div class="ft" data-ft="1"' +
+      '<div class="ft' +
+      (showKind(it, d) ? ' two' : '') +
+      '" data-ft="1"' +
       (fc ? ' style="background:' + fc + '"' : '') +
       '><button class="tgl" data-toggle="1" title="Collapse">▾</button>' +
-      (showKind(it, d) ? '<i class="fk">' + esc(l) + ' · </i>' : '') + // the kind before the title (I-125)
+      (showKind(it, d) ? '<i class="fk">' + esc(l) + '</i>' : '') + // the kind in small capitals above the title, as on Question and Answer (I-125)
       '<b class="ttl' +
       pc(it) +
       '">' +
@@ -82,7 +104,7 @@ function itemHTML(it, d) {
       '</b>' +
       (meta2 ? '<span>' + meta2 + '</span>' : '') +
       '</div>' +
-      (it.th ? '<div class="ftxt" style="height:' + (it.th - 4) + 'px">' + esc(it.text || '') + '</div>' : '') +
+      (it.th ? '<div class="ftxt" style="height:' + (it.th - 4) + 'px">' + textHTML(it.text) + '</div>' : '') +
       (canAdd(it) ? foot(d, it) : '') +
       h
     );
@@ -118,7 +140,7 @@ function itemHTML(it, d) {
     '<div class="bd' +
     (it.text ? '' : ' empty') +
     '">' +
-    esc(it.text || '') +
+    textHTML(it.text) +
     '</div></div>' +
     (canAdd(it) ? foot(d, it) : '') +
     colbl +
