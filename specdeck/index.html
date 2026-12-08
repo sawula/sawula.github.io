@@ -3136,7 +3136,13 @@ function addStarter() {
     cy = (r.height / 2 - v.y) / v.k,
     x0 = Math.round((cx - total / 2) / 10) * 10,
     y0 = Math.round((cy - 10) / 10) * 10;
-  const ph = { Question: 'Write your question', Data: 'Name this data', Process: 'Name this process', Output: 'Name this output', Answer: 'Write your answer' };
+  const ph = {
+    Question: 'Write your question',
+    Data: 'Name this data',
+    Process: 'Name this process',
+    Output: 'Name this output',
+    Answer: 'Write your answer'
+  };
   const bs = names.map((n, i) => ({
     id: nid(),
     kind: 'card',
