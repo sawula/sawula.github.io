@@ -54,7 +54,7 @@ const COMMON = KIT.common;
 const pName = (p) => p.split('=')[0].replace(/^>/, '').split('|')[0].replace(/:$/, ''); // ">Title|Label" is a prompt that adds a box, not a detail
 const pBox = (p) => p[0] === '>';
 const OPTIONAL = new Set(KIT.optional || []); // prompts left out of "Add all" (still in the list)
-const isOpt = (p) => OPTIONAL.has(pName(p).toLowerCase());
+const isOpt = (p, f) => OPTIONAL.has(pName(p).toLowerCase()) || (!!f && OPTIONAL.has(kindKey(f) + ':' + pName(p).toLowerCase())); // "data:merge" is optional only on Data boxes
 const colorOf = (it) => {
   let k = lab(it).toLowerCase();
   k = ALIAS[k] || k;

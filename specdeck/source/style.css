@@ -607,6 +607,7 @@ button {
   color: #2b3036;
   margin-top: 3px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere; /* long web addresses wrap instead of being cut off */
 }
 .bd.empty {
   min-height: 30px;
@@ -624,6 +625,7 @@ button {
   pointer-events: auto;
   z-index: 4;
   cursor: grab;
+  overflow-wrap: anywhere;
 }
 .ftxt textarea {
   display: block;
@@ -658,6 +660,7 @@ button {
   user-select: text;
   -webkit-user-select: text;
   cursor: text;
+  overflow-wrap: anywhere;
 }
 .h {
   position: absolute;

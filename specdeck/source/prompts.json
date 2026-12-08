@@ -133,8 +133,10 @@
    "Success looks like:"
   ],
   "data": [
-   ">Source",
-   ">Fields",
+   "Source:",
+   "dtypes:",
+   "One row is a:",
+   "definitions:",
    ">Cleaning",
    ">Merge",
    ">Check"
@@ -399,6 +401,10 @@
   ]
  },
  "optional": [
+  "data:one row is a",
+  "data:definitions",
+  "data:cleaning",
+  "data:merge",
   "check",
   "compute statistics",
   "model"
