@@ -250,6 +250,7 @@ function addStarter() {
     for (let i = 0; i < bs.length - 1; i++) deck().links.push({ a: bs[i].id, b: bs[i + 1].id });
   });
   select(null);
+  fit(); // five boxes in a row are wider than the window at 100%
 }
 function buildPalette() {
   $('startBtn').onclick = addStarter;
