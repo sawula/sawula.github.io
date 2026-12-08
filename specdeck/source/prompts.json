@@ -346,7 +346,7 @@
    "Filter rows:",
    "Sort by:",
    "Group by:",
-   "Pivot:"
+   "Crosstab:"
   ],
   "compute statistics": [
    "Descriptive statistics:",
