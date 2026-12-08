@@ -125,7 +125,7 @@ function openDetMenu(id, btn) {
   const left = leftOf(d, f);
   if (!left.length) return;
   const have = haveOf(d, f),
-    fresh = left.filter((p) => !p.includes('=') && !have.has(pName(p).toLowerCase()));
+    fresh = left.filter((p) => !p.startsWith('Chart type=') && !have.has(pName(p).toLowerCase())); // chart types are picked one at a time, never by Add all
   const st = (STARTERS[kindFor(f)] || fresh.filter((p) => !isOpt(p))).filter((p) => fresh.includes(p));
   const m = document.createElement('div');
   m.id = 'detmenu';
