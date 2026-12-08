@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1207-1958">
+<meta name="build" content="web-1207-2045">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -974,7 +974,7 @@ textarea.mono {
         <p class="muted" style="margin:0">Same deck, written as an outline. <b>#</b> = deck, <b>- Label: Title</b> = a box with its text indented below, and boxes indented under it are inside it. <b>Flow: A → B</b> = arrow. Positions are the <code>@(x,y) wxh</code> at the end of a line and can be deleted.</p>
         <textarea class="mono" id="txt" rows="22" spellcheck="false" aria-label="Deck as plain text" style="margin-top:8px"></textarea>
         <p class="muted" style="margin:4px 0 0">Edits here only take effect when you press a button. Without positions, I lay the boxes out for you.</p>
-        <div class="row"><button class="btn" id="repl">Replace this deck</button><button class="btn" id="addj">Add as new deck</button><button class="btn" id="copyAll">Copy all decks</button></div>
+        <div class="row"><button class="btn" id="copyTxt">Copy</button><button class="btn" id="repl">Replace this deck</button><button class="btn" id="addj">Add as new deck</button><button class="btn" id="copyAll">Copy all decks</button></div>
         <div class="status" id="tstatus" role="status"></div>
       </div>
       <div class="pane" id="pane-ai">
@@ -3818,6 +3818,7 @@ $('addj').onclick = () => {
     tmsg('Could not add: ' + e.message, true);
   }
 };
+$('copyTxt').onclick = () => copyOut($('txt').value, $('tstatus'), $('txt'));
 $('copyAll').onclick = () => {
   const t = state.lib.map((d) => toText(d, { layout: true })).join('\n\n\n');
   const ta = document.createElement('textarea');

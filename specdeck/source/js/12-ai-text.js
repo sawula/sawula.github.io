@@ -339,6 +339,7 @@ $('addj').onclick = () => {
     tmsg('Could not add: ' + e.message, true);
   }
 };
+$('copyTxt').onclick = () => copyOut($('txt').value, $('tstatus'), $('txt'));
 $('copyAll').onclick = () => {
   const t = state.lib.map((d) => toText(d, { layout: true })).join('\n\n\n');
   const ta = document.createElement('textarea');
