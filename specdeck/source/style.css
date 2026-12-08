@@ -269,11 +269,23 @@ button {
   user-select: none;
 }
 .ft .fk {
+  display: block;
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 9.5px;
+  line-height: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #3b4148;
+}
+.ft.two {
+  height: 37px;
+  padding: 5px 12px 0 30px;
+  line-height: 17px;
+}
+.ft.two .tgl {
+  position: absolute;
+  left: 10px;
+  top: 10px;
 }
 .ft span {
   font-weight: 400;
