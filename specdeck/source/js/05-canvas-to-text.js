@@ -37,7 +37,7 @@ function nodeText(n, depth, o) {
       '\n' +
       it.text
         .split('\n')
-        .map((l) => (l ? ind + '  ' + l.replace(/^(\s*)- /, '$1\\- ') : ''))
+        .map((l) => (l ? ind + '  ' + l.replace(/^(\s*)([-*]) /, '$1\\$2 ') : ''))
         .join('\n');
   kids.forEach((c) => {
     s += (c.children.length ? '\n\n' : '\n') + nodeText(c, depth + 1, o);

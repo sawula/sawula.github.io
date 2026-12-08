@@ -140,6 +140,8 @@
   ],
   "process": [
    ">Transform",
+   ">Compute statistics",
+   ">Model",
    ">Check"
   ],
   "file": [
@@ -373,6 +375,8 @@
   ]
  },
  "optional": [
-  "check"
+  "check",
+  "compute statistics",
+  "model"
  ]
 }

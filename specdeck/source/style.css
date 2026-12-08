@@ -268,6 +268,13 @@ button {
   text-overflow: ellipsis;
   user-select: none;
 }
+.ft .fk {
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3b4148;
+}
 .ft span {
   font-weight: 400;
   color: var(--muted);
