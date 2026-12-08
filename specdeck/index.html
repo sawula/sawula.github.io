@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1208-0822">
+<meta name="build" content="web-1208-0834">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -616,6 +616,7 @@ button {
   color: #2b3036;
   margin-top: 3px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere; /* long web addresses wrap instead of being cut off */
 }
 .bd.empty {
   min-height: 30px;
@@ -633,6 +634,7 @@ button {
   pointer-events: auto;
   z-index: 4;
   cursor: grab;
+  overflow-wrap: anywhere;
 }
 .ftxt textarea {
   display: block;
@@ -667,6 +669,7 @@ button {
   user-select: text;
   -webkit-user-select: text;
   cursor: text;
+  overflow-wrap: anywhere;
 }
 .h {
   position: absolute;
