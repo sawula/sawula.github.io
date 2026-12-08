@@ -44,6 +44,13 @@ const foot = (d, it) =>
   '<button class="fdet" data-add="1" title="Add a box inside">' +
   BOXPLUS +
   '</button></div>';
+// A big block shows its kind before its title ("PROCESS · Rank countries"); a box inside one of the same kind does not repeat it.
+function showKind(it, d) {
+  const l = showLab(it),
+    p = it.parent && d.items.find((i) => i.id === it.parent);
+  if (!l || l.toLowerCase() === dn(it).trim().toLowerCase()) return false;
+  return !p || showLab(p) !== l;
+}
 function itemHTML(it, d) {
   const h = isSel(it) ? handles(it) : '',
     l = showLab(it);
@@ -66,7 +73,9 @@ function itemHTML(it, d) {
     return (
       '<div class="ft" data-ft="1"' +
       (fc ? ' style="background:' + fc + '"' : '') +
-      '><button class="tgl" data-toggle="1" title="Collapse">▾</button><b class="ttl' +
+      '><button class="tgl" data-toggle="1" title="Collapse">▾</button>' +
+      (showKind(it, d) ? '<i class="fk">' + esc(l) + ' · </i>' : '') + // the kind before the title (I-125)
+      '<b class="ttl' +
       pc(it) +
       '">' +
       esc(dn(it)) +

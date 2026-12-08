@@ -32,7 +32,7 @@ function parseText(txt) {
   let cur = null,
     blanks = 0;
   const bad = (i, m) => new Error('Line ' + (i + 1) + ': ' + m);
-  const unesc = (l) => l.replace(/^(\s*)\\- /, '$1- ');
+  const unesc = (l) => l.replace(/^(\s*)\\([-*]) /, '$1$2 ');
   txt
     .replace(/\r/g, '')
     .split('\n')
