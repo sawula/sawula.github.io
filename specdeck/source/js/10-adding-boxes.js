@@ -67,7 +67,7 @@ function addPrompts(fid, names) {
       let y = kids.length ? Math.max(...kids.map((k) => k.y + k.h)) + 12 : f.y + hdOf(f) + 14,
         x = kids.length ? kids[0].x : f.x + 20;
       ps.forEach((p) => {
-        d.items.push({
+        const c = {
           id: nid(),
           kind: 'card',
           name: pName(p),
@@ -78,8 +78,10 @@ function addPrompts(fid, names) {
           w: CW,
           h: 76,
           parent: f.id
-        });
-        y += 76 + 12;
+        };
+        if (c.text.includes('\n')) c.h = Math.max(76, 52 + 18 * c.text.split('\n').length); // a prompt that fills in several lines (Group by) gets room for them
+        d.items.push(c);
+        y += c.h + 12;
       });
       syncKinds(d);
       let a = f,
@@ -123,7 +125,7 @@ function openDetMenu(id, btn) {
   const left = leftOf(d, f);
   if (!left.length) return;
   const have = haveOf(d, f),
-    fresh = left.filter((p) => !p.includes('=') && !have.has(pName(p).toLowerCase()));
+    fresh = left.filter((p) => !p.startsWith('Chart type=') && !have.has(pName(p).toLowerCase())); // chart types are picked one at a time, never by Add all
   const st = (STARTERS[kindFor(f)] || fresh.filter((p) => !isOpt(p))).filter((p) => fresh.includes(p));
   const m = document.createElement('div');
   m.id = 'detmenu';
@@ -232,7 +234,13 @@ function addStarter() {
     cy = (r.height / 2 - v.y) / v.k,
     x0 = Math.round((cx - total / 2) / 10) * 10,
     y0 = Math.round((cy - 10) / 10) * 10;
-  const ph = { Question: 'Write your question', Data: 'Name this data', Process: 'Name this process', Output: 'Name this output', Answer: 'Write your answer' };
+  const ph = {
+    Question: 'Write your question',
+    Data: 'Name this data',
+    Process: 'Name this process',
+    Output: 'Name this output',
+    Answer: 'Write your answer'
+  };
   const bs = names.map((n, i) => ({
     id: nid(),
     kind: 'card',

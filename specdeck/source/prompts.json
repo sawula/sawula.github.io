@@ -19,6 +19,7 @@
   "- Write for high school beginners. Use simple, plain code: no regular expressions, no try/except or other error handling, and no advanced Python patterns. Put a friendly markdown cell before each step that says in plain words what the next cell does and why, and keep comments in the code short and kind.",
   "- Real data is messy, and I may not have listed every problem. Before converting any column, look at it for blanks and placeholder values such as a dash or \"N/A\". Never let a conversion crash the notebook, and never drop a row because one value will not convert: turn that value into a blank (NaN or NaT), keep the row, and say in a markdown cell how many values were affected. Wherever my deck names a bad value (in an Exceptions or Change type answer, say), handle exactly what it says.",
   "- Never make up, simulate or substitute data. If the data will not load, let the error show; do not catch it.",
+  "- A line \"result: name\" in a step names the data frame that step makes: use exactly that variable name. A line \"From: name\" in a Table, Dataframe or Chart box says which data frame it uses.",
   "- A box titled Check says what should be true when its block is done (its details may be This should be true, Rows after each step, Tiny test table, Answer I expect from it). For each Check, write a short cell that tests it and prints PASS or FAIL for each thing it says: compare with the numbers and facts written in my deck, and run the steps on my tiny test table if I gave one. Never make up an expected value or test data of your own; if a Check is too vague to test, say so in a markdown cell and ask me.",
   "- Do not invent steps that are not in the deck. If something is ambiguous, ask me before guessing.",
   "- Use ordinary Python and standard Jupyter only, so the notebook runs in any Jupyter setup. Do not use anything specific to Google Colab or to one platform: no google.colab imports, no mounting Google Drive, no `!pip install` or other shell lines, and no `%` magics unless I ask, except to install a library. If the notebook needs a library other than pandas, numpy, matplotlib or Altair, install it in one setup cell near the top with `%pip install -q name`, before any import, and say in plain words what it is for. If you know that a library is no longer maintained or often fails, say so plainly there. Read data from the file name or web address I give in the deck; if I gave none, say so in a short markdown cell near the top and put the file name in one clearly marked variable I can change.",
@@ -139,7 +140,12 @@
    ">Check"
   ],
   "process": [
-   ">Transform",
+   "Group by:=group: \nselect: \ncalculate: \nresult: ",
+   "Add column:",
+   "Select columns:",
+   "Filter rows:",
+   "Sort by:",
+   "Crosstab:",
    ">Compute statistics",
    ">Model",
    ">Check"
@@ -151,6 +157,7 @@
    "Save as:"
   ],
   "data viz": [
+   "From:",
    "Mark:",
    "x (field – type):",
    "y (field – type):",
@@ -189,14 +196,15 @@
    "Explanations:"
   ],
   "output": [
-   ">Data structure",
-   ">Visualization|Data viz",
-   ">Interpretation",
+   ">Table",
+   ">Dataframe",
+   ">Chart|Data viz",
    ">Check"
   ]
  },
  "starters": {
   "data viz": [
+   "From:",
    "Mark:",
    "x (field – type):",
    "y (field – type):"
@@ -216,6 +224,7 @@
   "Bubble map"
  ],
  "common": [
+  "From",
   "Mark",
   "x (",
   "y (",
@@ -256,6 +265,7 @@
   "- For a chart, prefer Altair. If Altair is not well suited to the chart I asked for (a treemap, say), use plotly express or seaborn instead without asking.",
   "- Real data is messy: do not let a conversion crash, and do not drop a row because one value will not convert (make it missing and say how many were affected).",
   "- Never make up, simulate or substitute data. If the data will not load, let the error show; do not catch it.",
+  "- A line \"result: name\" in a step names the data frame that step makes: use exactly that variable name. A line \"From: name\" in a Table, Dataframe or Chart box says which data frame it uses.",
   "- A box titled Check says what should be true when its block is done (its details may be This should be true, Rows after each step, Tiny test table, Answer I expect from it). For each Check, write a short cell that tests it and prints PASS or FAIL for each thing it says: compare with the numbers and facts written in my deck, and run the steps on my tiny test table if I gave one. Never make up an expected value or test data of your own; if a Check is too vague to test, say so in a markdown cell and ask me.",
   "- Ordinary Python and standard Jupyter only: no google.colab, no `!pip install`, and no `%` magics except to install a library. If this cell needs a library other than pandas, numpy, matplotlib or Altair that my notebook does not already install, make `%pip install -q name` the first line of the cell, before its imports, and say in plain words what the library is for. If you know that it is no longer maintained or often fails, say so plainly.",
   "- In a markdown (text) cell, write the markdown directly. Never wrap the whole cell in ``` marks such as ```markdown, which stops it from displaying properly.",
@@ -282,6 +292,7 @@
   "- For a chart, keep using the chart library the cell already uses. If I ask for a new chart, prefer Altair (plotly express or seaborn when Altair is not well suited, such as a treemap). Adding tooltips, labels or colors means changing the chart's encodings, not starting a new chart.",
   "- Real data is messy: if the change is about missing values (NaN) or bad values, handle them the way I say, do not let a conversion crash, do not drop a row for one bad value unless I ask, and say how many rows were affected.",
   "- Never make up, simulate or substitute data. If the data will not load, let the error show; do not catch it.",
+  "- A line \"result: name\" in a step names the data frame that step makes: use exactly that variable name. A line \"From: name\" in a Table, Dataframe or Chart box says which data frame it uses.",
   "- A box titled Check says what should be true when its block is done (its details may be This should be true, Rows after each step, Tiny test table, Answer I expect from it). For each Check, write a short cell that tests it and prints PASS or FAIL for each thing it says: compare with the numbers and facts written in my deck, and run the steps on my tiny test table if I gave one. Never make up an expected value or test data of your own; if a Check is too vague to test, say so in a markdown cell and ask me.",
   "- Ordinary Python and standard Jupyter only: no google.colab, no `!pip install`, and no `%` magics except to install a library. If this cell needs a library other than pandas, numpy, matplotlib or Altair that my notebook does not already install, make `%pip install -q name` the first line of the cell, before its imports, and say in plain words what the library is for. If you know that it is no longer maintained or often fails, say so plainly.",
   "- In a markdown (text) cell, write the markdown directly. Never wrap the whole cell in ``` marks such as ```markdown, which stops it from displaying properly.",
@@ -310,6 +321,7 @@
   "- For a chart, prefer Altair. If Altair is not well suited to the chart I asked for (a treemap, say), use plotly express or seaborn instead without asking.",
   "- Real data is messy: do not let a conversion crash, and do not drop a row because one value will not convert (make it missing and say how many were affected).",
   "- Never make up, simulate or substitute data. If the data will not load, let the error show; do not catch it.",
+  "- A line \"result: name\" in a step names the data frame that step makes: use exactly that variable name. A line \"From: name\" in a Table, Dataframe or Chart box says which data frame it uses.",
   "- A box titled Check says what should be true when its block is done (its details may be This should be true, Rows after each step, Tiny test table, Answer I expect from it). For each Check, write a short cell that tests it and prints PASS or FAIL for each thing it says: compare with the numbers and facts written in my deck, and run the steps on my tiny test table if I gave one. Never make up an expected value or test data of your own; if a Check is too vague to test, say so in a markdown cell and ask me.",
   "- Ordinary Python and standard Jupyter only: no google.colab, no `!pip install`, and no `%` magics except to install a library. If this cell needs a library other than pandas, numpy, matplotlib or Altair that my notebook does not already install, make `%pip install -q name` the first line of the cell, before its imports, and say in plain words what the library is for. If you know that it is no longer maintained or often fails, say so plainly.",
   "- In a markdown (text) cell, write the markdown directly. Never wrap the whole cell in ``` marks such as ```markdown, which stops it from displaying properly.",
@@ -347,7 +359,7 @@
    "Select columns:",
    "Filter rows:",
    "Sort by:",
-   "Group by:",
+   "Group by:=group: \nselect: \ncalculate: \nresult: ",
    "Crosstab:"
   ],
   "compute statistics": [
@@ -359,6 +371,18 @@
    "Fit:",
    "Predict:",
    "Evaluate:"
+  ],
+  "table": [
+   "From:",
+   "Sort by:",
+   "Filter rows:",
+   "Columns to show:"
+  ],
+  "dataframe": [
+   "From:",
+   "One row is a:",
+   "Fields (name – type):",
+   "Save as:"
   ],
   "data structure": [
    "One row is a:",
