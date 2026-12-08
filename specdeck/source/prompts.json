@@ -347,7 +347,7 @@
    "Select columns:",
    "Filter rows:",
    "Sort by:",
-   "Group by:",
+   "Group by:=group: \nselect: \ncalculate: ",
    "Crosstab:"
   ],
   "compute statistics": [

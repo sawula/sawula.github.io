@@ -67,7 +67,7 @@ function addPrompts(fid, names) {
       let y = kids.length ? Math.max(...kids.map((k) => k.y + k.h)) + 12 : f.y + hdOf(f) + 14,
         x = kids.length ? kids[0].x : f.x + 20;
       ps.forEach((p) => {
-        d.items.push({
+        const c = {
           id: nid(),
           kind: 'card',
           name: pName(p),
@@ -78,8 +78,10 @@ function addPrompts(fid, names) {
           w: CW,
           h: 76,
           parent: f.id
-        });
-        y += 76 + 12;
+        };
+        if (c.text.includes('\n')) c.h = Math.max(76, 52 + 18 * c.text.split('\n').length); // a prompt that fills in several lines (Group by) gets room for them
+        d.items.push(c);
+        y += c.h + 12;
       });
       syncKinds(d);
       let a = f,
