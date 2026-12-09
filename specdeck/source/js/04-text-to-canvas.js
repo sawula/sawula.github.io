@@ -28,6 +28,15 @@ function deckFromParsed(p) {
   });
   const complete = d.items.every((i) => ['x', 'y', 'w', 'h'].every((k) => typeof i[k] === 'number'));
   if (!complete) layoutStruct(d, structOf(d));
+  else {
+    // fit every box that has boxes inside to them, innermost first, so a loaded deck has no empty space left inside its boxes
+    const byId0 = new Map(d.items.map((i) => [i.id, i])),
+      depth = (it) => (it.parent ? 1 + depth(byId0.get(it.parent)) : 0);
+    d.items
+      .filter((i) => i.kind === 'frame')
+      .sort((a, b) => depth(b) - depth(a))
+      .forEach((f) => fitFrame(d, f));
+  }
   (p.flows || []).forEach((pair) => {
     const A = resolveRef(meta, pair[0]),
       B = resolveRef(meta, pair[1]);
