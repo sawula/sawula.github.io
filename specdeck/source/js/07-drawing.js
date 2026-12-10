@@ -72,6 +72,12 @@ function showKind(it, d) {
   if (!l || l.toLowerCase() === dn(it).trim().toLowerCase()) return false;
   return !p || showLab(p) !== l;
 }
+// a small box does not repeat the kind of the box it is in
+function cardKind(it, d) {
+  const l = showLab(it),
+    p = it.parent && d.items.find((i) => i.id === it.parent);
+  return p && showLab(p) === l ? '' : l;
+}
 function itemHTML(it, d) {
   const h = isSel(it) ? handles(it) : '',
     l = showLab(it);
@@ -128,8 +134,8 @@ function itemHTML(it, d) {
     '<div class="in' +
     (colbl ? ' ci' : '') +
     '">' +
-    (it.step || l
-      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(l) + '</div>'
+    (it.step || cardKind(it, d)
+      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(cardKind(it, d)) + '</div>'
       : colbl
         ? '<div class="tg">&nbsp;</div>'
         : '') +
