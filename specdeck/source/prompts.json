@@ -147,7 +147,7 @@
    "Select columns:",
    "Filter rows:",
    "Sort by:",
-   "Crosstab:",
+   "Pivot table:",
    ">Compute statistics",
    ">Model",
    ">Check"
@@ -362,7 +362,7 @@
    "Filter rows:",
    "Sort by:",
    "Group by:=group: \nselect: \ncalculate: \nresult: ",
-   "Crosstab:"
+   "Pivot table:"
   ],
   "compute statistics": [
    "Descriptive statistics:",
