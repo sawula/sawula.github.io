@@ -10,7 +10,7 @@
   "- LAYOUT, when present, summarizes how I arranged the boxes on the canvas. Columns run left to right and usually mean sequence or phases; rows run top to bottom.",
   "- DIAGRAM (SVG), when present, is a ready-made picture of the whole deck, drawn from my canvas. It is for the notebook's first cell only. It is not a step and not part of the program.",
   "- \"@(x,y) WxH\" at the end of a line is only where I placed the box. Ignore it when writing the steps; it is only useful for placing boxes in the diagram.",
-  "- An Edge case box describes something that can go wrong, so handle it. A Style box sets rules for how code and explanations are written, so follow it everywhere.",
+  "- An Edge case box describes something that can go wrong, so handle it. A Style box sets rules for how code and explanations are written, so follow it everywhere. A Function box describes one function and its title is the function's name: define it once with def, before anything that uses it, and call it wherever a box names it. Its Inputs, Returns and Steps details describe it, and its Check tests it.",
   "- A box labeled Detail is not a step. It is one fact about the box it sits in: its title names the question (Source, Fields, Repeat for each, Mark, x, y, ...) and its text is my answer. Treat the answers as part of the outer box's instructions, and do not write a code cell for a Detail box. An Insight detail is something I want to learn from that box: after its code, add a print, check or chart that answers it, and a markdown cell with the question for me to answer in words. For a Data viz box, x, y and Color by are chart encodings in the style of Vega-Lite or Altair (field plus type: quantitative, nominal, ordinal or temporal), so prefer Altair. If Altair is not well suited to the chart I asked for (a treemap, say), use plotly express or seaborn instead without asking, and do not force Altair.",
   "",
   "WHAT TO PRODUCE",
@@ -100,6 +100,11 @@
    "Edge case",
    "#fdba93",
    "🟧"
+  ],
+  [
+   "Function",
+   "#f7b6d2",
+   "🟥"
   ],
   [
    "Style",
@@ -197,6 +202,12 @@
    "Avoid:",
    "Explanations:"
   ],
+  "function": [
+   "Inputs:",
+   "Returns:",
+   "Steps:",
+   ">Check"
+  ],
   "output": [
    ">Table",
    ">Dataframe",
@@ -252,7 +263,7 @@
   "This is one box from a spec deck: a plain-text outline of a data-science program that I drew as boxes. I already have a Jupyter notebook open and working. Do not write a new notebook. Write only the cell or cells for the box named under THE BOX TO WRITE A CELL FOR below, ready for me to paste at the end of my notebook.",
   "",
   "HOW TO READ IT",
-  "- \"- Label: Title\" lines are boxes. Indented lines under a box are its instructions, and a box indented under another is inside it. A box labeled Detail is not a step: it is one fact about the box it sits in (its title is the question, its text is my answer), so use it and do not write a cell for it. An Insight detail is something I want to learn: after the code, add a print or chart that answers it, and a short markdown cell with the question for me to answer in words. An Edge case box describes something that can go wrong, so handle it. A Style box sets rules for how code and explanations are written.",
+  "- \"- Label: Title\" lines are boxes. Indented lines under a box are its instructions, and a box indented under another is inside it. A box labeled Detail is not a step: it is one fact about the box it sits in (its title is the question, its text is my answer), so use it and do not write a cell for it. An Insight detail is something I want to learn: after the code, add a print or chart that answers it, and a short markdown cell with the question for me to answer in words. An Edge case box describes something that can go wrong, so handle it. A Style box sets rules for how code and explanations are written. A Function box describes one function and its title is the function's name: define it once with def, before anything that uses it, and call it wherever a box names it. Its Inputs, Returns and Steps details describe it, and its Check tests it.",
   "- That box is shown in full (with its instructions and anything inside it). Other boxes are shown collapsed or as titles only, just as context so you can see where it fits.",
   "- \"Flow: A → B\" means the result of A feeds B.",
   "",
@@ -278,7 +289,7 @@
   "This is one box from a spec deck: a plain-text outline of a data-science program that I drew as boxes. I already have a Jupyter notebook open and working, and it already has a cell for this box. Do not write a new notebook and do not add a new step. Apart from the \"My spec deck\" and \"Decisions my deck didn't make\" cells described below, change only that one cell, the way I describe under WHAT TO CHANGE below, and give me back the whole corrected cell, ready to paste over the old one.",
   "",
   "HOW TO READ IT",
-  "- \"- Label: Title\" lines are boxes. Indented lines under a box are its instructions, and a box indented under another is inside it. A box labeled Detail is not a step: it is one fact about the box it sits in (its title is the question, its text is my answer), so use it and do not write a cell for it. An Insight detail is something I want to learn: after the code, add a print or chart that answers it, and a short markdown cell with the question for me to answer in words. An Edge case box describes something that can go wrong, so handle it. A Style box sets rules for how code and explanations are written.",
+  "- \"- Label: Title\" lines are boxes. Indented lines under a box are its instructions, and a box indented under another is inside it. A box labeled Detail is not a step: it is one fact about the box it sits in (its title is the question, its text is my answer), so use it and do not write a cell for it. An Insight detail is something I want to learn: after the code, add a print or chart that answers it, and a short markdown cell with the question for me to answer in words. An Edge case box describes something that can go wrong, so handle it. A Style box sets rules for how code and explanations are written. A Function box describes one function and its title is the function's name: define it once with def, before anything that uses it, and call it wherever a box names it. Its Inputs, Returns and Steps details describe it, and its Check tests it.",
   "- That box is shown in full (with its instructions and anything inside it). Other boxes are shown collapsed or as titles only, just as context so you can see where it fits.",
   "- \"Flow: A → B\" means the result of A feeds B.",
   "",
@@ -305,7 +316,7 @@
   "This is one box from a spec deck: a plain-text outline of a data-science program that I drew as boxes. I already have a Jupyter notebook open and working. Do not write a new notebook. Work only on the cell or cells for the box named under THE BOX TO WRITE A CELL FOR below.",
   "",
   "HOW TO READ IT",
-  "- \"- Label: Title\" lines are boxes. Indented lines under a box are its instructions, and a box indented under another is inside it. A box labeled Detail is not a step: it is one fact about the box it sits in (its title is the question, its text is my answer), so use it and do not write a cell for it. An Insight detail is something I want to learn: after the code, add a print or chart that answers it, and a short markdown cell with the question for me to answer in words. An Edge case box describes something that can go wrong, so handle it. A Style box sets rules for how code and explanations are written.",
+  "- \"- Label: Title\" lines are boxes. Indented lines under a box are its instructions, and a box indented under another is inside it. A box labeled Detail is not a step: it is one fact about the box it sits in (its title is the question, its text is my answer), so use it and do not write a cell for it. An Insight detail is something I want to learn: after the code, add a print or chart that answers it, and a short markdown cell with the question for me to answer in words. An Edge case box describes something that can go wrong, so handle it. A Style box sets rules for how code and explanations are written. A Function box describes one function and its title is the function's name: define it once with def, before anything that uses it, and call it wherever a box names it. Its Inputs, Returns and Steps details describe it, and its Check tests it.",
   "- That box is shown in full (with its instructions and anything inside it). Other boxes are shown collapsed or as titles only, just as context so you can see where it fits.",
   "- \"Flow: A → B\" means the result of A feeds B.",
   "",
