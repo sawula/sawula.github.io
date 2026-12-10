@@ -311,10 +311,12 @@ function zoomToWrite(it) {
   const r = rectOf(),
     b = vr(it);
   if (!r.width || !r.height) return;
-  if (it.kind === 'frame' && !it.collapsed) b.h = Math.min(b.h, 44 + (it.th || 0) + 40);
+  const open = it.kind === 'frame' && !it.collapsed;
+  if (open) b.h = Math.min(b.h, 44 + (it.th || 0) + 40);
   const k = Math.max(1, Math.min(Math.max(state.v.k, 1.6), (r.width - 60) / b.w));
   const x = b.w * k <= r.width - 40 ? (r.width - b.w * k) / 2 : 20;
-  const y = Math.max(Math.min(90, r.height / 5), (r.height - b.h * k) / 2);
+  const top = Math.min(90, r.height / 5);
+  const y = open ? top : Math.max(top, (r.height - b.h * k) / 2); // a big box sits high, so its boxes show below
   state.v = { k, x: x - b.x * k, y: y - b.y * k };
   applyView();
   state.zoomT = Date.now();
