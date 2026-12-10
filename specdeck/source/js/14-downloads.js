@@ -178,7 +178,7 @@ function saveImage(rootId) {
       rr(r, 8);
       g.clip();
       let y = r.y + 7;
-      const head = ((it.step ? 'step ' + it.step + ' ' : '') + showLab(it)).toUpperCase();
+      const head = ((it.step ? 'step ' + it.step + ' ' : '') + (it.kind === 'card' ? cardKind(it, d) : showLab(it))).toUpperCase();
       if (it.collapsed) {
         g.fillStyle = '#1f2328';
         g.font = '700 15px ' + F;
@@ -391,7 +391,7 @@ function deckSVG(d0) {
     .filter((i) => i.kind === 'card')
     .forEach((it) => {
       const r = vr(it),
-        head = ((it.step ? 'step ' + it.step + ' ' : '') + showLab(it)).toUpperCase();
+        head = ((it.step ? 'step ' + it.step + ' ' : '') + cardKind(it, d)).toUpperCase();
       o.push(
         "<rect x='" +
           n(r.x) +
