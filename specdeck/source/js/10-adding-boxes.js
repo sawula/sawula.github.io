@@ -230,10 +230,16 @@ function addStarter() {
     gap = 90,
     names = ['Question', 'Data', 'Process', 'Output', 'Answer'],
     total = names.length * CW + (names.length - 1) * gap;
-  const cx = (r.width / 2 - v.x) / v.k,
+  // an empty deck gets the row in the middle of the window; otherwise it goes below everything already there
+  const old = deck()
+      .items.filter((i) => !i.parent)
+      .map(vr),
+    cx = (r.width / 2 - v.x) / v.k,
     cy = (r.height / 2 - v.y) / v.k,
-    x0 = Math.round((cx - total / 2) / 10) * 10,
-    y0 = Math.round((cy - 10) / 10) * 10;
+    x0 = Math.round((old.length ? Math.min(...old.map((b) => b.x)) : cx - total / 2) / 10) * 10,
+    y0 = old.length
+      ? Math.ceil((Math.max(...old.map((b) => b.y + b.h)) + gap) / 10) * 10
+      : Math.round((cy - 10) / 10) * 10;
   const ph = {
     Question: 'Write your question',
     Data: 'Name this data',
@@ -241,10 +247,15 @@ function addStarter() {
     Output: 'Name this output',
     Answer: 'Write your answer'
   };
+  // arrows are saved by title, so a later chain numbers its titles to keep them different
+  const used = new Set(deck().items.map((i) => i.name));
+  let num = 1;
+  const title = (n) => ph[n] + (num > 1 ? ' ' + num : '');
+  while (names.some((n) => used.has(title(n)))) num++;
   const bs = names.map((n, i) => ({
     id: nid(),
     kind: 'card',
-    name: ph[n],
+    name: title(n),
     label: n,
     ph: true,
     text: '',
@@ -258,10 +269,14 @@ function addStarter() {
     for (let i = 0; i < bs.length - 1; i++) deck().links.push({ a: bs[i].id, b: bs[i + 1].id });
   });
   select(null);
-  fit(); // five boxes in a row are wider than the window at 100%
+  if (!old.length) return fit(); // five boxes in a row are wider than the window at 100%
+  const k = Math.min(1, (r.width - 60) / total); // show the new row, not the whole deck
+  state.v = { k, x: r.width / 2 - (x0 + total / 2) * k, y: r.height / 2 - (y0 + 65) * k };
+  applyView();
 }
 function buildPalette() {
   $('startBtn').onclick = addStarter;
+  $('addChain').onclick = addStarter;
   $('addCard').onclick = () => {
     // next to the selected box (inside the same parent), else on the open canvas
     const s0 = state.sel,
