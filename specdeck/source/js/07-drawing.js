@@ -62,10 +62,46 @@ const PROMPT_WORDS = new Set(
     )
     .concat('result') // older decks
 );
-const textHTML = (t) =>
-  esc(t || '').replace(/^(\s*(?:• )?)([A-Za-z][\w ]*):/gm, (all, pre, w) =>
+const plainHTML = (t) =>
+  esc(t).replace(/^(\s*(?:• )?)([A-Za-z][\w ]*):/gm, (all, pre, w) =>
     PROMPT_WORDS.has(w.toLowerCase()) ? pre + '<em>' + w + ':</em>' : all
   );
+// Two or more "• name: definition" lines in a row show as two aligned columns. The text itself stays as typed.
+const COLUMN_LINE = /^[ \t]*• ([A-Za-z_]\w*):[ \t]+(\S.*)$/;
+function textHTML(t) {
+  const out = [];
+  let plain = [],
+    rows = [];
+  const endPlain = () => {
+    if (plain.length) out.push(plainHTML(plain.join('\n')));
+    plain = [];
+  };
+  const endRows = () => {
+    if (rows.length === 1) plain.push(rows[0][0]);
+    else if (rows.length) {
+      endPlain();
+      out.push(
+        '<div class="cols">' +
+          rows.map((m) => '<div><b>' + esc(m[1]) + '</b></div><div>' + esc(m[2]) + '</div>').join('') +
+          '</div>'
+      );
+    }
+    rows = [];
+  };
+  String(t || '')
+    .split('\n')
+    .forEach((line) => {
+      const m = line.match(COLUMN_LINE);
+      if (m) rows.push(m);
+      else {
+        endRows();
+        plain.push(line);
+      }
+    });
+  endRows();
+  endPlain();
+  return out.join(''); // the table is a block, so no line break is needed on either side of it
+}
 function showKind(it, d) {
   const l = showLab(it),
     p = it.parent && d.items.find((i) => i.id === it.parent);
@@ -111,7 +147,7 @@ function itemHTML(it, d) {
       '</b>' +
       (meta2 ? '<span>' + meta2 + '</span>' : '') +
       '</div>' +
-      (it.th ? '<div class="ftxt" style="height:' + (it.th - 4) + 'px">' + textHTML(it.text) + '</div>' : '') +
+      (it.th ? '<div class="ftxt" style="height:' + (it.th - 4) + 'px">' + plainHTML(it.text || '') + '</div>' : '') +
       (canAdd(it) ? foot(d, it) : '') +
       h
     );
