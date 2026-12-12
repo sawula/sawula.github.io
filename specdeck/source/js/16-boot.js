@@ -16,7 +16,8 @@ function boot() {
   else if (state.lib.length === 1) openDeck(0);
   else showView();
 }
-boot();
+if (linkedDeck() && !IN_NB) openLink();
+else boot();
 if (embedded) {
   window.parent.postMessage({ specdeck: 'ready' }, '*');
   setTimeout(() => {

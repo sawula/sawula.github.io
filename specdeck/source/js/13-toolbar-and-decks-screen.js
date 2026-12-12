@@ -73,6 +73,7 @@ function showView() {
   $('homeBtn').style.display = home ? 'none' : '';
   $('delDeck').style.display = home ? 'none' : '';
   $('dlImg').style.display = home ? 'none' : '';
+  $('linkBtn').style.display = IN_NB || home ? 'none' : '';
   $('cellBtn').style.display = IN_NB && !home ? '' : 'none';
   if (IN_NB) {
     ['deckFolder', 'dlDeck2'].forEach((k) => ($(k).style.display = 'none'));
