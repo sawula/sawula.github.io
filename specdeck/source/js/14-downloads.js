@@ -31,6 +31,72 @@ $('dlDeck2').onclick = dlDeckNow;
 $('menu').addEventListener('toggle', () => {
   if (!$('menu').open) $('menuMsg').textContent = '';
 });
+// ---- a link that carries the deck: the deck text, compressed, after the # (which is never sent to the web server) ----
+const linkText = (d) => toText(d, { layout: true, noFolder: true });
+const pipe = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+async function deckLink(d) {
+  const z = await pipe(new TextEncoder().encode(linkText(d)), new CompressionStream('deflate-raw'));
+  let s = '';
+  z.forEach((b) => (s += String.fromCharCode(b)));
+  const web = location.protocol.startsWith('http') && !embedded;
+  const base = web ? location.origin + location.pathname : 'https://poolish.org/specdeck/';
+  return base + '#deck=' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+const linkedDeck = () => (location.hash.startsWith('#deck=') ? location.hash.slice(6) : '');
+// Open the deck a link carries. A deck already here is never overwritten.
+async function openLink() {
+  const code = linkedDeck();
+  // take the deck out of the address, so reloading does not add it again
+  history.replaceState(null, '', location.pathname + location.search);
+  try {
+    const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const text = new TextDecoder().decode(await pipe(bytes, new DecompressionStream('deflate-raw')));
+    const list = parseText(text).map(deckFromParsed);
+    if (!list.length || !list[0].items.length) throw new Error('empty');
+    const d = list[0],
+      name = d.name;
+    let n = 1,
+      k;
+    while ((k = state.lib.findIndex((x) => x.name === d.name)) >= 0) {
+      const same = linkText(Object.assign({}, state.lib[k], { name })) === linkText(Object.assign({}, d, { name }));
+      if (same) return openDeck(k);
+      d.name = name + ' ' + ++n;
+    }
+    state.lib.push(d);
+    save();
+    openDeck(state.lib.length - 1);
+  } catch {
+    if (state.ix < 0) boot();
+    alert('This link does not hold a whole deck. It may have been cut off. Ask for it again.');
+  }
+}
+window.addEventListener('hashchange', () => {
+  if (linkedDeck() && !IN_NB) openLink();
+});
+let linkReady = '';
+$('menu').addEventListener('toggle', async () => {
+  linkReady = '';
+  if (!$('menu').open || state.ix < 0 || IN_NB) return;
+  try {
+    linkReady = await deckLink(deck());
+  } catch {
+    /* an old browser: the button says so */
+  }
+});
+$('linkBtn').onclick = async () => {
+  const msg = $('menuMsg');
+  if (!linkReady) {
+    msg.textContent = 'This browser cannot make the link. Use Download deck.';
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(linkReady);
+    msg.textContent = 'Link copied.';
+  } catch {
+    prompt('Copy this link:', linkReady);
+  }
+};
 // ---- save as image (PNG), drawn straight onto a canvas ----
 function downloadBlob(name, blob) {
   try {
