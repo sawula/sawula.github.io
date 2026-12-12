@@ -107,10 +107,14 @@ function exportText(how) {
   );
 }
 let outEdited = false;
+let txtShown = ''; // the Text tab's words as the deck wrote them
+const markRepl = () => $('repl').classList.toggle('primary', $('txt').value !== txtShown);
 function refreshText() {
   if (state.ix < 0) return;
   if (state.tab === 'text') {
     $('txt').value = toText(deck(), { layout: true });
+    txtShown = $('txt').value;
+    markRepl();
   }
   if (state.tab === 'ai' && document.activeElement !== $('vars')) $('vars').value = deck().vars || '';
   if (state.tab === 'ai' && !outEdited) {
@@ -314,6 +318,7 @@ window.addEventListener('drop', (e) => {
   $('drop').style.display = 'none';
   if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
 });
+$('txt').addEventListener('input', markRepl);
 $('repl').onclick = () => {
   try {
     const list = decksFromAny($('txt').value);
