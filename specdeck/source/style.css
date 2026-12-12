@@ -609,6 +609,22 @@ button {
   white-space: pre-wrap;
   overflow-wrap: anywhere; /* long web addresses wrap instead of being cut off */
 }
+.bd .cols {
+  display: grid;
+  grid-template-columns: fit-content(50%) 1fr;
+  margin: 3px 0;
+  border-top: 1px solid #0000001f;
+}
+.bd .cols > div {
+  padding: 1px 0;
+  border-bottom: 1px solid #0000001f;
+}
+.bd .cols > div:nth-child(odd) {
+  padding-right: 10px;
+}
+.bd .cols b {
+  font-weight: 600;
+}
 .bd.empty {
   min-height: 30px;
 }
