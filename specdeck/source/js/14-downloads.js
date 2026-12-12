@@ -299,7 +299,7 @@ function deckSVG(d0) {
     d.items.forEach((i) => {
       delete i.collapsed;
     });
-    reflow(d, old);
+    reflow(d, old, true);
     settle(d);
   }
   const rs = d.items.map(vr),

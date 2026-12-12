@@ -192,8 +192,10 @@ function closeGap(d, top, oldBottom) {
 // moves right, a box that sat below it moves down. Left-to-right and top-to-bottom order, and the gaps between boxes (up to 30 px), are kept.
 // `old` is the rectangle of every box before the change (see rectsNow). Boxes inside the same outer box are pushed apart among themselves,
 // innermost group first, so an outer box that had to grow pushes its own neighbours in turn.
+// With `level` (opening boxes back up), whatever started level with a pushed box, or after it, moves at least as far,
+// so rows and columns stay lined up.
 const rectsNow = (d) => new Map(d.items.map((i) => [i.id, Object.assign({}, vr(i))]));
-function reflow(d, old) {
+function reflow(d, old, level) {
   const m = mapOf(d),
     hid = hiddenSet(d),
     groups = {};
@@ -254,9 +256,107 @@ function reflow(d, old) {
               moved = true;
             }
           }
+        if (level)
+          ['y', 'x'].forEach((pos) => {
+            let run = 0,
+              row = [];
+            const flush = () => {
+              run = Math.max(run, ...row.map((it) => it[pos] - old.get(it.id)[pos]));
+              row.forEach((it) => {
+                const by = old.get(it.id)[pos] + run - it[pos];
+                if (by > 0.5) {
+                  mv(it, pos === 'x' ? by : 0, pos === 'y' ? by : 0);
+                  moved = true;
+                }
+              });
+              row = [];
+            };
+            g.slice()
+              .sort((a, b) => old.get(a.id)[pos] - old.get(b.id)[pos])
+              .forEach((it) => {
+                if (row.length && old.get(it.id)[pos] - old.get(row[0].id)[pos] > 1) flush();
+                row.push(it);
+              });
+            if (row.length) flush();
+          });
         if (!moved) break;
       }
       growFrames(d); // an outer box grows to hold what was pushed, before its own neighbours are looked at
+    });
+}
+// The other way round from reflow: when boxes fold up, take out the space that folding emptied, and only that.
+// Every box after an emptied strip moves back by its width, so rows and columns stay lined up, order is kept
+// and nothing can land on anything else. Space the author left empty on purpose is not touched.
+// `old` is the rectangle of every box before the change. Groups are handled innermost first, so an outer box
+// that got smaller lets its own neighbours move in.
+function pullIn(d, old) {
+  const m = mapOf(d),
+    hid = hiddenSet(d),
+    groups = {},
+    changed = new Set();
+  const dep = (id) => {
+    let n = 0,
+      q = m.get(id);
+    while (q && q.parent && n < 50) {
+      q = m.get(q.parent);
+      n++;
+    }
+    return n;
+  };
+  d.items.forEach((it) => {
+    if (hid.has(it.id) || !old.has(it.id)) return;
+    const a = old.get(it.id),
+      b = vr(it);
+    if (b.w < a.w || b.h < a.h) changed.add(it.id);
+    (groups[it.parent || ''] = groups[it.parent || ''] || []).push(it);
+  });
+  // the stretches of one axis covered by these [from, to] pairs, joined up
+  const join = (spans) =>
+    spans
+      .sort((a, b) => a[0] - b[0])
+      .reduce((out, [from, to]) => {
+        const last = out[out.length - 1];
+        if (last && from <= last[1]) last[1] = Math.max(last[1], to);
+        else out.push([from, to]);
+        return out;
+      }, []);
+  const close = (g, pos, len) => {
+    // covered before the change, and covered now with every box still where it was
+    const before = join(g.map((it) => [old.get(it.id)[pos], old.get(it.id)[pos] + old.get(it.id)[len]])),
+      now = join(g.map((it) => [old.get(it.id)[pos], old.get(it.id)[pos] + vr(it)[len]]));
+    const emptied = [];
+    before.forEach(([from, to]) => {
+      let at = from;
+      now.forEach(([f, t]) => {
+        if (t <= at || f >= to) return;
+        if (f > at) emptied.push([at, f]);
+        at = t;
+      });
+      if (at < to) emptied.push([at, to]);
+    });
+    g.forEach((it) => {
+      const start = old.get(it.id)[pos],
+        by = Math.floor(emptied.reduce((n, [from, to]) => n + Math.max(0, Math.min(to, start) - from), 0));
+      if (by <= 0) return;
+      [it, ...descendants(d, it)].forEach((c) => {
+        c[pos] -= by;
+      });
+      changed.add(it.id);
+    });
+  };
+  Object.keys(groups)
+    .sort((a, b) => (b ? dep(b) : -1) - (a ? dep(a) : -1))
+    .forEach((k) => {
+      const g = groups[k];
+      close(g, 'y', 'h');
+      close(g, 'x', 'w');
+      const f = k && m.get(k);
+      if (!f || !g.some((it) => changed.has(it.id))) return;
+      const was = { w: f.w, h: f.h };
+      fitFrame(d, f); // the box around them only gets smaller here
+      f.w = Math.min(f.w, was.w);
+      f.h = Math.min(f.h, was.h);
+      if (f.w < was.w || f.h < was.h) changed.add(f.id);
     });
 }
 function toggleFrame(id) {
@@ -268,7 +368,8 @@ function toggleFrame(id) {
       was = !!f.collapsed;
     if (was) delete f.collapsed;
     else f.collapsed = true;
-    if (was) reflow(d, old);
+    if (was) reflow(d, old, true);
+    else pullIn(d, old);
     settle(d);
   });
   state.sel = { kind: f.kind, id };
@@ -277,11 +378,15 @@ function toggleFrame(id) {
   inspector();
 }
 $('colAll').onclick = () => {
-  commit(() =>
-    deck().items.forEach((i) => {
+  commit(() => {
+    const d = deck(),
+      old = rectsNow(d);
+    d.items.forEach((i) => {
       if (i.kind === 'frame') i.collapsed = true;
-    })
-  );
+    });
+    pullIn(d, old);
+    settle(d);
+  });
   inspector();
   fit();
 };
@@ -292,7 +397,7 @@ $('expAll').onclick = () => {
     d.items.forEach((i) => {
       delete i.collapsed;
     });
-    reflow(d, old);
+    reflow(d, old, true);
     settle(d);
   });
   inspector();
