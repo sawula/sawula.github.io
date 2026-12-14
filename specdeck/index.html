@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1214-0733">
+<meta name="build" content="web-1214-1337">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -1022,6 +1022,7 @@ textarea.mono {
           <select id="mode">
             <option value="whole">Whole deck, every box in full</option>
             <option value="selection">Selected box in full, rest collapsed</option>
+            <option value="chain">Selected result and what it needs (new notebook)</option>
             <option value="cell">Add this box to my open notebook (just the cell)</option>
             <option value="change">Change a cell I already have</option>
           </select></label>
@@ -3748,9 +3749,72 @@ function showRunRow() {
   $('runin').disabled = !used;
   $('runRow').style.opacity = used ? 1 : 0.45;
 }
+// One result and what it needs: the clicked box, everything upstream of it along the arrows,
+// the makers of any "from:" names, and unattached setup boxes (Style, Goal and the like).
+// Sibling branches are left out; where branches join, every parent comes along.
+function partDeck(d, sid) {
+  const m = mapOf(d);
+  const up = (id) => {
+    const a = [];
+    for (let i = m.get(id); i; i = m.get(i.parent)) a.push(i);
+    return a;
+  };
+  const linked = new Set();
+  d.links.forEach((l) => linked.add(l.a).add(l.b));
+  // a click inside a box means that box: climb to the nearest one with an arrow
+  const unitOf = (id) => up(id).find((i) => linked.has(i.id)) || up(id).pop();
+  const whole = new Set(); // ids kept with everything inside them
+  const inside = (it) => up(it.id).some((i) => whole.has(i.id));
+  const makers = new Map();
+  const word = (s) => String(s || '').trim().split(/\s/)[0];
+  d.items.forEach((it) => {
+    const found = [...String(it.text || '').matchAll(/(?:new dataframe|result):[ \t]*(\S+)/gi)].map((x) => x[1]);
+    if (it.name.toLowerCase() === 'new dataframe') found.push(word(it.text));
+    found.forEach((n) => n && !makers.has(n) && makers.set(n, it.id));
+  });
+  const result = unitOf(sid);
+  whole.add(result.id);
+  d.items.forEach((it) => {
+    if (it.parent || ['Data', 'Process', 'Output'].includes(lab(it))) return;
+    if (!d.items.some((x) => linked.has(x.id) && up(x.id).some((i) => i.id === it.id))) whole.add(it.id);
+  });
+  for (let n = -1; n !== whole.size; ) {
+    n = whole.size;
+    // arrows into a kept box, or into a box that holds it
+    const reached = new Set();
+    d.items.filter(inside).forEach((it) => up(it.id).forEach((i) => reached.add(i.id)));
+    d.links.forEach((l) => reached.has(l.b) && m.has(l.a) && !inside(m.get(l.a)) && whole.add(l.a));
+    d.items.filter(inside).forEach((it) => {
+      const used = [...String(it.text || '').matchAll(/\bfrom:[ \t]*(\S+)/gi)].map((x) => x[1]);
+      if (it.name.toLowerCase() === 'from') used.push(word(it.text));
+      used.forEach((name) => {
+        const id = makers.get(name);
+        if (id && !inside(m.get(id))) whole.add(unitOf(id).id);
+      });
+    });
+  }
+  const keep = new Set();
+  d.items.filter(inside).forEach((it) => up(it.id).forEach((i) => keep.add(i.id)));
+  const items = d.items.filter((i) => keep.has(i.id));
+  return {
+    deck: { ...d, name: d.name + ' - ' + result.name, items, links: d.links.filter((l) => keep.has(l.a) && keep.has(l.b)) },
+    names: items.filter((i) => !i.parent || !keep.has(i.parent)).map((i) => i.name)
+  };
+}
+let partNames = []; // what the last "selected result" text holds, shown under it
+const partStatus = (lead) =>
+  $('mode').value === 'chain' && partNames.length ? lead + 'Includes: ' + partNames.join(', ') + '.' : lead.trim();
 function exportText(how) {
-  const d = deck(),
-    mode = how || $('mode').value;
+  let d = deck();
+  const mode = how || $('mode').value;
+  partNames = [];
+  if (mode === 'chain') {
+    const sid = state.sel && state.sel.kind !== 'link' && byId(state.sel.id) ? state.sel.id : null;
+    if (!sid) return 'Select the box with the result you want. This will then hold a request for a new notebook with just that result and what it needs.';
+    const part = partDeck(d, sid);
+    d = part.deck;
+    partNames = part.names;
+  }
   const lay = !IN_NB; // box positions go along, except inside a notebook, which keeps the deck itself
   let o = { layout: lay, dropEmpty: $('hdr').checked, noFolder: true };
   let target = null;
@@ -3849,7 +3913,7 @@ function refreshText() {
   if (state.tab === 'ai' && document.activeElement !== $('vars')) $('vars').value = deck().vars || '';
   if (state.tab === 'ai' && !outEdited) {
     $('out').value = exportText();
-    $('status').textContent = '';
+    $('status').textContent = partStatus('');
   }
 }
 async function copyOut(text, statusEl, ta) {
@@ -3913,7 +3977,7 @@ try {
 $('copy').onclick = () => {
   if (!outEdited) $('out').value = exportText();
   $('out').select();
-  copyOut($('out').value, $('status'), $('out'));
+  copyOut($('out').value, $('status'), $('out')).then(() => ($('status').textContent = partStatus($('status').textContent + ' ')));
 };
 // "Copy box for AI": no window. Only if the browser refuses the clipboard is the text shown to copy by hand.
 let codeTimer;
