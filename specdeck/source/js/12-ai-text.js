@@ -345,6 +345,13 @@ $('addj').onclick = () => {
   }
 };
 $('copyTxt').onclick = () => copyOut($('txt').value, $('tstatus'), $('txt'));
+// Empties the text box only; the deck changes when Replace or Add is pressed.
+$('clearTxt').onclick = () => {
+  $('txt').value = '';
+  markRepl();
+  tmsg('');
+  $('txt').focus();
+};
 $('copyAll').onclick = () => {
   const t = state.lib.map((d) => toText(d, { layout: true })).join('\n\n\n');
   const ta = document.createElement('textarea');
