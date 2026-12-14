@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1214-1337">
+<meta name="build" content="web-1214-1352">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -4019,7 +4019,7 @@ $('toAI').onclick = () => {
   openDlg('ai');
   $('out').value = exportText();
   $('out').select();
-  copyOut($('out').value, $('status'), $('out'));
+  copyOut($('out').value, $('status'), $('out')).then(() => ($('status').textContent = partStatus($('status').textContent + ' ')));
 };
 
 const FENCE = /```specdeck[^\n]*\n([\s\S]*?)\n```/;
