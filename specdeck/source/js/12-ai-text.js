@@ -288,7 +288,7 @@ $('toAI').onclick = () => {
   openDlg('ai');
   $('out').value = exportText();
   $('out').select();
-  copyOut($('out').value, $('status'), $('out'));
+  copyOut($('out').value, $('status'), $('out')).then(() => ($('status').textContent = partStatus($('status').textContent + ' ')));
 };
 
 const FENCE = /```specdeck[^\n]*\n([\s\S]*?)\n```/;
