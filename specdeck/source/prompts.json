@@ -382,7 +382,7 @@
    "Pivot table:=from: \nrows: \ncolumns: \nvalues: \ncalculate: \nnew dataframe: "
   ],
   "compute statistics": [
-   "Descriptive statistics:",
+   "Descriptive statistics:=from: \ncalculate: \nnew dataframe: ",
    "Inferential statistics:"
   ],
   "model": [
