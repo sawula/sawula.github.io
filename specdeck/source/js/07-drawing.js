@@ -349,17 +349,27 @@ $('zo').onclick = () => {
   zoomAt(0.8, r.width / 2, r.height / 2);
 };
 $('fit').onclick = fit;
-// Double-click an arrow to travel along it: to the box at whichever end is farther from the click. Zoom stays.
-function followArrow(line, w) {
+// Double-click an arrow to travel along it: to the end that is not the selected box, else to the head (the next box). Zoom stays.
+const up = (m, id) => {
+  const a = [];
+  for (let i = m.get(id); i; i = m.get(i.parent)) a.push(i);
+  return a;
+};
+function followArrow(line) {
   const d = deck(),
     l = d.links.find((x) => x.a + '>' + x.b === line.dataset.lk);
   if (!l) return;
-  const away = (n) => Math.hypot(w.x - line.getAttribute('x' + n), w.y - line.getAttribute('y' + n));
-  const it = proxyOf(mapOf(d), byId(away(1) <= away(2) ? l.b : l.a)),
+  const m = mapOf(d),
+    on = state.fromBox && byId(state.fromBox) ? state.fromBox : null,
+    atTail = (id) => id === l.a || up(m, id).some((i) => i.id === l.a),
+    atHead = (id) => id === l.b || up(m, id).some((i) => i.id === l.b),
+    back = on && atHead(on) && !atTail(on);
+  const it = proxyOf(m, byId(back ? l.a : l.b)),
     r = rectOf(),
     b = vr(it),
     k = state.v.k;
   select({ kind: it.kind, id: it.id });
+  state.fromBox = it.id;
   state.barOn = false;
   inspector();
   // centred, or from its top-left corner when it is bigger than the view

@@ -35,10 +35,11 @@ cv.addEventListener('pointerdown', (e) => {
       state.lastTap = null;
       drag = null;
       e.preventDefault();
-      followArrow(lk, w);
+      followArrow(lk);
       return;
     }
     state.lastTap = { id: key, t: now };
+    if (state.sel && state.sel.kind !== 'link') state.fromBox = state.sel.id; // the box you were on, before this click selects the arrow
     select({ kind: 'link', key });
     state.barOn = true;
     inspector();

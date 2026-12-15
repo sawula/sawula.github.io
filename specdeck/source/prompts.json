@@ -150,7 +150,7 @@
   ],
   "process": [
    "Group by:=from: \ngroup: \nselect: \ncalculate: \nnew dataframe: ",
-   "Add column:",
+   "Add column:=dataframe: \nnew column: \ndtype: \nrule: ",
    "Select columns:",
    "Filter rows:",
    "Sort by:",
@@ -252,6 +252,7 @@
   "Insight"
  ],
  "repeats": [
+  "group by",
   "chart type",
   "filter rows",
   "merge with",
@@ -373,7 +374,7 @@
    "Rows with no match:"
   ],
   "transform": [
-   "Add column:",
+   "Add column:=dataframe: \nnew column: \ndtype: \nrule: ",
    "Select columns:",
    "Filter rows:",
    "Sort by:",
