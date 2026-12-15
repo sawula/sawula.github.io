@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1214-1352">
+<meta name="build" content="web-1214-1930">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -244,6 +244,7 @@ button {
   pointer-events: none;
 }
 #links .lk {
+  stroke-width: max(16px, calc(16px * var(--ik, 1))); /* as easy to hit when zoomed out */
   pointer-events: stroke;
   cursor: pointer;
 }
@@ -2239,6 +2240,28 @@ $('zo').onclick = () => {
   zoomAt(0.8, r.width / 2, r.height / 2);
 };
 $('fit').onclick = fit;
+// Double-click an arrow to travel along it: to the box at whichever end is farther from the click. Zoom stays.
+function followArrow(line, w) {
+  const d = deck(),
+    l = d.links.find((x) => x.a + '>' + x.b === line.dataset.lk);
+  if (!l) return;
+  const away = (n) => Math.hypot(w.x - line.getAttribute('x' + n), w.y - line.getAttribute('y' + n));
+  const it = proxyOf(mapOf(d), byId(away(1) <= away(2) ? l.b : l.a)),
+    r = rectOf(),
+    b = vr(it),
+    k = state.v.k;
+  select({ kind: it.kind, id: it.id });
+  state.barOn = false;
+  inspector();
+  // centred, or from its top-left corner when it is bigger than the view
+  state.v = {
+    k,
+    x: b.w * k <= r.width - 40 ? r.width / 2 - (b.x + b.w / 2) * k : 20 - b.x * k,
+    y: b.h * k <= r.height - 40 ? r.height / 2 - (b.y + b.h / 2) * k : 20 - b.y * k
+  };
+  applyView();
+  state.zoomT = Date.now(); // the browser's own double-click that follows must not add anything
+}
 // When writing starts, bring that box up close; Fit goes back. A box with boxes inside: only its title and text count.
 function zoomToWrite(it) {
   const r = rectOf(),
@@ -2306,7 +2329,17 @@ cv.addEventListener('pointerdown', (e) => {
   cv.setPointerCapture(e.pointerId);
   const w = toWorld(e);
   if (lk) {
-    select({ kind: 'link', key: lk.dataset.lk });
+    const key = lk.dataset.lk,
+      now = Date.now();
+    if (state.lastTap && state.lastTap.id === key && now - state.lastTap.t < 450) {
+      state.lastTap = null;
+      drag = null;
+      e.preventDefault();
+      followArrow(lk, w);
+      return;
+    }
+    state.lastTap = { id: key, t: now };
+    select({ kind: 'link', key });
     state.barOn = true;
     inspector();
     drag = null;
