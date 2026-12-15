@@ -349,6 +349,28 @@ $('zo').onclick = () => {
   zoomAt(0.8, r.width / 2, r.height / 2);
 };
 $('fit').onclick = fit;
+// Double-click an arrow to travel along it: to the box at whichever end is farther from the click. Zoom stays.
+function followArrow(line, w) {
+  const d = deck(),
+    l = d.links.find((x) => x.a + '>' + x.b === line.dataset.lk);
+  if (!l) return;
+  const away = (n) => Math.hypot(w.x - line.getAttribute('x' + n), w.y - line.getAttribute('y' + n));
+  const it = proxyOf(mapOf(d), byId(away(1) <= away(2) ? l.b : l.a)),
+    r = rectOf(),
+    b = vr(it),
+    k = state.v.k;
+  select({ kind: it.kind, id: it.id });
+  state.barOn = false;
+  inspector();
+  // centred, or from its top-left corner when it is bigger than the view
+  state.v = {
+    k,
+    x: b.w * k <= r.width - 40 ? r.width / 2 - (b.x + b.w / 2) * k : 20 - b.x * k,
+    y: b.h * k <= r.height - 40 ? r.height / 2 - (b.y + b.h / 2) * k : 20 - b.y * k
+  };
+  applyView();
+  state.zoomT = Date.now(); // the browser's own double-click that follows must not add anything
+}
 // When writing starts, bring that box up close; Fit goes back. A box with boxes inside: only its title and text count.
 function zoomToWrite(it) {
   const r = rectOf(),

@@ -29,7 +29,17 @@ cv.addEventListener('pointerdown', (e) => {
   cv.setPointerCapture(e.pointerId);
   const w = toWorld(e);
   if (lk) {
-    select({ kind: 'link', key: lk.dataset.lk });
+    const key = lk.dataset.lk,
+      now = Date.now();
+    if (state.lastTap && state.lastTap.id === key && now - state.lastTap.t < 450) {
+      state.lastTap = null;
+      drag = null;
+      e.preventDefault();
+      followArrow(lk, w);
+      return;
+    }
+    state.lastTap = { id: key, t: now };
+    select({ kind: 'link', key });
     state.barOn = true;
     inspector();
     drag = null;
