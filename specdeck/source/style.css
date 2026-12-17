@@ -239,6 +239,21 @@ button {
   pointer-events: stroke;
   cursor: pointer;
 }
+.ltag {
+  fill: #fff;
+  stroke: #3b4148;
+  stroke-width: 2;
+}
+.lstem {
+  stroke: #3b4148;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.ltxt {
+  font: 600 13px ui-monospace, Menlo, Consolas, monospace;
+  fill: #1f2328;
+  text-anchor: middle;
+}
 .frame {
   position: absolute;
   border: 2px dashed #9a9784;
