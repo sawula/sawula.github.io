@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1217-1313">
+<meta name="build" content="web-1217-1337">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -2168,16 +2168,25 @@ function namesIn(it) {
   const lines = (it.text || '').split('\n');
   lines.forEach((line, i) => {
     const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z ]+?)\s*:\s*(.*)$/);
-    if (m) put(m[1], m[2] || lines[i + 1] || '');
+    const next = lines[i + 1] || '';
+    if (m) put(m[1], m[2] || (next.includes(':') ? '' : next)); // an empty field does not take the next field's word
   });
-  put((it.name || '').trim(), lines[0] || '');
+  if (!(lines[0] || '').includes(':')) put((it.name || '').trim(), lines[0] || '');
   return { made, used };
 }
-// the names made somewhere in box a (or inside it) and used somewhere in box b
+// the names made somewhere in box a (or inside it) and used somewhere in box b.
+// A box that names no data at all (not filled in yet) takes them from its neighbour: what it is given, or has to make.
 function passed(d, m, a, b) {
   const within = (top) => d.items.filter((i) => up(m, i.id).some((x) => x.id === top.id)).map(namesIn),
-    used = new Set(within(b).flatMap((n) => n.used));
-  return [...new Set(within(a).flatMap((n) => n.made))].filter((n) => used.has(n));
+    na = within(a),
+    nb = within(b),
+    blank = (ns) => ns.every((n) => !n.made.length && !n.used.length),
+    made = na.flatMap((n) => n.made),
+    used = nb.flatMap((n) => n.used),
+    wanted = new Set(used);
+  if (blank(na)) return [...new Set(used)];
+  if (blank(nb)) return [...new Set(made)];
+  return [...new Set(made)].filter((n) => wanted.has(n));
 }
 const tagSize = (names) => ({ w: Math.max(...names.map((n) => n.length)) * 7.9 + 18, h: names.length * 17 + 9 });
 // After folding: where the arrow or its names do not fit between two boxes side by side (or one above the other), move the
