@@ -292,8 +292,12 @@ $('toAI').onclick = () => {
 };
 
 const FENCE = /```specdeck[^\n]*\n([\s\S]*?)\n```/;
+const AI_BLOCK = /```[\w-]*[ \t]*\r?\n(#\s[\s\S]*?)\r?\n[ \t]*```/;
 function decksFromAny(raw) {
-  const s = String(raw).trim();
+  // Gemini can add [cite: 1] marks to its answers
+  const s = String(raw)
+    .replace(/\[cite(?:_start|:[\d, ]*)\]/g, '')
+    .trim();
   if (s[0] === '{' || s[0] === '[') {
     const o = JSON.parse(s);
     if (o && Array.isArray(o.cells)) {
@@ -308,8 +312,9 @@ function decksFromAny(raw) {
     }
     return Array.isArray(o) ? o : Array.isArray(o.decks) ? o.decks : [o];
   }
-  const m = s.match(FENCE);
-  return parseText(m ? m[1] : s);
+  // an AI's answer may put the deck in a code block, with chat before and after it
+  const m = s.match(FENCE) || s.match(AI_BLOCK);
+  return parseText(m ? m[1] : s.replace(/^[ \t]*```.*$/gm, ''));
 }
 function tmsg(m, bad) {
   const e = $('tstatus');
@@ -421,6 +426,18 @@ $('copyAll').onclick = () => {
   ta.value = t;
   document.body.appendChild(ta);
   copyOut(t, $('tstatus'), ta).then(() => ta.remove());
+};
+
+// The words to give an AI with a photo of a whiteboard; its answer is pasted into the Text tab.
+$('photoBtn').onclick = async () => {
+  const text = KIT.photoRequest.join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    $('menuMsg').textContent =
+      'Copied. Paste it to the AI with your photo. Then use Edit this deck as text, paste the answer, and Add as new deck.';
+  } catch {
+    prompt('Copy this request:', text);
+  }
 };
 
 // Notebook only: copy the text of the "My spec deck" cell, so it can be pasted into a text cell without asking an AI.
