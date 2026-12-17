@@ -317,6 +317,22 @@
   "",
   "(If no box is named below, tell me to select a box on my canvas first and stop. If the cell or the change below still shows its [bracketed] placeholder, ask me to fill it in and stop.)"
  ],
+ "photoRequest": [
+  "Look at the attached image yourself. Do not write or run any code to read it. If you cannot see the image, just say so.",
+  "",
+  "The image is a spec deck drawn on a whiteboard or on screen: boxes inside boxes, with arrows. Type it out as text. Do not write any code.",
+  "",
+  "Use exactly this format, inside one code block:",
+  "# Name of the deck",
+  "- Data: Title of a box",
+  "  words written in that box",
+  "  - Detail: Title of a box inside it",
+  "    words written in that box",
+  "- Process: Title of the next box",
+  "Flow: Title of a box → Title of the box its arrow points to",
+  "",
+  "Indent two spaces for each box inside a box. A box's label is the word written before the colon or small above its title (Data, Process, Output); if a box has none, write just \"- Title\". Copy words, numbers and names exactly as written. Do not fix, add or reorder anything. Put [?] where you cannot read. Do not add citations or citation marks."
+ ],
  "boxRequest": [
   "This is one box from a spec deck: a plain-text outline of a data-science program that I drew as boxes. I already have a Jupyter notebook open and working. Do not write a new notebook. Work only on the cell or cells for the box named under THE BOX TO WRITE A CELL FOR below.",
   "",
