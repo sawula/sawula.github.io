@@ -244,11 +244,110 @@ function edge(r, toward) {
   const t = Math.min(r.w / 2 / (Math.abs(dx) || 1e-9), r.h / 2 / (Math.abs(dy) || 1e-9));
   return { x: c.x + dx * t, y: c.y + dy * t };
 }
+// ----- names on arrows: what one box hands to the next, read from what is already typed -----
+const OUT_WORD = /^(new dataframe|output)$/i,
+  IN_WORD = /^(from|input|data)$/i,
+  BOTH_WORD = /^dataframe$/i; // Add column changes a data frame: it comes in and goes out
+// {made, used}: the names in one box, from "word: name" lines (the name may be on the next line) or a box titled by the word
+function namesIn(it) {
+  const made = [],
+    used = [];
+  const put = (word, value) => {
+    const n = (value.trim().match(/^[A-Za-z_]\w*/) || [])[0];
+    if (!n) return;
+    if (OUT_WORD.test(word) || BOTH_WORD.test(word)) made.push(n);
+    if (IN_WORD.test(word) || BOTH_WORD.test(word)) used.push(n);
+  };
+  const lines = (it.text || '').split('\n');
+  lines.forEach((line, i) => {
+    const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z ]+?)\s*:\s*(.*)$/);
+    if (m) put(m[1], m[2] || lines[i + 1] || '');
+  });
+  put((it.name || '').trim(), lines[0] || '');
+  return { made, used };
+}
+// the names made somewhere in box a (or inside it) and used somewhere in box b
+function passed(d, m, a, b) {
+  const within = (top) => d.items.filter((i) => up(m, i.id).some((x) => x.id === top.id)).map(namesIn),
+    used = new Set(within(b).flatMap((n) => n.used));
+  return [...new Set(within(a).flatMap((n) => n.made))].filter((n) => used.has(n));
+}
+const tagSize = (names) => ({ w: Math.max(...names.map((n) => n.length)) * 7.9 + 18, h: names.length * 17 + 9 });
+// After folding: where the names do not fit between two boxes side by side (or one above the other), move the
+// later one along, with everything level with it or beyond it, so order and rows stay as they were.
+function dropRoom(d) {
+  d.items.forEach((c) => {
+    for (const p of ['x', 'y']) {
+      c[p] -= c['name' + p] || 0;
+      delete c['name' + p];
+    }
+  });
+}
+function roomForNames(d) {
+  d.links.forEach((l) => {
+    const m = mapOf(d);
+    if (!m.has(l.a) || !m.has(l.b)) return;
+    const a = proxyOf(m, m.get(l.a)),
+      b = proxyOf(m, m.get(l.b));
+    if (a === b || a.parent !== b.parent || !(a.collapsed || b.collapsed)) return;
+    const names = passed(d, m, a, b);
+    if (!names.length) return;
+    const size = tagSize(names);
+    for (const [pos, len, cross, side] of [
+      ['x', 'w', 'y', 'h'],
+      ['y', 'h', 'x', 'w']
+    ]) {
+      const ra = vr(a),
+        rb = vr(b);
+      if (ra[cross] >= rb[cross] + rb[side] || rb[cross] >= ra[cross] + ra[side]) continue; // not in line
+      const [first, then] = ra[pos] <= rb[pos] ? [ra, rb] : [rb, ra],
+        by = Math.ceil(size[len] + 36 - (then[pos] - first[pos] - first[len]));
+      if (by <= 0) continue;
+      const from = then[pos];
+      d.items
+        .filter((o) => o.parent === a.parent && o[pos] >= from - 1)
+        .forEach((o) => [o, ...descendants(d, o)].forEach((c) => {
+          c[pos] += by;
+          c['name' + pos] = (c['name' + pos] || 0) + by; // taken back before the next fold
+        }));
+      growFrames(d);
+    }
+  });
+}
+// The names on an arrow, one per line: on the arrow where there is room, else just clear of the two boxes
+// (the boxes are never moved to make room)
+function tagSVG(p, q, names, ra, rb) {
+  const { w, h } = tagSize(names);
+  let x = (p.x + q.x) / 2,
+    y = (p.y + q.y) / 2,
+    stem = '';
+  if (Math.abs(q.x - p.x) < w + 16 && Math.abs(q.y - p.y) < h + 16) {
+    if (Math.abs(q.x - p.x) >= Math.abs(q.y - p.y)) {
+      const top = Math.min(ra.y, rb.y) - h / 2 - 8;
+      stem = `<line class="lstem" x1="${x}" y1="${y}" x2="${x}" y2="${top}"/>`;
+      y = top;
+    } else {
+      const side = Math.max(ra.x + ra.w, rb.x + rb.w) + w / 2 + 8;
+      stem = `<line class="lstem" x1="${x}" y1="${y}" x2="${side}" y2="${y}"/>`;
+      x = side;
+    }
+  }
+  return (
+    stem +
+    `<rect class="ltag" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="9"/>` +
+    names.map((n, i) => `<text class="ltxt" x="${x}" y="${y - h / 2 + 18 + i * 17}">${esc(n)}</text>`).join('')
+  );
+}
 function renderLinks() {
   const d = deck(),
     m = mapOf(d);
   let h =
     '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4148"/></marker><marker id="ars" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fb3"/></marker></defs>';
+  let tags = ''; // drawn after every line, so no line crosses a name
+  h = h.replace(
+    '</defs>',
+    '<marker id="arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4148"/></marker></defs>'
+  );
   d.links.forEach((l) => {
     const a0 = m.get(l.a),
       b0 = m.get(l.b);
@@ -264,7 +363,9 @@ function renderLinks() {
       q = edge(rb, ca),
       key = l.a + '>' + l.b;
     const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
-      dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '';
+      dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '',
+      names = a.collapsed || b.collapsed ? passed(d, m, a, b) : [];
+    if (names.length) tags += tagSVG(p, q, names, ra, rb);
     h +=
       '<line x1="' +
       p.x +
@@ -277,11 +378,11 @@ function renderLinks() {
       '" stroke="' +
       (sel ? '#2f5fb3' : '#3b4148') +
       '" stroke-width="' +
-      (sel ? 3.5 : 2.2) +
+      (names.length ? 5 : sel ? 3.5 : 2.2) +
       '"' +
       dash +
       ' marker-end="url(#' +
-      (sel ? 'ars' : 'ar') +
+      (sel ? 'ars' : names.length ? 'arf' : 'ar') +
       ')"/>' +
       '<line class="lk" data-lk="' +
       key +
@@ -295,6 +396,7 @@ function renderLinks() {
       q.y +
       '" stroke="transparent" stroke-width="16"/>';
   });
+  h += tags;
   h += '<line id="tmp" stroke="#2f5fb3" stroke-width="2.5" stroke-dasharray="6 4" style="display:none"/>';
   linksSvg.innerHTML = h;
 }

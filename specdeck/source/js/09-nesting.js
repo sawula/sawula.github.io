@@ -363,14 +363,16 @@ function toggleFrame(id) {
   const f = byId(id);
   if (!f) return;
   commit(() => {
-    const d = deck(),
-      old = rectsNow(d),
+    const d = deck();
+    dropRoom(d);
+    const old = rectsNow(d),
       was = !!f.collapsed;
     if (was) delete f.collapsed;
     else f.collapsed = true;
     if (was) reflow(d, old, true);
     else pullIn(d, old);
     settle(d);
+    roomForNames(d);
   });
   state.sel = { kind: f.kind, id };
   state.barOn = false;
@@ -379,21 +381,24 @@ function toggleFrame(id) {
 }
 $('colAll').onclick = () => {
   commit(() => {
-    const d = deck(),
-      old = rectsNow(d);
+    const d = deck();
+    dropRoom(d);
+    const old = rectsNow(d);
     d.items.forEach((i) => {
       if (i.kind === 'frame') i.collapsed = true;
     });
     pullIn(d, old);
     settle(d);
+    roomForNames(d);
   });
   inspector();
   fit();
 };
 $('expAll').onclick = () => {
   commit(() => {
-    const d = deck(),
-      old = rectsNow(d);
+    const d = deck();
+    dropRoom(d);
+    const old = rectsNow(d);
     d.items.forEach((i) => {
       delete i.collapsed;
     });
