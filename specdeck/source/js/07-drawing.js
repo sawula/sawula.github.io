@@ -159,6 +159,15 @@ function burgerHTML(it, d, h) {
     h
   );
 }
+// burger view: an open Process box is a big burger, a wide top bun above its steps and a wide bottom bun below them
+function bigBuns(it, d) {
+  if (!state.burgers || lab(it) !== 'Process') return '';
+  const { inn, out } = burgerNames(d, it);
+  return (
+    '<div class="bigbun top">' + (inn.length ? 'from: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
+    '<div class="bigbun bot">' + (out.length ? 'new dataframe: ' + esc(out.join(', ')) : '&nbsp;') + '</div>'
+  );
+}
 function ioHTML(it, h) {
   return (
     '<div class="ctile io"><button class="tgl" data-toggle="1" title="Expand">▸</button><b class="ioL">' +
@@ -203,6 +212,7 @@ function itemHTML(it, d) {
       '</div>' +
       (it.th ? '<div class="ftxt" style="height:' + (it.th - 4) + 'px">' + plainHTML(it.text || '') + '</div>' : '') +
       (canAdd(it) ? foot(d, it) : '') +
+      bigBuns(it, d) +
       h
     );
   }
@@ -430,9 +440,12 @@ function renderLinks() {
       cb = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
     let p = edge(ra, cb),
       q = edge(rb, ca);
-    const bg = isBurger(a, d) || isBurger(b, d); // burger view: the arrow leaves the bottom bun and enters the top bun, and the buns carry the names
+    const big = (x) => state.burgers && x.kind === 'frame' && !x.collapsed && lab(x) === 'Process'; // an open Process box in burger view: wide buns just outside its edges
+    const bg = isBurger(a, d) || isBurger(b, d) || big(a) || big(b); // burger view: the arrow leaves the bottom bun and enters the top bun, and the buns carry the names
     if (isBurger(a, d) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h - 14 };
     if (isBurger(b, d) && ra.x + ra.w <= rb.x) q = { x: rb.x, y: rb.y + (b.kind === 'frame' ? 39 : 14) };
+    if (big(a) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h + 21 };
+    if (big(b) && ra.x + ra.w <= rb.x) q = { x: rb.x, y: rb.y - 21 };
     const key = l.a + '>' + l.b;
     const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
       dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '',
