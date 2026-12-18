@@ -43,10 +43,26 @@ function addIn(fid, deferFocus, label) {
   select({ kind: 'card', id: it.id });
   deferFocus ? setTimeout(focusTitle, 60) : focusTitle();
 }
+// A fresh Process box that is given one step (Group by, Add column, ...) becomes that step itself: a "do:" line names it, then the step's own prompt lines. No box inside a box.
+function fillStep(f, p) {
+  const d = deck(),
+    body = p.includes('=') ? p.split('=').slice(1).join('=') : '';
+  commit(() =>
+    growTracked(d, () => {
+      f.text = 'do: ' + pName(p) + (body ? '\n' + body : '');
+      f.h = Math.max(f.h, 84 + 21 * (1 + body.split('\n').filter(Boolean).length) + 40); // title, the lines, and the buttons
+      settle(d);
+    })
+  );
+  select({ kind: 'card', id: f.id });
+  setTimeout(() => startBody(f.id), 30);
+}
 function addPrompts(fid, names) {
   const d = deck(),
     f = byId(fid);
   if (!f) return;
+  if (names && names.length === 1 && !pBox(names[0]) && f.kind === 'card' && lab(f) === 'Process' && !f.text && !d.items.some((x) => x.parent === f.id) && /^(group by|add column|select columns|filter rows|sort by|pivot table)$/i.test(pName(names[0])))
+    return fillStep(f, names[0]);
   const have = new Set(d.items.filter((x) => x.parent === f.id).map((x) => x.name.toLowerCase()));
   const ps = (names || STARTERS[kindFor(f)] || promptsFor(f).filter((p) => !isOpt(p, f))).filter(
     (p) => !have.has(pName(p).toLowerCase()) || (names && names.length === 1 && isRep(p))
