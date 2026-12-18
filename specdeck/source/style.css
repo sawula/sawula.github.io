@@ -1092,8 +1092,8 @@ textarea.mono {
   /* faint red-and-cream gingham, like a diner placemat */
   background-color: #f8f2e6;
   background-image:
-    linear-gradient(rgba(196, 62, 52, 0.03) 50%, transparent 50%),
-    linear-gradient(90deg, rgba(196, 62, 52, 0.03) 50%, transparent 50%);
+    linear-gradient(rgba(240, 20, 20, 0.027) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(240, 20, 20, 0.027) 50%, transparent 50%);
   background-size: 44px 44px;
 }
 
