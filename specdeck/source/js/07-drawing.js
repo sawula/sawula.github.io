@@ -69,7 +69,8 @@ const plainHTML = (t) =>
   );
 // Two or more "• name: definition" lines in a row show as two aligned columns. The text itself stays as typed.
 // The name is one word, or one of the prompt words that has a space ("new dataframe", "new column").
-const COLUMN_LINE = /^[ \t]*• ([A-Za-z_][\w ]*):[ \t]+(\S.*)$/;
+// Letters may carry accents (black_résumés). A definition with " | " in it is split into more columns: "• coins: n = 10 | p = 0.5".
+const COLUMN_LINE = /^[ \t]*• ([\p{L}_][\p{L}\p{N}_ ]*):[ \t]+(\S.*)$/u;
 const isColumnName = (w) => !w.includes(' ') || PROMPT_WORDS.has(w.toLowerCase());
 function textHTML(t) {
   const out = [];
@@ -83,9 +84,24 @@ function textHTML(t) {
     if (rows.length === 1) plain.push(rows[0][0]);
     else if (rows.length) {
       endPlain();
+      const cells = rows.map((m) => m[2].split(' | ')),
+        k = Math.max(...cells.map((c) => c.length));
       out.push(
-        '<div class="cols">' +
-          rows.map((m) => '<div><b>' + esc(m[1]) + '</b></div><div>' + esc(m[2]) + '</div>').join('') +
+        (k > 1 ? '<div class="cols multi" style="grid-template-columns:repeat(' + (k + 1) + ',auto)">' : '<div class="cols">') +
+          rows
+            .map(
+              (m, i) =>
+                '<div><b>' + esc(m[1]) + '</b></div>' +
+                cells[i]
+                  .map((c, j) =>
+                    // the last cell of a short row fills the rest of the row
+                    j === cells[i].length - 1 && j < k - 1
+                      ? '<div style="grid-column:span ' + (k - j) + '">' + esc(c.trim()) + '</div>'
+                      : '<div>' + esc(c.trim()) + '</div>'
+                  )
+                  .join('')
+            )
+            .join('') +
           '</div>'
       );
     }
