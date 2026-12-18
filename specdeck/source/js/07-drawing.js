@@ -67,7 +67,9 @@ const plainHTML = (t) =>
     PROMPT_WORDS.has(w.toLowerCase()) ? pre + '<em>' + w + ':</em>' : all
   );
 // Two or more "• name: definition" lines in a row show as two aligned columns. The text itself stays as typed.
-const COLUMN_LINE = /^[ \t]*• ([A-Za-z_]\w*):[ \t]+(\S.*)$/;
+// The name is one word, or one of the prompt words that has a space ("new dataframe", "new column").
+const COLUMN_LINE = /^[ \t]*• ([A-Za-z_][\w ]*):[ \t]+(\S.*)$/;
+const isColumnName = (w) => !w.includes(' ') || PROMPT_WORDS.has(w.toLowerCase());
 function textHTML(t) {
   const out = [];
   let plain = [],
@@ -92,7 +94,7 @@ function textHTML(t) {
     .split('\n')
     .forEach((line) => {
       const m = line.match(COLUMN_LINE);
-      if (m) rows.push(m);
+      if (m && isColumnName(m[1])) rows.push(m);
       else {
         endRows();
         plain.push(line);
@@ -245,7 +247,7 @@ function edge(r, toward) {
   return { x: c.x + dx * t, y: c.y + dy * t };
 }
 // ----- names on arrows: what one box hands to the next, read from what is already typed -----
-const OUT_WORD = /^(new dataframe|output)$/i,
+const OUT_WORD = /^(new[ _]dataframe|output)$/i,
   IN_WORD = /^(from|input|data)$/i,
   BOTH_WORD = /^dataframe$/i; // Add column changes a data frame: it comes in and goes out
 // {made, used}: the names in one box, from "word: name" lines (the name may be on the next line) or a box titled by the word
@@ -260,7 +262,7 @@ function namesIn(it) {
   };
   const lines = (it.text || '').split('\n');
   lines.forEach((line, i) => {
-    const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z ]+?)\s*:\s*(.*)$/);
+    const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z_ ]+?)\s*:\s*(.*)$/);
     const next = lines[i + 1] || '';
     if (m) put(m[1], m[2] || (next.includes(':') ? '' : next)); // an empty field does not take the next field's word
   });
