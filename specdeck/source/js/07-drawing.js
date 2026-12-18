@@ -116,12 +116,62 @@ function cardKind(it, d) {
     p = it.parent && d.items.find((i) => i.id === it.parent);
   return p && showLab(p) === l ? '' : l;
 }
+// ----- burger view: a folded Process box (or a step inside one) drawn as a burger, a folded Data or Output box as an IN or OUT tile;
+// a view only, nothing in the deck changes except where boxes sit to make room -----
+function isBurger(it, d) {
+  if (!state.burgers || !it.collapsed) return false;
+  if (lab(it) === 'Process') return true;
+  const p = it.parent && d.items.find((i) => i.id === it.parent);
+  return !!p && lab(p) === 'Process';
+}
+const ioKind = (it) => (state.burgers && it.collapsed ? { Data: 'in', Output: 'out' }[lab(it)] || '' : '');
+const BURGER_W = 300;
+// title above (a box with steps), a pill bun on top, one patty per step, a pill bun below
+function burgerSize(it) {
+  const d = deck();
+  if (!d) return null;
+  if (ioKind(it)) return { w: 140, h: 104 };
+  if (!isBurger(it, d)) return null;
+  if (it.kind === 'frame') return { w: BURGER_W, h: 84 + 37 * d.items.filter((i) => i.parent === it.id).length };
+  return { w: Math.min(BURGER_W, it.w), h: 96 }; // a folded step keeps its card's width, so the box around it does not have to grow
+}
+// what comes in (used here, not made here) and what goes out (made here, not used here), from the box and everything inside it
+function burgerNames(d, it) {
+  const m = mapOf(d),
+    ns = d.items.filter((i) => up(m, i.id).some((x) => x.id === it.id)).map(namesIn),
+    made = new Set(ns.flatMap((n) => n.made)),
+    used = new Set(ns.flatMap((n) => n.used)),
+    makes = new Set(ns.flatMap((n) => n.outOnly)); // a step that only changes a data frame does not make it
+  return { inn: [...used].filter((n) => !makes.has(n)), out: [...made].filter((n) => !used.has(n)) };
+}
+function burgerHTML(it, d, h) {
+  const { inn, out } = burgerNames(d, it),
+    fr = it.kind === 'frame',
+    pats = fr ? d.items.filter((i) => i.parent === it.id) : [it];
+  return (
+    '<div class="ctile bgr ' + (fr ? 'fr' : 'cd') + '"><button class="tgl" data-toggle="1" title="Expand">▸</button>' +
+    (fr ? '<div class="bt"><b class="ttl' + pc(it) + '">' + esc(dn(it)) + '</b></div>' : '') +
+    '<div class="bun top">' + (inn.length ? 'from: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
+    pats.map((q) => '<div class="pat"><b class="ttl">' + esc(q === it ? dn(it) : q.name) + '</b></div>').join('') +
+    '<div class="bun bot">' + (out.length ? 'new dataframe: ' + esc(out.join(', ')) : '&nbsp;') + '</div></div>' +
+    h
+  );
+}
+function ioHTML(it, h) {
+  return (
+    '<div class="ctile io"><button class="tgl" data-toggle="1" title="Expand">▸</button><b class="ioL">' +
+    (ioKind(it) === 'in' ? 'IN' : 'OUT') + '</b><span class="ioN">' + esc(dn(it)) + '</span></div>' + h
+  );
+}
+const inOut = (l) => (state.burgers ? { Data: 'IN', Output: 'OUT' }[l] || l : l); // burger view calls Data IN and Output OUT
 function itemHTML(it, d) {
   const h = isSel(it) ? handles(it) : '',
-    l = showLab(it);
+    l = inOut(showLab(it));
   if (it.kind === 'frame') {
     const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
     if (it.collapsed) {
+      if (isBurger(it, d)) return burgerHTML(it, d, h);
+      if (ioKind(it)) return ioHTML(it, h);
       return (
         '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
         (meta || '&nbsp;') +
@@ -155,6 +205,8 @@ function itemHTML(it, d) {
     );
   }
   if (it.collapsed) {
+    if (isBurger(it, d)) return burgerHTML(it, d, h);
+    if (ioKind(it)) return ioHTML(it, h);
     const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
     return (
       '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
@@ -173,7 +225,7 @@ function itemHTML(it, d) {
     (colbl ? ' ci' : '') +
     '">' +
     (it.step || cardKind(it, d)
-      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(cardKind(it, d)) + '</div>'
+      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(inOut(cardKind(it, d))) + '</div>'
       : colbl
         ? '<div class="tg">&nbsp;</div>'
         : '') +
@@ -221,9 +273,11 @@ function renderCanvas() {
     el.className =
       (it.kind === 'frame' ? 'frame' + (it.collapsed ? ' collapsed' : '') : 'card') +
       (isSel(it) ? ' sel' : '') +
-      (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '');
+      (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '') +
+      (isBurger(it, d) ? ' burger' : '') +
+      (ioKind(it) ? ' io ' + ioKind(it) : '');
     place(it, el);
-    el.style.background = it.kind === 'card' || it.collapsed ? colorOf(it) : '';
+    el.style.background = isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
     el.innerHTML = itemHTML(it, d);
   });
   els.forEach((el, id) => {
@@ -253,10 +307,12 @@ const OUT_WORD = /^(new[ _]dataframe|output)$/i,
 // {made, used}: the names in one box, from "word: name" lines (the name may be on the next line) or a box titled by the word
 function namesIn(it) {
   const made = [],
-    used = [];
+    used = [],
+    outOnly = []; // names a box makes (not just changes)
   const put = (word, value) => {
     const n = (value.trim().match(/^[A-Za-z_]\w*/) || [])[0];
     if (!n) return;
+    if (OUT_WORD.test(word)) outOnly.push(n);
     if (OUT_WORD.test(word) || BOTH_WORD.test(word)) made.push(n);
     if (IN_WORD.test(word) || BOTH_WORD.test(word)) used.push(n);
   };
@@ -267,7 +323,7 @@ function namesIn(it) {
     if (m) put(m[1], m[2] || (next.includes(':') ? '' : next)); // an empty field does not take the next field's word
   });
   if (!(lines[0] || '').includes(':')) put((it.name || '').trim(), lines[0] || '');
-  return { made, used };
+  return { made, used, outOnly };
 }
 // the names made somewhere in box a (or inside it) and used somewhere in box b.
 // A box that names no data at all (not filled in yet) takes them from its neighbour: what it is given, or has to make.
@@ -369,12 +425,15 @@ function renderLinks() {
       rb = vr(b),
       ca = { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 },
       cb = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
-    const p = edge(ra, cb),
-      q = edge(rb, ca),
-      key = l.a + '>' + l.b;
+    let p = edge(ra, cb),
+      q = edge(rb, ca);
+    const bg = isBurger(a, d) || isBurger(b, d); // burger view: the arrow leaves the bottom bun and enters the top bun, and the buns carry the names
+    if (isBurger(a, d) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h - 14 };
+    if (isBurger(b, d) && ra.x + ra.w <= rb.x) q = { x: rb.x, y: rb.y + (b.kind === 'frame' ? 39 : 14) };
+    const key = l.a + '>' + l.b;
     const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
       dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '',
-      names = passed(d, m, a, b);
+      names = bg ? [] : passed(d, m, a, b);
     if (names.length) tags += tagSVG(p, q, names, ra, rb);
     h +=
       '<line x1="' +

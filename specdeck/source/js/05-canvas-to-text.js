@@ -99,7 +99,7 @@ function layoutNotes(d) {
   const walk = (n, name) => {
     const kids = n.children.filter((c) => lab(c.it) !== 'Detail');
     if (kids.length >= 2) {
-      const rs = kids.map((c) => ({ n: c.it.name, r: vr(c.it) }));
+      const rs = kids.map((c) => ({ n: c.it.name, r: vrPlain(c.it) }));
       const cols = groups(rs, 'x', 'w');
       if (cols.length > 1) {
         out.push(

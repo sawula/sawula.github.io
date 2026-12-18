@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1218-0725">
+<meta name="build" content="web-1218-0936">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -976,6 +976,135 @@ textarea.mono {
   justify-content: center;
   z-index: 9999;
 }
+
+/* burger view (the boxes sit differently, the deck does not change): a folded Process box as bun, patties, bun */
+#burg.on {
+  background: #5a2e17;
+  border-color: #3b1d0e;
+  color: #fff;
+}
+.frame.collapsed.burger,
+.card.burger,
+.frame.collapsed.io,
+.card.io {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.burger.sel .bgr,
+.io.sel .ctile {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ctile.bgr {
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.bgr .bt {
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 24px;
+}
+.bgr .bun {
+  flex: none;
+  height: 28px;
+  line-height: 26px;
+  padding: 0 14px;
+  background: #f9ecd8;
+  border: 1px solid #a86a2a;
+  border-radius: 14px;
+  color: #8a4b08;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.bgr .pat {
+  flex: none;
+  height: 34px;
+  line-height: 32px;
+  background: #5a2e17;
+  border: 1px solid #3b1d0e;
+  border-radius: 12px;
+  color: #fff;
+  padding: 0 14px;
+  text-align: center;
+  overflow: hidden;
+}
+.bgr .pat .ttl {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.bgr .tgl {
+  position: absolute;
+  left: 4px;
+  z-index: 2;
+}
+.bgr.fr .tgl {
+  top: -2px;
+  color: var(--ink);
+}
+.bgr.cd .tgl {
+  top: 31px;
+  color: #fff;
+}
+.ctile.io {
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 0;
+  text-align: center;
+}
+.io.in .ctile {
+  background: #e7f0fb;
+  border-color: #4a86c8;
+  color: #1c4f8a;
+}
+.io.out .ctile {
+  background: #e9f4dc;
+  border-color: #6a9a3a;
+  color: #2f5a10;
+}
+.ctile.io .ioL {
+  display: block;
+  margin-top: 22px;
+  font-size: 20px;
+}
+.ctile.io .ioN {
+  display: block;
+  margin-top: 6px;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 16px;
+  max-height: 32px;
+  overflow: hidden;
+}
+.ctile.io .tgl {
+  left: 4px;
+  top: 2px;
+  font-size: 16px;
+  color: inherit;
+}
+#cv.burgers {
+  /* faint red-and-cream gingham, like a diner placemat */
+  background-color: #f8f2e6;
+  background-image:
+    linear-gradient(rgba(196, 62, 52, 0.03) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(196, 62, 52, 0.03) 50%, transparent 50%);
+  background-size: 44px 44px;
+}
 </style>
 </head>
 <body>
@@ -1020,7 +1149,7 @@ textarea.mono {
       <div id="empty"><div><button class="btn primary" id="startBtn">Start with Data, Process, Output</button><p>or double-click anywhere to add a box</p></div></div>
       <div id="bar" hidden></div>
       <div id="addbar"><button class="btn primary" id="addCard" title="Add a box next to the selected one (or double-click empty canvas)">+ Box</button><button class="btn primary" id="addChain" title="Add Data, Process and Output boxes joined by arrows">+ Chain</button></div>
-      <div id="zoomctl"><button class="btn" id="zo" aria-label="Zoom out">−</button><span id="zl">100%</span><button class="btn" id="zi" aria-label="Zoom in">+</button><button class="btn" id="fit">Fit</button><button class="btn" id="colAll" title="Collapse every box that has others inside">Collapse all</button><button class="btn" id="expAll" title="Expand every box">Expand all</button></div>
+      <div id="zoomctl"><button class="btn" id="zo" aria-label="Zoom out">−</button><span id="zl">100%</span><button class="btn" id="zi" aria-label="Zoom in">+</button><button class="btn" id="fit">Fit</button><button class="btn" id="colAll" title="Collapse every box that has others inside">Collapse all</button><button class="btn" id="expAll" title="Expand every box">Expand all</button><button class="btn" id="burg" title="Show folded Process boxes as burgers: what comes in on top, what goes out below (a view; the deck does not change)">Burgers</button></div>
     </div>
     <div id="side"><div id="dlgbox"><button id="dlgx" aria-label="Close">×</button>
       <div class="tabs"><button data-t="text">Text</button><button data-t="ai">For AI</button></div>
@@ -1136,7 +1265,7 @@ const plural = (k, w) => k + ' ' + (k === 1 ? w : w === 'box' ? 'boxes' : w + 's
 let uid = 0;
 const nid = () => 'i' + Date.now().toString(36) + uid++;
 
-const state = { lib: [], ix: -1, sel: null, barOn: false, v: { x: 40, y: 40, k: 1 }, hist: [], fut: [], tab: 'edit' };
+const state = { lib: [], ix: -1, sel: null, barOn: false, v: { x: 40, y: 40, k: 1 }, hist: [], fut: [], tab: 'edit', burgers: false };
 const deck = () => state.lib[state.ix];
 // ================= plain-text format =================
 const LAYOUT_RE = /\s+@\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)\s*(\d+)\s*[x×]\s*(\d+)\s*$/;
@@ -1302,10 +1431,15 @@ function proxyOf(m, it) {
   return res;
 }
 // A collapsed box is a tile; it grows taller (up to 5 lines) so its summary can wrap instead of being cut off.
-const vr = (it) =>
+const vrPlain = (it) =>
   it.collapsed
     ? { x: it.x, y: it.y, w: it.kind === 'frame' ? Math.min(TILE_W, it.w) : it.w, h: TILE_H }
     : { x: it.x, y: it.y, w: it.w, h: it.h };
+// burger view: a folded Process box is a burger and a folded Data or Output box a squarer IN or OUT tile (sizes in burgerSize); exports use vrPlain
+const vr = (it) => {
+  const b = state.burgers && it.collapsed && burgerSize(it);
+  return b ? { x: it.x, y: it.y, w: b.w, h: b.h } : vrPlain(it);
+};
 function descendants(d, f) {
   const out = [],
     stack = [f.id];
@@ -1792,7 +1926,7 @@ function layoutNotes(d) {
   const walk = (n, name) => {
     const kids = n.children.filter((c) => lab(c.it) !== 'Detail');
     if (kids.length >= 2) {
-      const rs = kids.map((c) => ({ n: c.it.name, r: vr(c.it) }));
+      const rs = kids.map((c) => ({ n: c.it.name, r: vrPlain(c.it) }));
       const cols = groups(rs, 'x', 'w');
       if (cols.length > 1) {
         out.push(
@@ -2023,12 +2157,62 @@ function cardKind(it, d) {
     p = it.parent && d.items.find((i) => i.id === it.parent);
   return p && showLab(p) === l ? '' : l;
 }
+// ----- burger view: a folded Process box (or a step inside one) drawn as a burger, a folded Data or Output box as an IN or OUT tile;
+// a view only, nothing in the deck changes except where boxes sit to make room -----
+function isBurger(it, d) {
+  if (!state.burgers || !it.collapsed) return false;
+  if (lab(it) === 'Process') return true;
+  const p = it.parent && d.items.find((i) => i.id === it.parent);
+  return !!p && lab(p) === 'Process';
+}
+const ioKind = (it) => (state.burgers && it.collapsed ? { Data: 'in', Output: 'out' }[lab(it)] || '' : '');
+const BURGER_W = 300;
+// title above (a box with steps), a pill bun on top, one patty per step, a pill bun below
+function burgerSize(it) {
+  const d = deck();
+  if (!d) return null;
+  if (ioKind(it)) return { w: 140, h: 104 };
+  if (!isBurger(it, d)) return null;
+  if (it.kind === 'frame') return { w: BURGER_W, h: 84 + 37 * d.items.filter((i) => i.parent === it.id).length };
+  return { w: Math.min(BURGER_W, it.w), h: 96 }; // a folded step keeps its card's width, so the box around it does not have to grow
+}
+// what comes in (used here, not made here) and what goes out (made here, not used here), from the box and everything inside it
+function burgerNames(d, it) {
+  const m = mapOf(d),
+    ns = d.items.filter((i) => up(m, i.id).some((x) => x.id === it.id)).map(namesIn),
+    made = new Set(ns.flatMap((n) => n.made)),
+    used = new Set(ns.flatMap((n) => n.used)),
+    makes = new Set(ns.flatMap((n) => n.outOnly)); // a step that only changes a data frame does not make it
+  return { inn: [...used].filter((n) => !makes.has(n)), out: [...made].filter((n) => !used.has(n)) };
+}
+function burgerHTML(it, d, h) {
+  const { inn, out } = burgerNames(d, it),
+    fr = it.kind === 'frame',
+    pats = fr ? d.items.filter((i) => i.parent === it.id) : [it];
+  return (
+    '<div class="ctile bgr ' + (fr ? 'fr' : 'cd') + '"><button class="tgl" data-toggle="1" title="Expand">▸</button>' +
+    (fr ? '<div class="bt"><b class="ttl' + pc(it) + '">' + esc(dn(it)) + '</b></div>' : '') +
+    '<div class="bun top">' + (inn.length ? 'from: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
+    pats.map((q) => '<div class="pat"><b class="ttl">' + esc(q === it ? dn(it) : q.name) + '</b></div>').join('') +
+    '<div class="bun bot">' + (out.length ? 'new dataframe: ' + esc(out.join(', ')) : '&nbsp;') + '</div></div>' +
+    h
+  );
+}
+function ioHTML(it, h) {
+  return (
+    '<div class="ctile io"><button class="tgl" data-toggle="1" title="Expand">▸</button><b class="ioL">' +
+    (ioKind(it) === 'in' ? 'IN' : 'OUT') + '</b><span class="ioN">' + esc(dn(it)) + '</span></div>' + h
+  );
+}
+const inOut = (l) => (state.burgers ? { Data: 'IN', Output: 'OUT' }[l] || l : l); // burger view calls Data IN and Output OUT
 function itemHTML(it, d) {
   const h = isSel(it) ? handles(it) : '',
-    l = showLab(it);
+    l = inOut(showLab(it));
   if (it.kind === 'frame') {
     const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
     if (it.collapsed) {
+      if (isBurger(it, d)) return burgerHTML(it, d, h);
+      if (ioKind(it)) return ioHTML(it, h);
       return (
         '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
         (meta || '&nbsp;') +
@@ -2062,6 +2246,8 @@ function itemHTML(it, d) {
     );
   }
   if (it.collapsed) {
+    if (isBurger(it, d)) return burgerHTML(it, d, h);
+    if (ioKind(it)) return ioHTML(it, h);
     const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
     return (
       '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
@@ -2080,7 +2266,7 @@ function itemHTML(it, d) {
     (colbl ? ' ci' : '') +
     '">' +
     (it.step || cardKind(it, d)
-      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(cardKind(it, d)) + '</div>'
+      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(inOut(cardKind(it, d))) + '</div>'
       : colbl
         ? '<div class="tg">&nbsp;</div>'
         : '') +
@@ -2128,9 +2314,11 @@ function renderCanvas() {
     el.className =
       (it.kind === 'frame' ? 'frame' + (it.collapsed ? ' collapsed' : '') : 'card') +
       (isSel(it) ? ' sel' : '') +
-      (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '');
+      (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '') +
+      (isBurger(it, d) ? ' burger' : '') +
+      (ioKind(it) ? ' io ' + ioKind(it) : '');
     place(it, el);
-    el.style.background = it.kind === 'card' || it.collapsed ? colorOf(it) : '';
+    el.style.background = isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
     el.innerHTML = itemHTML(it, d);
   });
   els.forEach((el, id) => {
@@ -2160,10 +2348,12 @@ const OUT_WORD = /^(new[ _]dataframe|output)$/i,
 // {made, used}: the names in one box, from "word: name" lines (the name may be on the next line) or a box titled by the word
 function namesIn(it) {
   const made = [],
-    used = [];
+    used = [],
+    outOnly = []; // names a box makes (not just changes)
   const put = (word, value) => {
     const n = (value.trim().match(/^[A-Za-z_]\w*/) || [])[0];
     if (!n) return;
+    if (OUT_WORD.test(word)) outOnly.push(n);
     if (OUT_WORD.test(word) || BOTH_WORD.test(word)) made.push(n);
     if (IN_WORD.test(word) || BOTH_WORD.test(word)) used.push(n);
   };
@@ -2174,7 +2364,7 @@ function namesIn(it) {
     if (m) put(m[1], m[2] || (next.includes(':') ? '' : next)); // an empty field does not take the next field's word
   });
   if (!(lines[0] || '').includes(':')) put((it.name || '').trim(), lines[0] || '');
-  return { made, used };
+  return { made, used, outOnly };
 }
 // the names made somewhere in box a (or inside it) and used somewhere in box b.
 // A box that names no data at all (not filled in yet) takes them from its neighbour: what it is given, or has to make.
@@ -2276,12 +2466,15 @@ function renderLinks() {
       rb = vr(b),
       ca = { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 },
       cb = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
-    const p = edge(ra, cb),
-      q = edge(rb, ca),
-      key = l.a + '>' + l.b;
+    let p = edge(ra, cb),
+      q = edge(rb, ca);
+    const bg = isBurger(a, d) || isBurger(b, d); // burger view: the arrow leaves the bottom bun and enters the top bun, and the buns carry the names
+    if (isBurger(a, d) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h - 14 };
+    if (isBurger(b, d) && ra.x + ra.w <= rb.x) q = { x: rb.x, y: rb.y + (b.kind === 'frame' ? 39 : 14) };
+    const key = l.a + '>' + l.b;
     const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
       dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '',
-      names = passed(d, m, a, b);
+      names = bg ? [] : passed(d, m, a, b);
     if (names.length) tags += tagSVG(p, q, names, ra, rb);
     h +=
       '<line x1="' +
@@ -3286,6 +3479,81 @@ $('expAll').onclick = () => {
     });
     reflow(d, old, true);
     settle(d);
+  });
+  inspector();
+  fit();
+};
+
+// Burgers has no names on its arrows, so boxes side by side can sit closer: each column moves left until it is `gap` clear of whatever is level with it on its left.
+function tighten(d, gap = 80) {
+  const hid = hiddenSet(d),
+    tops = d.items.filter((i) => !i.parent && !hid.has(i.id)),
+    cols = [];
+  tops
+    .slice()
+    .sort((a, b) => a.x - b.x)
+    .forEach((i) => {
+      const c = cols.find((k) => Math.abs(k.x - i.x) < 2);
+      if (c) c.items.push(i);
+      else cols.push({ x: i.x, items: [i] });
+    });
+  cols.forEach((c, n) => {
+    let req = -Infinity;
+    c.items.forEach((b) => {
+      const B = vr(b);
+      cols.slice(0, n).forEach((k) =>
+        k.items.forEach((a) => {
+          const A = vr(a);
+          if (A.y < B.y + B.h && B.y < A.y + A.h) req = Math.max(req, A.x + A.w + gap);
+        })
+      );
+    });
+    if (req > -Infinity && c.items[0].x > req + 1) {
+      const dx = req - c.items[0].x;
+      c.items.forEach((b) => {
+        [b, ...descendants(d, b)].forEach((g) => {
+          g.x += dx;
+        });
+      });
+      c.x += dx;
+    }
+  });
+}
+// Burgers is a view: turning it on makes room (burgers are taller, IN and OUT squarer), turning it off puts every box that was not moved since back where it was.
+let burgerSaved = null;
+$('burg').onclick = () => {
+  commit(() => {
+    const d = deck(),
+      at = () => new Map(d.items.map((i) => [i.id, { x: i.x, y: i.y }]));
+    dropRoom(d);
+    if (!state.burgers) {
+      const before = at(),
+        old = rectsNow(d);
+      state.burgers = true;
+      reflow(d, old, true);
+      tighten(d);
+      settle(d);
+      burgerSaved = { d, before, after: at() };
+    } else {
+      const old = rectsNow(d);
+      state.burgers = false;
+      const sv = burgerSaved && burgerSaved.d === d ? burgerSaved : null;
+      burgerSaved = null;
+      if (sv)
+        d.items.forEach((i) => {
+          const b = sv.before.get(i.id),
+            a = sv.after.get(i.id);
+          if (b && a && Math.abs(i.x - a.x) < 1 && Math.abs(i.y - a.y) < 1) {
+            i.x = b.x;
+            i.y = b.y;
+          }
+        });
+      if (!sv) reflow(d, old, true); // no saved places (the deck changed): just make room
+      settle(d);
+    }
+    $('burg').classList.toggle('on', state.burgers);
+    cv.classList.toggle('burgers', state.burgers);
+    roomForNames(d);
   });
   inspector();
   fit();
@@ -4891,7 +5159,7 @@ function saveImage(rootId) {
     .filter((i) => i.kind === 'frame' && !i.collapsed)
     .sort((a, b) => b.w * b.h - a.w * a.h)
     .forEach((f) => {
-      const r = vr(f),
+      const r = vrPlain(f),
         n = descendants(d, f).length;
       rr(r, 12);
       g.fillStyle = '#f6f5f0';
@@ -4928,8 +5196,8 @@ function saveImage(rootId) {
     const a = proxyOf(m, a0),
       b = proxyOf(m, b0);
     if (a === b || !ids.has(a.id) || !ids.has(b.id)) return;
-    const ra = vr(a),
-      rb = vr(b),
+    const ra = vrPlain(a),
+      rb = vrPlain(b),
       p = edge(ra, { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }),
       q = edge(rb, { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 });
     g.lineWidth = 2.2;
@@ -4950,7 +5218,7 @@ function saveImage(rootId) {
   set
     .filter((i) => i.kind === 'card' || i.collapsed)
     .forEach((it) => {
-      const r = vr(it);
+      const r = vrPlain(it);
       g.save();
       g.shadowColor = '#0003';
       g.shadowBlur = 3;
@@ -5112,7 +5380,7 @@ function deckSVG(d0) {
     .filter((i) => i.kind === 'frame')
     .sort((a, b) => b.w * b.h - a.w * a.h)
     .forEach((f) => {
-      const r = vr(f),
+      const r = vrPlain(f),
         cnt = descendants(d, f).length,
         nm = fit1(f.name, r.w - 24, 'bold 15px ' + F);
       o.push(
@@ -5160,8 +5428,8 @@ function deckSVG(d0) {
     const a = m.get(l.a),
       b = m.get(l.b);
     if (!a || !b || a === b) return;
-    const ra = vr(a),
-      rb = vr(b),
+    const ra = vrPlain(a),
+      rb = vrPlain(b),
       p = edge(ra, { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }),
       q = edge(rb, { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 });
     o.push(
@@ -5179,7 +5447,7 @@ function deckSVG(d0) {
   d.items
     .filter((i) => i.kind === 'card')
     .forEach((it) => {
-      const r = vr(it),
+      const r = vrPlain(it),
         head = ((it.step ? 'step ' + it.step + ' ' : '') + cardKind(it, d)).toUpperCase();
       o.push(
         "<rect x='" +

@@ -72,5 +72,5 @@ const plural = (k, w) => k + ' ' + (k === 1 ? w : w === 'box' ? 'boxes' : w + 's
 let uid = 0;
 const nid = () => 'i' + Date.now().toString(36) + uid++;
 
-const state = { lib: [], ix: -1, sel: null, barOn: false, v: { x: 40, y: 40, k: 1 }, hist: [], fut: [], tab: 'edit' };
+const state = { lib: [], ix: -1, sel: null, barOn: false, v: { x: 40, y: 40, k: 1 }, hist: [], fut: [], tab: 'edit', burgers: false };
 const deck = () => state.lib[state.ix];
