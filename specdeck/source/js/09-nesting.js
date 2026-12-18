@@ -477,6 +477,7 @@ $('burg').onclick = () => {
       settle(d);
     }
     $('burg').classList.toggle('on', state.burgers);
+    cv.classList.toggle('burgers', state.burgers);
     roomForNames(d);
   });
   inspector();
