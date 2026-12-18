@@ -9,6 +9,7 @@ document.addEventListener('pointerdown', (e) => {
 $('undo').onclick = undo;
 $('redo').onclick = redo;
 $('homeBtn').onclick = () => {
+  if (state.burgers) $('burg').onclick(); // Burgers is a view of this deck only: switch it off (boxes go back) before leaving
   state.ix = -1;
   state.sel = null;
   showView();
@@ -84,6 +85,9 @@ function showView() {
     }
   }
   if (home) {
+    state.burgers = false; // never carry the Burgers view into another deck
+    $('burg').classList.remove('on');
+    cv.classList.remove('burgers');
     renderHome();
     return;
   }
