@@ -1096,3 +1096,14 @@ textarea.mono {
     linear-gradient(90deg, rgba(196, 62, 52, 0.03) 50%, transparent 50%);
   background-size: 44px 44px;
 }
+
+/* burger view: an open Process box is drawn without its fill, border or header band; the title, the fold button and the buttons stay */
+.frame.bare:not(.sel) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.frame.bare .ft {
+  background: transparent !important;
+}
