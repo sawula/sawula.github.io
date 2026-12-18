@@ -277,6 +277,7 @@ function renderCanvas() {
       (isSel(it) ? ' sel' : '') +
       (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '') +
       (isBurger(it, d) ? ' burger' : '') +
+      (state.burgers && it.kind === 'frame' && !it.collapsed && lab(it) === 'Process' ? ' bare' : '') + // burger view: an open Process box shows only its steps
       (ioKind(it) ? ' io ' + ioKind(it) : '');
     place(it, el);
     el.style.background = isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';

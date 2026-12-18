@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1218-1021">
+<meta name="build" content="web-1218-1052">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -1104,6 +1104,17 @@ textarea.mono {
     linear-gradient(rgba(196, 62, 52, 0.03) 50%, transparent 50%),
     linear-gradient(90deg, rgba(196, 62, 52, 0.03) 50%, transparent 50%);
   background-size: 44px 44px;
+}
+
+/* burger view: an open Process box is drawn without its fill, border or header band; the title, the fold button and the buttons stay */
+.frame.bare:not(.sel) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.frame.bare .ft {
+  background: transparent !important;
 }
 </style>
 </head>
@@ -2318,6 +2329,7 @@ function renderCanvas() {
       (isSel(it) ? ' sel' : '') +
       (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '') +
       (isBurger(it, d) ? ' burger' : '') +
+      (state.burgers && it.kind === 'frame' && !it.collapsed && lab(it) === 'Process' ? ' bare' : '') + // burger view: an open Process box shows only its steps
       (ioKind(it) ? ' io ' + ioKind(it) : '');
     place(it, el);
     el.style.background = isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
