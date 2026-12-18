@@ -1,7 +1,8 @@
 // ================= canvas =================
 const cv = $('cv'),
   world = $('world'),
-  linksSvg = $('links');
+  linksSvg = $('links'),
+  tagsSvg = $('tagsvg'); // arrow names live in their own layer above the boxes, so a box can never cover one
 const els = new Map();
 function applyView() {
   const v = state.v;
@@ -481,7 +482,7 @@ function renderLinks() {
       q.y +
       '" stroke="transparent" stroke-width="16"/>';
   });
-  h += tags;
+  tagsSvg.innerHTML = tags;
   h += '<line id="tmp" stroke="#2f5fb3" stroke-width="2.5" stroke-dasharray="6 4" style="display:none"/>';
   linksSvg.innerHTML = h;
 }
