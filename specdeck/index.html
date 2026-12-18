@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1218-1322">
+<meta name="build" content="web-1218-1345">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -241,6 +241,16 @@ button {
   height: 1px;
   overflow: visible;
   z-index: 2;
+  pointer-events: none;
+}
+#tagsvg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  z-index: 40;
   pointer-events: none;
 }
 #links .lk {
@@ -1064,20 +1074,21 @@ textarea.mono {
   color: #fff;
 }
 .ctile.io {
-  border: 1px solid;
+  border: 2px solid;
+  font-weight: 600;
   border-radius: 10px;
   padding: 0;
   text-align: center;
 }
 .io.in .ctile {
-  background: #e7f0fb;
-  border-color: #4a86c8;
-  color: #1c4f8a;
+  background: #b3d0f2;
+  border-color: #2b64a8;
+  color: #123a6b;
 }
 .io.out .ctile {
-  background: #e9f4dc;
-  border-color: #6a9a3a;
-  color: #2f5a10;
+  background: #bfe19a;
+  border-color: #4d7d1f;
+  color: #234a0c;
 }
 .ctile.io .ioL {
   display: block;
@@ -1185,7 +1196,7 @@ textarea.mono {
 
   <div id="work">
     <div id="cv" aria-label="Canvas">
-      <div id="world"><svg id="links"></svg></div>
+      <div id="world"><svg id="links"></svg><svg id="tagsvg"></svg></div>
       <div id="empty"><div><button class="btn primary" id="startBtn">Start with Data, Process, Output</button><p>or double-click anywhere to add a box</p></div></div>
       <div id="bar" hidden></div>
       <div id="addbar"><button class="btn primary" id="addCard" title="Add a box next to the selected one (or double-click empty canvas)">+ Box</button><button class="btn primary" id="addChain" title="Add Data, Process and Output boxes joined by arrows">+ Chain</button></div>
@@ -2082,7 +2093,8 @@ const byId = (id) => deck().items.find((i) => i.id === id);
 // ================= canvas =================
 const cv = $('cv'),
   world = $('world'),
-  linksSvg = $('links');
+  linksSvg = $('links'),
+  tagsSvg = $('tagsvg'); // arrow names live in their own layer above the boxes, so a box can never cover one
 const els = new Map();
 function applyView() {
   const v = state.v;
@@ -2562,7 +2574,7 @@ function renderLinks() {
       q.y +
       '" stroke="transparent" stroke-width="16"/>';
   });
-  h += tags;
+  tagsSvg.innerHTML = tags;
   h += '<line id="tmp" stroke="#2f5fb3" stroke-width="2.5" stroke-dasharray="6 4" style="display:none"/>';
   linksSvg.innerHTML = h;
 }

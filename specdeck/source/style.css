@@ -234,6 +234,16 @@ button {
   z-index: 2;
   pointer-events: none;
 }
+#tagsvg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  z-index: 40;
+  pointer-events: none;
+}
 #links .lk {
   stroke-width: max(16px, calc(16px * var(--ik, 1))); /* as easy to hit when zoomed out */
   pointer-events: stroke;
@@ -1055,20 +1065,21 @@ textarea.mono {
   color: #fff;
 }
 .ctile.io {
-  border: 1px solid;
+  border: 2px solid;
+  font-weight: 600;
   border-radius: 10px;
   padding: 0;
   text-align: center;
 }
 .io.in .ctile {
-  background: #e7f0fb;
-  border-color: #4a86c8;
-  color: #1c4f8a;
+  background: #b3d0f2;
+  border-color: #2b64a8;
+  color: #123a6b;
 }
 .io.out .ctile {
-  background: #e9f4dc;
-  border-color: #6a9a3a;
-  color: #2f5a10;
+  background: #bfe19a;
+  border-color: #4d7d1f;
+  color: #234a0c;
 }
 .ctile.io .ioL {
   display: block;
