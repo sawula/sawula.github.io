@@ -644,8 +644,11 @@ button {
   padding: 1px 0;
   border-bottom: 1px solid #0000001f;
 }
-.bd .cols > div:nth-child(odd) {
+.bd .cols > div {
   padding-right: 10px;
+}
+.bd .cols.multi > div {
+  overflow-wrap: normal; /* cells wrap at spaces, not letter by letter */
 }
 .bd .cols b {
   font-weight: 600;
