@@ -60,7 +60,7 @@ const PROMPT_WORDS = new Set(
           .matchAll(/^\s*([A-Za-z][\w ]*):/gm)
       ].map((m) => m[1].toLowerCase())
     )
-    .concat('result') // older decks
+    .concat('result', 'do') // older decks; do: names the step in a Process box
 );
 const plainHTML = (t) =>
   esc(t).replace(/^(\s*(?:• )?)([A-Za-z][\w ]*):/gm, (all, pre, w) =>

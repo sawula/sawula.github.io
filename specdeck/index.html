@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="file-id" content="poolish">
-<meta name="build" content="web-1218-1052">
+<meta name="build" content="web-1218-1115">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec Deck</title>
 <style>
@@ -2112,7 +2112,7 @@ const PROMPT_WORDS = new Set(
           .matchAll(/^\s*([A-Za-z][\w ]*):/gm)
       ].map((m) => m[1].toLowerCase())
     )
-    .concat('result') // older decks
+    .concat('result', 'do') // older decks; do: names the step in a Process box
 );
 const plainHTML = (t) =>
   esc(t).replace(/^(\s*(?:• )?)([A-Za-z][\w ]*):/gm, (all, pre, w) =>
@@ -3545,6 +3545,9 @@ $('burg').onclick = () => {
       const old0 = rectsNow(d);
       d.items.forEach((i) => {
         if (i.kind === 'frame') i.collapsed = true;
+        else if (!i.collapsed && lab(i) !== 'Detail') {
+          i.collapsed = true; // a box with nothing inside folds too: a step on its own is a burger (like frames, it stays folded when Burgers goes off; Expand all opens it)
+        }
       });
       pullIn(d, old0);
       settle(d);
@@ -3624,10 +3627,26 @@ function addIn(fid, deferFocus, label) {
   select({ kind: 'card', id: it.id });
   deferFocus ? setTimeout(focusTitle, 60) : focusTitle();
 }
+// A fresh Process box that is given one step (Group by, Add column, ...) becomes that step itself: a "do:" line names it, then the step's own prompt lines. No box inside a box.
+function fillStep(f, p) {
+  const d = deck(),
+    body = p.includes('=') ? p.split('=').slice(1).join('=') : '';
+  commit(() =>
+    growTracked(d, () => {
+      f.text = 'do: ' + pName(p) + (body ? '\n' + body : '');
+      f.h = Math.max(f.h, 84 + 21 * (1 + body.split('\n').filter(Boolean).length) + 40); // title, the lines, and the buttons
+      settle(d);
+    })
+  );
+  select({ kind: 'card', id: f.id });
+  setTimeout(() => startBody(f.id), 30);
+}
 function addPrompts(fid, names) {
   const d = deck(),
     f = byId(fid);
   if (!f) return;
+  if (names && names.length === 1 && !pBox(names[0]) && f.kind === 'card' && lab(f) === 'Process' && !f.text && !d.items.some((x) => x.parent === f.id) && /^(group by|add column|select columns|filter rows|sort by|pivot table)$/i.test(pName(names[0])))
+    return fillStep(f, names[0]);
   const have = new Set(d.items.filter((x) => x.parent === f.id).map((x) => x.name.toLowerCase()));
   const ps = (names || STARTERS[kindFor(f)] || promptsFor(f).filter((p) => !isOpt(p, f))).filter(
     (p) => !have.has(pName(p).toLowerCase()) || (names && names.length === 1 && isRep(p))

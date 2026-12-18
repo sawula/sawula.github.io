@@ -456,6 +456,9 @@ $('burg').onclick = () => {
       const old0 = rectsNow(d);
       d.items.forEach((i) => {
         if (i.kind === 'frame') i.collapsed = true;
+        else if (!i.collapsed && lab(i) !== 'Detail') {
+          i.collapsed = true; // a box with nothing inside folds too: a step on its own is a burger (like frames, it stays folded when Burgers goes off; Expand all opens it)
+        }
       });
       pullIn(d, old0);
       settle(d);
