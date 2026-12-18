@@ -168,7 +168,7 @@ function saveImage(rootId) {
     .filter((i) => i.kind === 'frame' && !i.collapsed)
     .sort((a, b) => b.w * b.h - a.w * a.h)
     .forEach((f) => {
-      const r = vr(f),
+      const r = vrPlain(f),
         n = descendants(d, f).length;
       rr(r, 12);
       g.fillStyle = '#f6f5f0';
@@ -205,8 +205,8 @@ function saveImage(rootId) {
     const a = proxyOf(m, a0),
       b = proxyOf(m, b0);
     if (a === b || !ids.has(a.id) || !ids.has(b.id)) return;
-    const ra = vr(a),
-      rb = vr(b),
+    const ra = vrPlain(a),
+      rb = vrPlain(b),
       p = edge(ra, { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }),
       q = edge(rb, { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 });
     g.lineWidth = 2.2;
@@ -227,7 +227,7 @@ function saveImage(rootId) {
   set
     .filter((i) => i.kind === 'card' || i.collapsed)
     .forEach((it) => {
-      const r = vr(it);
+      const r = vrPlain(it);
       g.save();
       g.shadowColor = '#0003';
       g.shadowBlur = 3;
@@ -389,7 +389,7 @@ function deckSVG(d0) {
     .filter((i) => i.kind === 'frame')
     .sort((a, b) => b.w * b.h - a.w * a.h)
     .forEach((f) => {
-      const r = vr(f),
+      const r = vrPlain(f),
         cnt = descendants(d, f).length,
         nm = fit1(f.name, r.w - 24, 'bold 15px ' + F);
       o.push(
@@ -437,8 +437,8 @@ function deckSVG(d0) {
     const a = m.get(l.a),
       b = m.get(l.b);
     if (!a || !b || a === b) return;
-    const ra = vr(a),
-      rb = vr(b),
+    const ra = vrPlain(a),
+      rb = vrPlain(b),
       p = edge(ra, { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }),
       q = edge(rb, { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 });
     o.push(
@@ -456,7 +456,7 @@ function deckSVG(d0) {
   d.items
     .filter((i) => i.kind === 'card')
     .forEach((it) => {
-      const r = vr(it),
+      const r = vrPlain(it),
         head = ((it.step ? 'step ' + it.step + ' ' : '') + cardKind(it, d)).toUpperCase();
       o.push(
         "<rect x='" +

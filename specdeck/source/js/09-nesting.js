@@ -408,3 +408,41 @@ $('expAll').onclick = () => {
   inspector();
   fit();
 };
+
+// Burgers is a view: turning it on makes room (burgers are taller, IN and OUT squarer), turning it off puts every box that was not moved since back where it was.
+let burgerSaved = null;
+$('burg').onclick = () => {
+  commit(() => {
+    const d = deck(),
+      at = () => new Map(d.items.map((i) => [i.id, { x: i.x, y: i.y }]));
+    dropRoom(d);
+    if (!state.burgers) {
+      const before = at(),
+        old = rectsNow(d);
+      state.burgers = true;
+      reflow(d, old, true);
+      settle(d);
+      burgerSaved = { d, before, after: at() };
+    } else {
+      const old = rectsNow(d);
+      state.burgers = false;
+      const sv = burgerSaved && burgerSaved.d === d ? burgerSaved : null;
+      burgerSaved = null;
+      if (sv)
+        d.items.forEach((i) => {
+          const b = sv.before.get(i.id),
+            a = sv.after.get(i.id);
+          if (b && a && Math.abs(i.x - a.x) < 1 && Math.abs(i.y - a.y) < 1) {
+            i.x = b.x;
+            i.y = b.y;
+          }
+        });
+      if (!sv) reflow(d, old, true); // no saved places (the deck changed): just make room
+      settle(d);
+    }
+    $('burg').classList.toggle('on', state.burgers);
+    roomForNames(d);
+  });
+  inspector();
+  fit();
+};

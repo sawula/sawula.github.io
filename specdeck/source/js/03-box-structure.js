@@ -50,10 +50,15 @@ function proxyOf(m, it) {
   return res;
 }
 // A collapsed box is a tile; it grows taller (up to 5 lines) so its summary can wrap instead of being cut off.
-const vr = (it) =>
+const vrPlain = (it) =>
   it.collapsed
     ? { x: it.x, y: it.y, w: it.kind === 'frame' ? Math.min(TILE_W, it.w) : it.w, h: TILE_H }
     : { x: it.x, y: it.y, w: it.w, h: it.h };
+// burger view: a folded Process box is a burger and a folded Data or Output box a squarer IN or OUT tile (sizes in burgerSize); exports use vrPlain
+const vr = (it) => {
+  const b = state.burgers && it.collapsed && burgerSize(it);
+  return b ? { x: it.x, y: it.y, w: b.w, h: b.h } : vrPlain(it);
+};
 function descendants(d, f) {
   const out = [],
     stack = [f.id];
