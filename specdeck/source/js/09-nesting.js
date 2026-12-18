@@ -409,6 +409,41 @@ $('expAll').onclick = () => {
   fit();
 };
 
+// Burgers has no names on its arrows, so boxes side by side can sit closer: each column moves left until it is `gap` clear of whatever is level with it on its left.
+function tighten(d, gap = 80) {
+  const hid = hiddenSet(d),
+    tops = d.items.filter((i) => !i.parent && !hid.has(i.id)),
+    cols = [];
+  tops
+    .slice()
+    .sort((a, b) => a.x - b.x)
+    .forEach((i) => {
+      const c = cols.find((k) => Math.abs(k.x - i.x) < 2);
+      if (c) c.items.push(i);
+      else cols.push({ x: i.x, items: [i] });
+    });
+  cols.forEach((c, n) => {
+    let req = -Infinity;
+    c.items.forEach((b) => {
+      const B = vr(b);
+      cols.slice(0, n).forEach((k) =>
+        k.items.forEach((a) => {
+          const A = vr(a);
+          if (A.y < B.y + B.h && B.y < A.y + A.h) req = Math.max(req, A.x + A.w + gap);
+        })
+      );
+    });
+    if (req > -Infinity && c.items[0].x > req + 1) {
+      const dx = req - c.items[0].x;
+      c.items.forEach((b) => {
+        [b, ...descendants(d, b)].forEach((g) => {
+          g.x += dx;
+        });
+      });
+      c.x += dx;
+    }
+  });
+}
 // Burgers is a view: turning it on makes room (burgers are taller, IN and OUT squarer), turning it off puts every box that was not moved since back where it was.
 let burgerSaved = null;
 $('burg').onclick = () => {
@@ -421,6 +456,7 @@ $('burg').onclick = () => {
         old = rectsNow(d);
       state.burgers = true;
       reflow(d, old, true);
+      tighten(d);
       settle(d);
       burgerSaved = { d, before, after: at() };
     } else {
