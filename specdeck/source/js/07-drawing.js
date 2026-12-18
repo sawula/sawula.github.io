@@ -372,7 +372,7 @@ function renderLinks() {
       key = l.a + '>' + l.b;
     const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
       dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '',
-      names = a.collapsed || b.collapsed ? passed(d, m, a, b) : [];
+      names = passed(d, m, a, b);
     if (names.length) tags += tagSVG(p, q, names, ra, rb);
     h +=
       '<line x1="' +
