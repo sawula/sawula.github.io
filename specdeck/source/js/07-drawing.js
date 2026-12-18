@@ -142,7 +142,9 @@ function burgerNames(d, it) {
     made = new Set(ns.flatMap((n) => n.made)),
     used = new Set(ns.flatMap((n) => n.used)),
     makes = new Set(ns.flatMap((n) => n.outOnly)); // a step that only changes a data frame does not make it
-  return { inn: [...used].filter((n) => !makes.has(n)), out: [...made].filter((n) => !used.has(n)) };
+  let out = [...made].filter((n) => !used.has(n));
+  if (!out.length) out = [...made].filter((n) => !makes.has(n)); // a step that only changes a data frame hands on the same name
+  return { inn: [...used].filter((n) => !makes.has(n)), out };
 }
 function burgerHTML(it, d, h) {
   const { inn, out } = burgerNames(d, it),

@@ -452,6 +452,13 @@ $('burg').onclick = () => {
       at = () => new Map(d.items.map((i) => [i.id, { x: i.x, y: i.y }]));
     dropRoom(d);
     if (!state.burgers) {
+      // Burgers is a view of folded boxes, so it folds everything first, as Collapse all does
+      const old0 = rectsNow(d);
+      d.items.forEach((i) => {
+        if (i.kind === 'frame') i.collapsed = true;
+      });
+      pullIn(d, old0);
+      settle(d);
       const before = at(),
         old = rectsNow(d);
       state.burgers = true;
@@ -478,7 +485,7 @@ $('burg').onclick = () => {
     }
     $('burg').classList.toggle('on', state.burgers);
     cv.classList.toggle('burgers', state.burgers);
-    roomForNames(d);
+    if (!state.burgers) roomForNames(d); // burger arrows carry no names, so they need no room for them
   });
   inspector();
   fit();
