@@ -44,7 +44,7 @@ const promptsFor = (it) => {
   k = ALIAS[k] || k;
   const ps = PROMPTS[k];
   return ps
-    ? k === 'process' || ps.some((p) => p[0] === '>')
+    ? ps.some((p) => p[0] === '>')
       ? ps
       : ps.concat(['Insight:'], k === 'data viz' ? CHART_TYPES.map((t) => 'Chart type=' + t) : [])
     : [];
@@ -54,9 +54,14 @@ const COMMON = KIT.common;
 const pName = (p) => p.split('=')[0].replace(/^>/, '').split('|')[0].replace(/:$/, ''); // ">Title|Label" is a prompt that adds a box, not a detail
 const pBox = (p) => p[0] === '>';
 const OPTIONAL = new Set(KIT.optional || []); // prompts left out of "Add all" (still in the list)
-const isOpt = (p, f) => OPTIONAL.has(pName(p).toLowerCase()) || (!!f && OPTIONAL.has(kindKey(f) + ':' + pName(p).toLowerCase())); // "data:merge" is optional only on Data boxes
+const isOpt = (p, f) => OPTIONAL.has(pName(p).toLowerCase()) || (!!f && OPTIONAL.has(kindKey(f) + ':' + pName(p).toLowerCase())); // "kind:prompt" is optional only on boxes of that kind
 const colorOf = (it) => {
   let k = lab(it).toLowerCase();
+  if (k === 'step') {
+    // a Step is coloured by the library its "do:" function comes from
+    const m = /^do:[ \t]*(.+)$/im.exec((it && it.text) || '');
+    return KIT.family[KIT.stepFamily[m ? m[1].trim().toLowerCase() : ''] || 'other'];
+  }
   k = ALIAS[k] || k;
   const m = LABELS.find((x) => x[0].toLowerCase() === k);
   return m ? m[1] : '';

@@ -33,8 +33,7 @@ td:first-child{font-weight:600;white-space:nowrap}code{background:#f4f4f4;paddin
 starts with a few <b>keywords</b> to fill in: the words before the colons. The AI that writes your notebook reads them,
 so use them as they are. <a href="../">Back to Spec Deck</a>.</p>
 <p><b>input</b> and <b>output</b> say what a step takes in and what it makes. The word in parentheses is the kind of thing:
-<code>input (dataframe): raw</code>, <code>output (number): p_value</code>. Older decks that use <code>from:</code> and
-<code>new dataframe:</code> still work.</p>''']
+<code>input (dataframe): raw</code>, <code>output (number): p_value</code>.</p>''']
 for name, op in ops.items():
     g = gen[name]
     link = f'<a href="{e(docs_url(op["library"]))}">{e(op["library"])}</a>'

@@ -44,7 +44,7 @@ The two marked <b>read by the tool</b> must start with <code>input</code> or <co
 <div id="app"></div>
 <script>
 const DATA = __DATA__;
-const ROLES = {in: ['input', 'from'], out: ['output', 'new dataframe']};
+const ROLES = {in: 'input', out: 'output'};
 const INDEX = {}, ITEMS = [];
 for (const [lib, v] of Object.entries(DATA.inv)) for (const i of v.items) { const it = {...i, lib, version: v.version}; INDEX[i.name] = it; ITEMS.push(it); }
 let state = {};
@@ -64,8 +64,8 @@ function problems() {
       if (!k.shown.trim()) out.push(`${name}: a keyword is empty`);
       if (seen.has(b) && b) out.push(`${name}: "${k.shown}" appears twice`); seen.add(b);
       if (/:/.test(k.shown)) out.push(`${name}: "${k.shown}" must not contain a colon (it is added for you)`);
-      if (k.role && !ROLES[k.role].includes(b)) out.push(`${name}: "${k.shown}" is read by the tool, so it must start with ${ROLES[k.role].slice(0,1)} (older: ${ROLES[k.role][1]})`);
-      if (!k.role && (ROLES.in.includes(b) || ROLES.out.includes(b))) out.push(`${name}: "${k.shown}" is a word the tool reads for arrows, so it cannot be used for something else`);
+      if (k.role && ROLES[k.role] !== b) out.push(`${name}: "${k.shown}" is read by the tool, so it must start with ${ROLES[k.role]}`);
+      if (!k.role && (b === ROLES.in || b === ROLES.out)) out.push(`${name}: "${k.shown}" is a word the tool reads for arrows, so it cannot be used for something else`);
     });
     if (op.prefill && !op.shown.length) out.push(`${name}: pre-fill is on but no keyword is shown`);
   }

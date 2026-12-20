@@ -13,8 +13,18 @@ td:first-child{font-weight:600;white-space:nowrap}code{background:#f4f4f4;paddin
 starts with a few <b>keywords</b> to fill in: the words before the colons. The AI that writes your notebook reads them,
 so use them as they are. <a href="../">Back to Spec Deck</a>.</p>
 <p><b>input</b> and <b>output</b> say what a step takes in and what it makes. The word in parentheses is the kind of thing:
-<code>input (dataframe): raw</code>, <code>output (number): p_value</code>. Older decks that use <code>from:</code> and
-<code>new dataframe:</code> still work.</p>
+<code>input (dataframe): raw</code>, <code>output (number): p_value</code>.</p>
+<h2>Read data</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html">pandas.read_csv</a> (from pandas 3.0.5)</div>
+<p>A new box starts with:</p><div class="box">source: 
+one row is a: 
+dtypes: 
+output (dataframe): </div>
+<table><tr><th>Keyword</th><th>What to write</th><th>Library parameter</th></tr>
+<tr><td>source:</td><td>a file name or web address</td><td>filepath_or_buffer</td></tr>
+<tr><td>one row is a:</td><td>what one row of the data stands for</td><td></td></tr>
+<tr><td>dtypes:</td><td>the type of each column</td><td>dtype</td></tr>
+<tr><td>output (dataframe):</td><td>name of the data frame the data is loaded into</td><td></td></tr>
+</table>
 <h2>Group by</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html">pandas.DataFrame.groupby</a> (from pandas 3.0.5)</div>
 <p>A new box starts with:</p><div class="box">input (dataframe): 
 group: 
@@ -29,15 +39,17 @@ output (dataframe): </div>
 <tr><td>output (dataframe):</td><td>name of the data frame this step makes</td><td></td></tr>
 </table>
 <h2>Add column</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html">pandas.DataFrame.assign</a> (from pandas 3.0.5)</div>
-<p>A new box starts with:</p><div class="box">dataframe: 
+<p>A new box starts with:</p><div class="box">input (dataframe): 
 new column: 
 dtype: 
-rule: </div>
+rule: 
+output (dataframe): </div>
 <table><tr><th>Keyword</th><th>What to write</th><th>Library parameter</th></tr>
-<tr><td>dataframe:</td><td>the data frame that gets the new column</td><td></td></tr>
+<tr><td>input (dataframe):</td><td>the data frame that gets the new column</td><td></td></tr>
 <tr><td>new column:</td><td>name of the column to add</td><td>**kwargs</td></tr>
 <tr><td>dtype:</td><td>type of the new column (see DataFrame.astype)</td><td></td></tr>
 <tr><td>rule:</td><td>how each value is worked out</td><td></td></tr>
+<tr><td>output (dataframe):</td><td>name of what this step makes (leave the same name to change the data frame in place)</td><td></td></tr>
 </table>
 <h2>Pivot table</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.pivot_table.html">pandas.pivot_table</a> (from pandas 3.0.5)</div>
 <p>A new box starts with:</p><div class="box">input (dataframe): 
@@ -54,6 +66,48 @@ output (dataframe): </div>
 <tr><td>calculate:</td><td>how to summarise: count, mean, sum ...</td><td>aggfunc</td></tr>
 <tr><td>output (dataframe):</td><td>name of the data frame this step makes</td><td></td></tr>
 </table>
+<h2>Select columns</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.filter.html">pandas.DataFrame.filter</a> (from pandas 3.0.5)</div>
+<p>A new box starts with:</p><div class="box">input (dataframe): 
+columns: 
+output (dataframe): </div>
+<table><tr><th>Keyword</th><th>What to write</th><th>Library parameter</th></tr>
+<tr><td>input (dataframe):</td><td>the data frame this step starts from</td><td></td></tr>
+<tr><td>columns:</td><td>the columns to keep</td><td>items</td></tr>
+<tr><td>output (dataframe):</td><td>name of what this step makes</td><td></td></tr>
+</table>
+<h2>Filter rows</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html">pandas.DataFrame.query</a> (from pandas 3.0.5)</div>
+<p>A new box starts with:</p><div class="box">input (dataframe): 
+rule: 
+output (dataframe): </div>
+<table><tr><th>Keyword</th><th>What to write</th><th>Library parameter</th></tr>
+<tr><td>input (dataframe):</td><td>the data frame this step starts from</td><td></td></tr>
+<tr><td>rule:</td><td>which rows to keep</td><td>expr</td></tr>
+<tr><td>output (dataframe):</td><td>name of what this step makes</td><td></td></tr>
+</table>
+<h2>Sort by</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html">pandas.DataFrame.sort_values</a> (from pandas 3.0.5)</div>
+<p>A new box starts with:</p><div class="box">input (dataframe): 
+by: 
+order: 
+output (dataframe): </div>
+<table><tr><th>Keyword</th><th>What to write</th><th>Library parameter</th></tr>
+<tr><td>input (dataframe):</td><td>the data frame this step starts from</td><td></td></tr>
+<tr><td>by:</td><td>the column(s) to sort on</td><td>by</td></tr>
+<tr><td>order:</td><td>smallest first or largest first</td><td>ascending</td></tr>
+<tr><td>output (dataframe):</td><td>name of what this step makes</td><td></td></tr>
+</table>
+<h2>Merge</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html">pandas.DataFrame.merge</a> (from pandas 3.0.5)</div>
+<p>A new box starts with:</p><div class="box">input (dataframe): 
+merge with: 
+join on: 
+rows with no match: 
+output (dataframe): </div>
+<table><tr><th>Keyword</th><th>What to write</th><th>Library parameter</th></tr>
+<tr><td>input (dataframe):</td><td>the data frame to keep all rows of</td><td></td></tr>
+<tr><td>merge with:</td><td>the other data frame</td><td>right</td></tr>
+<tr><td>join on:</td><td>the column(s) that match up</td><td>on</td></tr>
+<tr><td>rows with no match:</td><td>what to do with rows that find no partner: keep, drop</td><td>how</td></tr>
+<tr><td>output (dataframe):</td><td>name of what this step makes</td><td></td></tr>
+</table>
 <h2>Descriptive statistics</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html">pandas.DataFrame.describe</a> (from pandas 3.0.5)</div>
 <p>A new box starts with:</p><div class="box">input (dataframe): 
 calculate: 
@@ -63,10 +117,32 @@ output (dataframe): </div>
 <tr><td>calculate:</td><td>which statistics: mean, median, spread ...</td><td></td></tr>
 <tr><td>output (dataframe):</td><td>name of the data frame this step makes</td><td></td></tr>
 </table>
-<h2>Select columns</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.filter.html">pandas.DataFrame.filter</a> (from pandas 3.0.5)</div>
-<p>A box for this step starts empty: describe what you want in your own words, naming the columns exactly.</p>
-<h2>Filter rows</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html">pandas.DataFrame.query</a> (from pandas 3.0.5)</div>
-<p>A box for this step starts empty: describe what you want in your own words, naming the columns exactly.</p>
-<h2>Sort by</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html">pandas.DataFrame.sort_values</a> (from pandas 3.0.5)</div>
-<p>A box for this step starts empty: describe what you want in your own words, naming the columns exactly.</p>
+<h2>Show a table</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html">pandas.DataFrame.head</a> (from pandas 3.0.5)</div>
+<p>A new box starts with:</p><div class="box">input (dataframe): 
+columns to show: 
+rows to show: </div>
+<table><tr><th>Keyword</th><th>What to write</th><th>Library parameter</th></tr>
+<tr><td>input (dataframe):</td><td>the data frame to show</td><td></td></tr>
+<tr><td>columns to show:</td><td>which columns</td><td></td></tr>
+<tr><td>rows to show:</td><td>how many rows</td><td>n</td></tr>
+</table>
+<h2>Model</h2><div class="sub">Uses <a href="https://pandas.pydata.org/docs/reference/api/sklearn.linear_model.LinearRegression.html">sklearn.linear_model.LinearRegression</a> (from scikit-learn 1.9.1)</div>
+<p>A new box starts with:</p><div class="box">input (dataframe): 
+features: 
+target: 
+hyperparameters: 
+fit: 
+predict: 
+evaluate: 
+output (model): </div>
+<table><tr><th>Keyword</th><th>What to write</th><th>Library parameter</th></tr>
+<tr><td>input (dataframe):</td><td>the data frame the model learns from</td><td></td></tr>
+<tr><td>features:</td><td>the columns it predicts from</td><td></td></tr>
+<tr><td>target:</td><td>the column it predicts</td><td></td></tr>
+<tr><td>hyperparameters:</td><td>settings of the model</td><td></td></tr>
+<tr><td>fit:</td><td>how to train it</td><td></td></tr>
+<tr><td>predict:</td><td>what to predict</td><td></td></tr>
+<tr><td>evaluate:</td><td>how to judge it</td><td></td></tr>
+<tr><td>output (model):</td><td>name of the trained model</td><td></td></tr>
+</table>
 <p class="sub" style="margin-top:2em">This page is made from the same keyword list the tool is built from.</p>

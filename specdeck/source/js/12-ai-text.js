@@ -19,7 +19,7 @@ function showRunRow() {
   $('runRow').style.opacity = used ? 1 : 0.45;
 }
 // One result and what it needs: the clicked box, everything upstream of it along the arrows,
-// the makers of any "input:" (older: "from:") names, and unattached setup boxes (Style, Goal and the like).
+// the makers of any "input" names, and unattached setup boxes (Style, Goal and the like).
 // Sibling branches are left out; where branches join, every parent comes along.
 function partDeck(d, sid) {
   const m = mapOf(d);
@@ -37,14 +37,14 @@ function partDeck(d, sid) {
   const makers = new Map();
   const word = (s) => String(s || '').trim().split(/\s/)[0];
   d.items.forEach((it) => {
-    const found = [...String(it.text || '').matchAll(/(?:new dataframe|result|output(?:[ \t]*\([^)\n]*\))?):[ \t]*(\S+)/gi)].map((x) => x[1]);
-    if (/^(new dataframe|output)\s*(\([^)]*\))?$/i.test(it.name.trim())) found.push(word(it.text));
+    const found = [...String(it.text || '').matchAll(/output(?:[ \t]*\([^)\n]*\))?:[ \t]*(\S+)/gi)].map((x) => x[1]);
+    if (/^output\s*(\([^)]*\))?$/i.test(it.name.trim())) found.push(word(it.text));
     found.forEach((n) => n && !makers.has(n) && makers.set(n, it.id));
   });
   const result = unitOf(sid);
   whole.add(result.id);
   d.items.forEach((it) => {
-    if (it.parent || ['Data', 'Process', 'Output'].includes(lab(it))) return;
+    if (it.parent || lab(it) === 'Step') return;
     if (!d.items.some((x) => linked.has(x.id) && up(x.id).some((i) => i.id === it.id))) whole.add(it.id);
   });
   for (let n = -1; n !== whole.size; ) {
@@ -54,8 +54,8 @@ function partDeck(d, sid) {
     d.items.filter(inside).forEach((it) => up(it.id).forEach((i) => reached.add(i.id)));
     d.links.forEach((l) => reached.has(l.b) && m.has(l.a) && !inside(m.get(l.a)) && whole.add(l.a));
     d.items.filter(inside).forEach((it) => {
-      const used = [...String(it.text || '').matchAll(/\b(?:from|input(?:[ \t]*\([^)\n]*\))?):[ \t]*(\S+)/gi)].map((x) => x[1]);
-      if (/^(from|input)\s*(\([^)]*\))?$/i.test(it.name.trim())) used.push(word(it.text));
+      const used = [...String(it.text || '').matchAll(/\binput(?:[ \t]*\([^)\n]*\))?:[ \t]*(\S+)/gi)].map((x) => x[1]);
+      if (/^input\s*(\([^)]*\))?$/i.test(it.name.trim())) used.push(word(it.text));
       used.forEach((name) => {
         const id = makers.get(name);
         if (id && !inside(m.get(id))) whole.add(unitOf(id).id);

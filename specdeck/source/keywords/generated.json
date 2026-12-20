@@ -1,4 +1,230 @@
 {
+ "Read data": {
+  "library": "pandas.read_csv",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "filepath_or_buffer",
+    "default": null,
+    "doc": "Any valid string path is acceptable."
+   },
+   {
+    "name": "sep",
+    "default": null,
+    "doc": "Character or regex pattern to treat as the delimiter."
+   },
+   {
+    "name": "delimiter",
+    "default": "None",
+    "doc": "Alias for `sep`."
+   },
+   {
+    "name": "header",
+    "default": "'infer'",
+    "doc": "Row number(s) containing column labels and marking the start of the data (zero-indexed)."
+   },
+   {
+    "name": "names",
+    "default": null,
+    "doc": "Sequence of column labels to apply."
+   },
+   {
+    "name": "index_col",
+    "default": "None",
+    "doc": "Column(s) to use as row label(s), denoted either by column labels or column indices."
+   },
+   {
+    "name": "usecols",
+    "default": "None",
+    "doc": "Subset of columns to select, denoted either by column labels or column indices."
+   },
+   {
+    "name": "dtype",
+    "default": "None",
+    "doc": "Data type(s) to apply to either the whole dataset or individual columns."
+   },
+   {
+    "name": "engine",
+    "default": "None",
+    "doc": "Parser engine to use."
+   },
+   {
+    "name": "converters",
+    "default": "None",
+    "doc": "Functions for converting values in specified columns."
+   },
+   {
+    "name": "true_values",
+    "default": "None",
+    "doc": "Values to consider as `True` in addition to case-insensitive variants of 'True'."
+   },
+   {
+    "name": "false_values",
+    "default": "None",
+    "doc": "Values to consider as `False` in addition to case-insensitive variants of 'False'."
+   },
+   {
+    "name": "skipinitialspace",
+    "default": "False",
+    "doc": "Skip spaces after delimiter."
+   },
+   {
+    "name": "skiprows",
+    "default": "None",
+    "doc": "Line numbers to skip (0-indexed) or number of lines to skip (`int) at the start of the file."
+   },
+   {
+    "name": "skipfooter",
+    "default": "0",
+    "doc": "Number of lines at bottom of file to skip (Unsupported with `engine='c'`)."
+   },
+   {
+    "name": "nrows",
+    "default": "None",
+    "doc": "Number of rows of file to read."
+   },
+   {
+    "name": "na_values",
+    "default": "None",
+    "doc": "optional Additional strings to recognize as `NA/NaN."
+   },
+   {
+    "name": "keep_default_na",
+    "default": "True",
+    "doc": "Whether or not to include the default `NaN values when parsing the data."
+   },
+   {
+    "name": "na_filter",
+    "default": "True",
+    "doc": "Detect missing value markers (empty strings and the value of `na_values)."
+   },
+   {
+    "name": "skip_blank_lines",
+    "default": "True",
+    "doc": "If `True, skip over blank lines rather than interpreting as NaN` values."
+   },
+   {
+    "name": "parse_dates",
+    "default": "None",
+    "doc": "The behavior is as follows: * `bool."
+   },
+   {
+    "name": "date_format",
+    "default": "None",
+    "doc": "Format to use for parsing dates and/or times when used in conjunction with `parse_dates."
+   },
+   {
+    "name": "dayfirst",
+    "default": "False",
+    "doc": "DD/MM format dates, international and European format."
+   },
+   {
+    "name": "cache_dates",
+    "default": "True",
+    "doc": "If `True, use a cache of unique, converted dates to apply the datetime` conversion."
+   },
+   {
+    "name": "iterator",
+    "default": "False",
+    "doc": "Return `TextFileReader object for iteration or getting chunks with get_chunk()`."
+   },
+   {
+    "name": "chunksize",
+    "default": "None",
+    "doc": "Number of lines to read from the file per chunk."
+   },
+   {
+    "name": "compression",
+    "default": "'infer'",
+    "doc": "For on-the-fly decompression of on-disk data."
+   },
+   {
+    "name": "thousands",
+    "default": "None",
+    "doc": "Character acting as the thousands separator in numerical values."
+   },
+   {
+    "name": "decimal",
+    "default": "'.'",
+    "doc": "Character to recognize as decimal point (e.g., use ',' for European data)."
+   },
+   {
+    "name": "lineterminator",
+    "default": "None",
+    "doc": "Character used to denote a line break."
+   },
+   {
+    "name": "quotechar",
+    "default": "'\"'",
+    "doc": "Character used to denote the start and end of a quoted item."
+   },
+   {
+    "name": "quoting",
+    "default": "0",
+    "doc": "2 or csv.QUOTE_NONNUMERIC, 3 or csv.QUOTE_NONE}, default csv.QUOTE_MINIMAL Control field quoting behavior per `csv.QUOTE_* constants."
+   },
+   {
+    "name": "doublequote",
+    "default": "True",
+    "doc": "When `quotechar is specified and quoting is not QUOTE_NONE, indicate whether or not to interpret two consecutive quotechar elements INSIDE a field as a single quotechar` element."
+   },
+   {
+    "name": "escapechar",
+    "default": "None",
+    "doc": "Character used to escape other characters."
+   },
+   {
+    "name": "comment",
+    "default": "None",
+    "doc": "Character indicating that the remainder of line should not be parsed."
+   },
+   {
+    "name": "encoding",
+    "default": "None",
+    "doc": "Encoding to use for UTF when reading/writing (ex."
+   },
+   {
+    "name": "encoding_errors",
+    "default": "'strict'",
+    "doc": "How encoding errors are treated."
+   },
+   {
+    "name": "dialect",
+    "default": "None",
+    "doc": "If provided, this parameter will override values (default or not) for the following parameters: `delimiter, doublequote, escapechar, skipinitialspace, quotechar, and quoting."
+   },
+   {
+    "name": "on_bad_lines",
+    "default": "'error'",
+    "doc": "Specifies what to do upon encountering a bad line (a line with too many fields)."
+   },
+   {
+    "name": "low_memory",
+    "default": "True",
+    "doc": "Internally process the file in chunks, resulting in lower memory use while parsing, but possibly mixed type inference."
+   },
+   {
+    "name": "memory_map",
+    "default": "False",
+    "doc": "If a filepath is provided for `filepath_or_buffer`, map the file object directly onto memory and access the data directly from there."
+   },
+   {
+    "name": "float_precision",
+    "default": "None",
+    "doc": "Specifies which converter the C engine should use for floating-point values."
+   },
+   {
+    "name": "storage_options",
+    "default": "None",
+    "doc": "Extra options that make sense for a particular storage connection, e.g."
+   },
+   {
+    "name": "dtype_backend",
+    "default": null,
+    "doc": "Back-end data type applied to the resultant DataFrame (still experimental)."
+   }
+  ]
+ },
  "Group by": {
   "library": "pandas.DataFrame.groupby",
   "library_version": "pandas 3.0.5",
@@ -117,27 +343,6 @@
    }
   ]
  },
- "Descriptive statistics": {
-  "library": "pandas.DataFrame.describe",
-  "library_version": "pandas 3.0.5",
-  "parameters": [
-   {
-    "name": "percentiles",
-    "default": "None",
-    "doc": "The percentiles to include in the output."
-   },
-   {
-    "name": "include",
-    "default": "None",
-    "doc": "A white list of data types to include in the result."
-   },
-   {
-    "name": "exclude",
-    "default": "None",
-    "doc": "A black list of data types to omit from the result."
-   }
-  ]
- },
  "Select columns": {
   "library": "pandas.DataFrame.filter",
   "library_version": "pandas 3.0.5",
@@ -253,6 +458,135 @@
     "name": "key",
     "default": "None",
     "doc": "Apply the key function to the values before sorting."
+   }
+  ]
+ },
+ "Merge": {
+  "library": "pandas.DataFrame.merge",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "right",
+    "default": null,
+    "doc": "Object to merge with."
+   },
+   {
+    "name": "how",
+    "default": "'inner'",
+    "doc": "Type of merge to be performed."
+   },
+   {
+    "name": "on",
+    "default": "None",
+    "doc": "Column or index level names to join on."
+   },
+   {
+    "name": "left_on",
+    "default": "None",
+    "doc": "Column or index level names to join on in the left DataFrame."
+   },
+   {
+    "name": "right_on",
+    "default": "None",
+    "doc": "Column or index level names to join on in the right DataFrame."
+   },
+   {
+    "name": "left_index",
+    "default": "False",
+    "doc": "Use the index from the left DataFrame as the join key(s)."
+   },
+   {
+    "name": "right_index",
+    "default": "False",
+    "doc": "Use the index from the right DataFrame as the join key."
+   },
+   {
+    "name": "sort",
+    "default": "False",
+    "doc": "Sort the join keys lexicographically in the result DataFrame."
+   },
+   {
+    "name": "suffixes",
+    "default": "('_x', '_y')",
+    "doc": "A length-2 sequence where each element is optionally a string indicating the suffix to add to overlapping column names in left and right respectively."
+   },
+   {
+    "name": "copy",
+    "default": null,
+    "doc": "This keyword is now ignored; changing its value will have no impact on the method."
+   },
+   {
+    "name": "indicator",
+    "default": "False",
+    "doc": "If True, adds a column to the output DataFrame called \"_merge\" with information on the source of each row."
+   },
+   {
+    "name": "validate",
+    "default": "None",
+    "doc": "If specified, checks if merge is of specified type."
+   }
+  ]
+ },
+ "Descriptive statistics": {
+  "library": "pandas.DataFrame.describe",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "percentiles",
+    "default": "None",
+    "doc": "The percentiles to include in the output."
+   },
+   {
+    "name": "include",
+    "default": "None",
+    "doc": "A white list of data types to include in the result."
+   },
+   {
+    "name": "exclude",
+    "default": "None",
+    "doc": "A black list of data types to omit from the result."
+   }
+  ]
+ },
+ "Show a table": {
+  "library": "pandas.DataFrame.head",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "n",
+    "default": "5",
+    "doc": "Number of rows to select."
+   }
+  ]
+ },
+ "Model": {
+  "library": "sklearn.linear_model.LinearRegression",
+  "library_version": "scikit-learn 1.9.1",
+  "parameters": [
+   {
+    "name": "fit_intercept",
+    "default": "True",
+    "doc": "Whether to calculate the intercept for this model."
+   },
+   {
+    "name": "copy_X",
+    "default": "True",
+    "doc": "If True, X will be copied; else, it may be overwritten."
+   },
+   {
+    "name": "tol",
+    "default": "1e-06",
+    "doc": "The precision of the solution (coef_) is determined by tol which specifies the convergence criterion of the underlying solver."
+   },
+   {
+    "name": "n_jobs",
+    "default": "None",
+    "doc": "The number of jobs to use for the computation."
+   },
+   {
+    "name": "positive",
+    "default": "False",
+    "doc": "When set to `True`, forces the coefficients to be positive."
    }
   ]
  }
