@@ -58,14 +58,14 @@ const PROMPT_WORDS = new Set(
           .split('=')
           .slice(1)
           .join('=')
-          .matchAll(/^\s*([A-Za-z][\w ]*):/gm)
+          .matchAll(/^\s*([A-Za-z][\w ]*?)(?:\s*\([^)\n]*\))?:/gm)
       ].map((m) => m[1].toLowerCase())
     )
-    .concat('result', 'do') // older decks; do: names the step in a Process box
+    .concat('result', 'from', 'new dataframe', 'do') // older decks; do: names the step in a Process box
 );
 const plainHTML = (t) =>
-  esc(t).replace(/^(\s*(?:• )?)([A-Za-z][\w ]*):/gm, (all, pre, w) =>
-    PROMPT_WORDS.has(w.toLowerCase()) ? pre + '<em>' + w + ':</em>' : all
+  esc(t).replace(/^(\s*(?:• )?)([A-Za-z][\w ]*?)(\s*\([^)\n]*\))?:/gm, (all, pre, w, br) =>
+    PROMPT_WORDS.has(w.toLowerCase()) ? pre + '<em>' + w + (br || '') + ':</em>' : all
   );
 // Two or more "• name: definition" lines in a row show as two aligned columns. The text itself stays as typed.
 // The name is one word, or one of the prompt words that has a space ("new dataframe", "new column").
@@ -170,9 +170,9 @@ function burgerHTML(it, d, h) {
   return (
     '<div class="ctile bgr ' + (fr ? 'fr' : 'cd') + '"><button class="tgl" data-toggle="1" title="Expand">▸</button>' +
     (fr ? '<div class="bt"><b class="ttl' + pc(it) + '">' + esc(dn(it)) + '</b></div>' : '') +
-    '<div class="bun top">' + (inn.length ? 'from: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
+    '<div class="bun top">' + (inn.length ? 'input: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
     pats.map((q) => '<div class="pat"><b class="ttl">' + esc(q === it ? dn(it) : q.name) + '</b></div>').join('') +
-    '<div class="bun bot">' + (out.length ? 'new dataframe: ' + esc(out.join(', ')) : '&nbsp;') + '</div></div>' +
+    '<div class="bun bot">' + (out.length ? 'output: ' + esc(out.join(', ')) : '&nbsp;') + '</div></div>' +
     h
   );
 }
@@ -181,8 +181,8 @@ function bigBuns(it, d) {
   if (!state.burgers || lab(it) !== 'Process') return '';
   const { inn, out } = burgerNames(d, it);
   return (
-    '<div class="bigbun top">' + (inn.length ? 'from: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
-    '<div class="bigbun bot">' + (out.length ? 'new dataframe: ' + esc(out.join(', ')) : '&nbsp;') + '</div>'
+    '<div class="bigbun top">' + (inn.length ? 'input: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
+    '<div class="bigbun bot">' + (out.length ? 'output: ' + esc(out.join(', ')) : '&nbsp;') + '</div>'
   );
 }
 function ioHTML(it, h) {
@@ -348,11 +348,11 @@ function namesIn(it) {
   };
   const lines = (it.text || '').split('\n');
   lines.forEach((line, i) => {
-    const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z_ ]+?)\s*:\s*(.*)$/);
+    const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z_ ]+?)\s*(?:\([^)]*\))?\s*:\s*(.*)$/); // \"output (dataframe): name\": the bracket names the type
     const next = lines[i + 1] || '';
     if (m) put(m[1], m[2] || (next.includes(':') ? '' : next)); // an empty field does not take the next field's word
   });
-  if (!(lines[0] || '').includes(':')) put((it.name || '').trim(), lines[0] || '');
+  if (!(lines[0] || '').includes(':')) put((it.name || '').replace(/\s*\([^)]*\)\s*$/, '').trim(), lines[0] || '');
   return { made, used, outOnly };
 }
 // the names made somewhere in box a (or inside it) and used somewhere in box b.
