@@ -23,9 +23,11 @@ It needs Playwright for Python and Google Chrome.
 `keywords/keywords.json` is the one place that says which keywords a step's box starts with (`from:`, `rows:` ...),
 which library parameter each stands for, and what it means. Edit it, then:
 
-    python3 keywords/generate.py     # snapshot of the installed pandas parameters (generated.json; do not edit)
+    python3 keywords/inventory.py    # every public function of pandas, scikit-learn, Altair, Keras (inventory.json; needs those installed; KERAS_BACKEND=jax with jax)
+    python3 keywords/generate.py     # the parameters of the steps in keywords.json, from inventory.json (generated.json; do not edit)
     python3 keywords/apply.py        # writes the pre-filled lines into prompts.json (--check only compares)
-    python3 keywords/report.py       # keywords-editor.html: open it in a browser, edit the keywords, Download keywords.json
+    python3 keywords/report.py       # keywords-editor.html: open it in a browser, edit the keywords or find any function to add as a step, Download keywords.json
+    python3 keywords/listing.py      # specdeck/prompts/index.html: the public, read-only listing (run with apply.py and build.py)
 
 `from` and `new dataframe` must stay exactly as written (the arrows and the order of the code read them). A changed
 keyword changes what the AI is asked, so run a deck through it before publishing.

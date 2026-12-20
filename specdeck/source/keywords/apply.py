@@ -61,6 +61,10 @@ def swap(o, n):
         assert a in new or b in new, 'cannot find the old text to replace'
         new = new.replace(a, b)
 swap(json.loads(old), new_obj)
+in_menu = set(re.findall(r'"([^"]*?):=', old))
+for name, o in ops.items():
+    if o['prefill'] and o['keywords'] and name not in in_menu:
+        print(f"note: step '{name}' has keywords but is not in any box type's list in prompts.json, so it will not appear in the tool's menu yet")
 if '--check' in sys.argv:
     print('prompts.json is in step with keywords.json' if new == old else 'prompts.json is OUT of step: run keywords/apply.py')
     sys.exit(0 if new == old else 1)

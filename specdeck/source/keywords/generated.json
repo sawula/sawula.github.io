@@ -26,7 +26,7 @@
    {
     "name": "group_keys",
     "default": "True",
-    "doc": "When calling apply and the ``by`` argument produces a like-indexed (i.e."
+    "doc": "When calling apply and the `by` argument produces a like-indexed (i.e."
    },
    {
     "name": "observed",
@@ -88,7 +88,7 @@
    {
     "name": "margins",
     "default": "False",
-    "doc": "If ``margins=True``, special ``All`` columns and rows will be added with partial group aggregates across the categories on the rows and columns."
+    "doc": "If `margins=True, special All` columns and rows will be added with partial group aggregates across the categories on the rows and columns."
    },
    {
     "name": "dropna",
@@ -113,7 +113,7 @@
    {
     "name": "**kwargs",
     "default": null,
-    "doc": "Optional keyword arguments to pass to ``aggfunc``."
+    "doc": "Optional keyword arguments to pass to `aggfunc`."
    }
   ]
  },
@@ -196,7 +196,7 @@
    {
     "name": "resolvers",
     "default": "None",
-    "doc": "A list of objects implementing the ``__getitem__`` special method that you can use to inject an additional collection of namespaces to use for variable lookup."
+    "doc": "A list of objects implementing the `__getitem__ special method that you can use to inject an additional collection of namespaces to use for variable lookup."
    },
    {
     "name": "level",
@@ -242,7 +242,7 @@
    {
     "name": "na_position",
     "default": "'last'",
-    "doc": "Puts NaNs at the beginning if `first`; `last` puts NaNs at the end."
+    "doc": "Puts NaNs at the beginning if first; last puts NaNs at the end."
    },
    {
     "name": "ignore_index",
