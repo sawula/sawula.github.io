@@ -1,0 +1,259 @@
+{
+ "Group by": {
+  "library": "pandas.DataFrame.groupby",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "by",
+    "default": "None",
+    "doc": "Used to determine the groups for the groupby."
+   },
+   {
+    "name": "level",
+    "default": "None",
+    "doc": "If the axis is a MultiIndex (hierarchical), group by a particular level or levels."
+   },
+   {
+    "name": "as_index",
+    "default": "True",
+    "doc": "Return object with group labels as the index."
+   },
+   {
+    "name": "sort",
+    "default": "True",
+    "doc": "Sort group keys."
+   },
+   {
+    "name": "group_keys",
+    "default": "True",
+    "doc": "When calling apply and the ``by`` argument produces a like-indexed (i.e."
+   },
+   {
+    "name": "observed",
+    "default": "True",
+    "doc": "This only applies if any of the groupers are Categoricals."
+   },
+   {
+    "name": "dropna",
+    "default": "True",
+    "doc": "If True, and if group keys contain NA values, NA values together with row/column will be dropped."
+   }
+  ]
+ },
+ "Add column": {
+  "library": "pandas.DataFrame.assign",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "**kwargs",
+    "default": null,
+    "doc": "The column names are keywords."
+   }
+  ]
+ },
+ "Pivot table": {
+  "library": "pandas.pivot_table",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "data",
+    "default": null,
+    "doc": "Input pandas DataFrame object."
+   },
+   {
+    "name": "values",
+    "default": "None",
+    "doc": "Column or columns to aggregate."
+   },
+   {
+    "name": "index",
+    "default": "None",
+    "doc": "Keys to group by on the pivot table index."
+   },
+   {
+    "name": "columns",
+    "default": "None",
+    "doc": "Keys to group by on the pivot table column."
+   },
+   {
+    "name": "aggfunc",
+    "default": "'mean'",
+    "doc": "If a list of functions is passed, the resulting pivot table will have hierarchical columns whose top level are the function names (inferred from the function objects themselves)."
+   },
+   {
+    "name": "fill_value",
+    "default": "None",
+    "doc": "Value to replace missing values with (in the resulting pivot table, after aggregation)."
+   },
+   {
+    "name": "margins",
+    "default": "False",
+    "doc": "If ``margins=True``, special ``All`` columns and rows will be added with partial group aggregates across the categories on the rows and columns."
+   },
+   {
+    "name": "dropna",
+    "default": "True",
+    "doc": "Do not include columns whose entries are all NaN."
+   },
+   {
+    "name": "margins_name",
+    "default": "'All'",
+    "doc": "Name of the row / column that will contain the totals when margins is True."
+   },
+   {
+    "name": "observed",
+    "default": "True",
+    "doc": "This only applies if any of the groupers are Categoricals."
+   },
+   {
+    "name": "sort",
+    "default": "True",
+    "doc": "Specifies if the result should be sorted."
+   },
+   {
+    "name": "**kwargs",
+    "default": null,
+    "doc": "Optional keyword arguments to pass to ``aggfunc``."
+   }
+  ]
+ },
+ "Descriptive statistics": {
+  "library": "pandas.DataFrame.describe",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "percentiles",
+    "default": "None",
+    "doc": "The percentiles to include in the output."
+   },
+   {
+    "name": "include",
+    "default": "None",
+    "doc": "A white list of data types to include in the result."
+   },
+   {
+    "name": "exclude",
+    "default": "None",
+    "doc": "A black list of data types to omit from the result."
+   }
+  ]
+ },
+ "Select columns": {
+  "library": "pandas.DataFrame.filter",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "items",
+    "default": "None",
+    "doc": "Keep labels from axis which are in items."
+   },
+   {
+    "name": "like",
+    "default": "None",
+    "doc": "Keep labels from axis for which \"like in label == True\"."
+   },
+   {
+    "name": "regex",
+    "default": "None",
+    "doc": "Keep labels from axis for which re.search(regex, label) == True."
+   },
+   {
+    "name": "axis",
+    "default": "None",
+    "doc": "The axis to filter on, expressed either as an index (int) or axis name (str)."
+   }
+  ]
+ },
+ "Filter rows": {
+  "library": "pandas.DataFrame.query",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "expr",
+    "default": null,
+    "doc": "The query string to evaluate."
+   },
+   {
+    "name": "parser",
+    "default": "'pandas'",
+    "doc": "The parser to use to construct the syntax tree from the expression."
+   },
+   {
+    "name": "engine",
+    "default": "None",
+    "doc": "The engine used to evaluate the expression."
+   },
+   {
+    "name": "local_dict",
+    "default": "None",
+    "doc": "A dictionary of local variables, taken from locals() by default."
+   },
+   {
+    "name": "global_dict",
+    "default": "None",
+    "doc": "A dictionary of global variables, taken from globals() by default."
+   },
+   {
+    "name": "resolvers",
+    "default": "None",
+    "doc": "A list of objects implementing the ``__getitem__`` special method that you can use to inject an additional collection of namespaces to use for variable lookup."
+   },
+   {
+    "name": "level",
+    "default": "0",
+    "doc": "The number of prior stack frames to traverse and add to the current scope."
+   },
+   {
+    "name": "inplace",
+    "default": "False",
+    "doc": "Whether to modify the DataFrame rather than creating a new one."
+   }
+  ]
+ },
+ "Sort by": {
+  "library": "pandas.DataFrame.sort_values",
+  "library_version": "pandas 3.0.5",
+  "parameters": [
+   {
+    "name": "by",
+    "default": null,
+    "doc": "Name or list of names to sort by."
+   },
+   {
+    "name": "axis",
+    "default": "0",
+    "doc": "Axis to be sorted."
+   },
+   {
+    "name": "ascending",
+    "default": "True",
+    "doc": "Sort ascending vs."
+   },
+   {
+    "name": "inplace",
+    "default": "False",
+    "doc": "If True, perform operation in-place."
+   },
+   {
+    "name": "kind",
+    "default": "'quicksort'",
+    "doc": "Choice of sorting algorithm."
+   },
+   {
+    "name": "na_position",
+    "default": "'last'",
+    "doc": "Puts NaNs at the beginning if `first`; `last` puts NaNs at the end."
+   },
+   {
+    "name": "ignore_index",
+    "default": "False",
+    "doc": "If True, the resulting axis will be labeled 0, 1, …, n - 1."
+   },
+   {
+    "name": "key",
+    "default": "None",
+    "doc": "Apply the key function to the values before sorting."
+   }
+  ]
+ }
+}

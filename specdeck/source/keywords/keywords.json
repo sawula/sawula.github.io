@@ -1,0 +1,140 @@
+{
+  "_about": "Edit this file. It says which keywords each step's box starts with, and what library parameter each one stands for. 'shown' is the exact word students see and the AI reads (keep it a plain, exact name). 'maps_to' is the library parameter it feeds, or null when it is a Spec Deck idea. 'role': 'in' or 'out' marks the two keywords the tool's code reads to draw arrow names and order the code: their first word must be input (older: from) or output (older: new dataframe), any word in brackets after it is free. 'prefill': false means the step gets no pre-filled lines (the library parameters are only listed in the report). After editing run: python3 keywords/apply.py   (writes prompts.json), then keywords/report.py.",
+  "operations": {
+    "Group by": {
+      "library": "pandas.DataFrame.groupby",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame this step starts from",
+          "role": "in"
+        },
+        {
+          "shown": "group",
+          "maps_to": "by",
+          "help": "the column(s) whose values make the groups"
+        },
+        {
+          "shown": "select",
+          "maps_to": null,
+          "help": "which column(s) to compute on"
+        },
+        {
+          "shown": "calculate",
+          "maps_to": null,
+          "help": "what to compute for each group: count, mean, sum ..."
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data frame this step makes",
+          "role": "out"
+        }
+      ]
+    },
+    "Add column": {
+      "library": "pandas.DataFrame.assign",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "dataframe",
+          "maps_to": null,
+          "help": "the data frame that gets the new column"
+        },
+        {
+          "shown": "new column",
+          "maps_to": "**kwargs",
+          "help": "name of the column to add"
+        },
+        {
+          "shown": "dtype",
+          "maps_to": null,
+          "help": "type of the new column (see DataFrame.astype)"
+        },
+        {
+          "shown": "rule",
+          "maps_to": null,
+          "help": "how each value is worked out"
+        }
+      ]
+    },
+    "Pivot table": {
+      "library": "pandas.pivot_table",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": "data",
+          "help": "the data frame to summarise",
+          "role": "in"
+        },
+        {
+          "shown": "rows",
+          "maps_to": "index",
+          "help": "column(s) that become the rows"
+        },
+        {
+          "shown": "columns",
+          "maps_to": "columns",
+          "help": "column(s) that become the columns"
+        },
+        {
+          "shown": "values",
+          "maps_to": "values",
+          "help": "the column to summarise"
+        },
+        {
+          "shown": "calculate",
+          "maps_to": "aggfunc",
+          "help": "how to summarise: count, mean, sum ..."
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data frame this step makes",
+          "role": "out"
+        }
+      ]
+    },
+    "Descriptive statistics": {
+      "library": "pandas.DataFrame.describe",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame to describe",
+          "role": "in"
+        },
+        {
+          "shown": "calculate",
+          "maps_to": null,
+          "help": "which statistics: mean, median, spread ..."
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data frame this step makes",
+          "role": "out"
+        }
+      ]
+    },
+    "Select columns": {
+      "library": "pandas.DataFrame.filter",
+      "prefill": false,
+      "keywords": []
+    },
+    "Filter rows": {
+      "library": "pandas.DataFrame.query",
+      "prefill": false,
+      "keywords": []
+    },
+    "Sort by": {
+      "library": "pandas.DataFrame.sort_values",
+      "prefill": false,
+      "keywords": []
+    }
+  }
+}

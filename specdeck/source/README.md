@@ -18,6 +18,18 @@ browser tab and once embedded in a page, and fails on any difference. Use it to 
 a change in behaviour is intended, check that the differences it lists are the intended ones and no others.
 It needs Playwright for Python and Google Chrome.
 
+## Keywords of the steps (Group by, Pivot table ...)
+
+`keywords/keywords.json` is the one place that says which keywords a step's box starts with (`from:`, `rows:` ...),
+which library parameter each stands for, and what it means. Edit it, then:
+
+    python3 keywords/generate.py     # snapshot of the installed pandas parameters (generated.json; do not edit)
+    python3 keywords/apply.py        # writes the pre-filled lines into prompts.json (--check only compares)
+    python3 keywords/report.py       # keywords-editor.html: open it in a browser, edit the keywords, Download keywords.json
+
+`from` and `new dataframe` must stay exactly as written (the arrows and the order of the code read them). A changed
+keyword changes what the AI is asked, so run a deck through it before publishing.
+
 ## Layout
 
 | File | What is in it |
