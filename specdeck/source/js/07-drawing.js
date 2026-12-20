@@ -136,16 +136,25 @@ function cardKind(it, d) {
 // ----- burger view: a folded Step box (or a step inside a Step box) drawn as a burger, what comes in on top and what goes out below;
 // a view only, nothing in the deck changes except where boxes sit to make room -----
 function isBurger(it, d) {
-  if (!state.burgers || !it.collapsed) return false;
+  if (!state.burgers || !it.collapsed || ioKind(it)) return false;
   if (lab(it) === 'Step') return true;
   const p = it.parent && d.items.find((i) => i.id === it.parent);
   return !!p && lab(p) === 'Step';
+}
+// a folded Step at the edge of a chain is a tile: IN where nothing is handed to it, OUT where it hands nothing on
+function ioKind(it) {
+  const d = deck();
+  if (!d || !state.burgers || !it.collapsed || it.parent || lab(it) !== 'Step') return '';
+  const handsIn = d.links.some((l) => l.b === it.id),
+    handsOn = d.links.some((l) => l.a === it.id);
+  return handsOn && !handsIn ? 'in' : handsIn && !handsOn ? 'out' : '';
 }
 const BURGER_W = 300;
 // title above (a box with steps), a pill bun on top, one patty per step, a pill bun below
 function burgerSize(it) {
   const d = deck();
   if (!d) return null;
+  if (ioKind(it)) return { w: 140, h: 104 };
   if (!isBurger(it, d)) return null;
   if (it.kind === 'frame') return { w: BURGER_W, h: 84 + 37 * d.items.filter((i) => i.parent === it.id).length };
   return { w: Math.min(BURGER_W, it.w), h: 96 }; // a folded step keeps its card's width, so the box around it does not have to grow
@@ -183,12 +192,19 @@ function bigBuns(it, d) {
     '<div class="bigbun bot">' + (out.length ? 'output: ' + esc(out.join(', ')) : '&nbsp;') + '</div>'
   );
 }
+function ioHTML(it, h) {
+  return (
+    '<div class="ctile io"><button class="tgl" data-toggle="1" title="Expand">▸</button><b class="ioL">' +
+    (ioKind(it) === 'in' ? 'IN' : 'OUT') + '</b><span class="ioN">' + esc(dn(it)) + '</span></div>' + h
+  );
+}
 function itemHTML(it, d) {
   const h = isSel(it) ? handles(it) : '',
     l = showLab(it);
   if (it.kind === 'frame') {
     const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
     if (it.collapsed) {
+      if (ioKind(it)) return ioHTML(it, h);
       if (isBurger(it, d)) return burgerHTML(it, d, h);
       return (
         '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
@@ -224,6 +240,7 @@ function itemHTML(it, d) {
     );
   }
   if (it.collapsed) {
+    if (ioKind(it)) return ioHTML(it, h);
     if (isBurger(it, d)) return burgerHTML(it, d, h);
     const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
     return (
@@ -293,10 +310,11 @@ function renderCanvas() {
       (isSel(it) ? ' sel' : '') +
       (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '') +
       (isBurger(it, d) ? ' burger' : '') +
+      (ioKind(it) ? ' io ' + ioKind(it) : '') +
       (state.burgers && it.kind === 'frame' && !it.collapsed && lab(it) === 'Step' ? ' bare' : '') + // burger view: an open Step box shows only its steps
       '';
     place(it, el);
-    el.style.background = isBurger(it, d) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
+    el.style.background = isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
     el.innerHTML = itemHTML(it, d);
   });
   els.forEach((el, id) => {
