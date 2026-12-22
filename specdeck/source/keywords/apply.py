@@ -48,9 +48,12 @@ old = path.read_text(encoding='utf-8')
 kit = walk(json.loads(old))
 # the Step menu (the "*" button on a Step box) is every step in keywords.json, in its order
 kit['prompts']['step'] = [name + ':=' + prefill(op) if op['prefill'] and op['keywords'] else name + ':' for name, op in ops.items()] + ['>Check']
-# colour of a Step box: by the library its "do:" function comes from
-FAMILY = {'pandas': 'pandas', 'sklearn': 'scikit-learn', 'altair': 'altair', 'keras': 'keras'}
-kit['stepFamily'] = {name.lower(): FAMILY.get(op['library'].split('.')[0], 'other') for name, op in ops.items()}
+# a Step box's small header and colour: the kind of step it is (set per step in keywords.json)
+spec = json.loads((here / 'keywords.json').read_text(encoding='utf-8'))
+kit.pop('family', None); kit.pop('stepFamily', None)
+kit['kinds'] = spec['kinds']
+kit['stepKind'] = {name.lower(): op['kind'] for name, op in ops.items()}
+assert all(k in spec['kinds'] for k in kit['stepKind'].values()), 'a step has a kind that is not in "kinds"'
 new = json.dumps(kit, indent=1, ensure_ascii=False)
 if '--check' in sys.argv:
     print('prompts.json is in step with keywords.json' if new == old else 'prompts.json is OUT of step: run keywords/apply.py')

@@ -49,7 +49,7 @@ const INDEX = {}, ITEMS = [];
 for (const [lib, v] of Object.entries(DATA.inv)) for (const i of v.items) { const it = {...i, lib, version: v.version}; INDEX[i.name] = it; ITEMS.push(it); }
 let state = {};
 for (const [name, op] of Object.entries(DATA.kw.operations))
-  state[name] = {library: op.library, prefill: op.prefill, shown: op.keywords.map(k => ({...k}))};
+  state[name] = {library: op.library, kind: op.kind, prefill: op.prefill, shown: op.keywords.map(k => ({...k}))};
 const genOf = name => { const it = INDEX[state[name].library];
   return {library_version: it ? it.lib + ' ' + it.version : 'not in inventory', parameters: it ? it.params.map(p => ({name: p[0], default: p[1], doc: p[2]})) : []}; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -94,6 +94,7 @@ function render() {
     const head = op.custom ? `<h2 id="step-${esc(name)}"><input type="text" data-act="stepname" data-op="${esc(name)}" value="${esc(name)}"> <button data-act="dropstep" data-op="${esc(name)}">Remove this step</button></h2>` : `<h2>${esc(name)}</h2>`;
     const note = op.custom ? '<div class="dim">New step. It is listed in keywords.json when you download. To make it appear in Spec Deck\'s menu it also has to be added to a box type\'s list in prompts.json: ask Claude.</div>' : '';
     return `${head}${note}<div class="lib"><code>${esc(op.library)}</code> (${esc(g.library_version)})
+      <label style="margin-left:1em">kind <select data-op="${esc(name)}" data-act="kind">${Object.keys(DATA.kw.kinds).map(k => `<option ${k === op.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
       <label style="margin-left:1em"><input type="checkbox" data-op="${esc(name)}" data-act="prefill" ${op.prefill ? 'checked' : ''}> pre-fill these keywords in the box</label></div>
       <table><tr><th>Order</th><th>Shown in the box</th><th>Library parameter</th><th>Default</th><th>What it means</th><th></th></tr>${rows || '<tr><td colspan="6" class="dim">Nothing shown for this step.</td></tr>'}</table>
       <button data-op="${esc(name)}" data-act="idea">+ Add a keyword of my own</button>
@@ -129,6 +130,7 @@ document.addEventListener('input', e => {
   document.getElementById('pre-' + tr.dataset.op).textContent = preview(tr.dataset.op); check();
 });
 document.addEventListener('change', e => {
+  if (e.target.dataset.act === 'kind') { state[e.target.dataset.op].kind = e.target.value; return; }
   if (e.target.dataset.act !== 'stepname') return;
   const old = e.target.dataset.op, nu = e.target.value.trim();
   if (!nu || (nu !== old && state[nu])) { e.target.value = old; return; }
@@ -152,7 +154,7 @@ function addStep(path) {
   if (Object.values(state).some(o => o.library === path)) { document.getElementById('count').textContent = `${path} is already a step.`; return; }
   let name = it.name.split('.').pop().replace(/_/g, ' '); name = name[0].toUpperCase() + name.slice(1);
   if (state[name]) name += ' (' + it.lib + ')';
-  state[name] = {library: path, prefill: false, shown: [], custom: true};
+  state[name] = {library: path, kind: Object.keys(DATA.kw.kinds)[0], prefill: false, shown: [], custom: true};
   render();
   const h = document.getElementById('step-' + name); if (h) h.scrollIntoView();
 }
@@ -161,9 +163,9 @@ document.getElementById('lib').addEventListener('change', search);
 search();
 function result() {
   const ops = {};
-  for (const [name, op] of Object.entries(state)) ops[name] = {library: op.library, prefill: op.prefill,
+  for (const [name, op] of Object.entries(state)) ops[name] = {library: op.library, kind: op.kind, prefill: op.prefill,
     keywords: op.shown.map(k => { const o = {shown: k.shown.trim(), maps_to: k.maps_to ?? null, help: k.help}; if (k.role) o.role = k.role; return o; })};
-  return JSON.stringify({_about: DATA.kw._about, operations: ops}, null, 2) + '\n';
+  return JSON.stringify({_about: DATA.kw._about, kinds: DATA.kw.kinds, operations: ops}, null, 2) + '\n';
 }
 document.getElementById('dl').onclick = () => {
   if (problems().length) return;
