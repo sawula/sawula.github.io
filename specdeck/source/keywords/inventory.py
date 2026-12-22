@@ -69,6 +69,11 @@ def describe(path, obj):
     summary = first_sentence(doc.split('\n\n')[0].replace('\n', ' '))
     return {'name': path, 'doc': summary, 'params': params, 'class': inspect.isclass(obj)}
 
+def extra(path, obj):
+    """One named function or class the books call that the sweeps above miss (ufuncs, compiled classes, classes with no parameters)."""
+    d = describe(path, obj)
+    return d or {'name': path, 'doc': first_sentence((inspect.getdoc(obj) or '').split('\n\n')[0].replace('\n', ' ')), 'params': [], 'class': inspect.isclass(obj)}
+
 def public(obj):
     return [n for n in dir(obj) if not n.startswith('_')]
 
@@ -102,11 +107,15 @@ def collect(label, roots):
 
 def build():
     result = {}
-    import pandas as pd
+    import pandas as pd, pandas.tseries.offsets, pandas.tseries.holiday
     from pandas.api.typing import DataFrameGroupBy
-    result['pandas'] = {'version': pd.__version__, 'items':
+    pandas_extra = [extra('pandas.tseries.offsets.BDay', pd.tseries.offsets.BDay)]
+    result['pandas'] = {'version': pd.__version__, 'items': pandas_extra +
         collect('pandas', [('pandas', pd, 'functions'), ('pandas', pd, 'classes'), ('pandas.DataFrame', pd.DataFrame, 'methods'),
-                           ('pandas.Series', pd.Series, 'methods'), ('pandas.core.groupby.DataFrameGroupBy', DataFrameGroupBy, 'methods')])}
+                           ('pandas.Series', pd.Series, 'methods'), ('pandas.MultiIndex', pd.MultiIndex, 'methods'),
+                           ('pandas.Series.str', pd.Series.str, 'methods'), ('pandas.Series.dt', pd.Series.dt, 'methods'),
+                           ('pandas.tseries.offsets', pd.tseries.offsets, 'classes'),
+                           ('pandas.tseries.holiday', pd.tseries.holiday, 'both'), ('pandas.tseries.holiday.USFederalHolidayCalendar', pd.tseries.holiday.USFederalHolidayCalendar, 'methods'), ('pandas.core.groupby.DataFrameGroupBy', DataFrameGroupBy, 'methods')])}
     import sklearn
     from sklearn.utils import all_estimators
     est = [(f'sklearn.{cls.__module__.split(".")[1]}.{name}', cls) for name, cls in all_estimators()]
@@ -118,7 +127,16 @@ def build():
     # the methods every estimator has (fit, predict, ...), shown once under sklearn.estimator
     from sklearn.linear_model import LogisticRegression
     from sklearn.decomposition import PCA
-    items += collect('sklearn.estimator', [('sklearn.estimator', LogisticRegression, 'methods'), ('sklearn.estimator', PCA, 'methods')])
+    from sklearn.cluster import KMeans
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.mixture import GaussianMixture
+    from sklearn.feature_extraction.text import CountVectorizer
+    import sklearn.pipeline, sklearn.utils
+    items += collect('sklearn.estimator', [('sklearn.estimator', c, 'methods') for c in (LogisticRegression, PCA, KMeans, KNeighborsClassifier, GaussianMixture, CountVectorizer)])
+    from sklearn.model_selection import LeaveOneOut
+    items += [extra('sklearn.model_selection.LeaveOneOut', LeaveOneOut)]
+    items += collect('sklearn.pipeline', [('sklearn.pipeline', sklearn.pipeline, 'both')])
+    items += collect('sklearn.utils', [('sklearn.utils', sklearn.utils, 'functions')])
     result['scikit-learn'] = {'version': sklearn.__version__, 'items': items}
     import altair as alt
     chart = [('altair.Chart', alt.Chart, 'methods'), ('altair', alt, 'functions')]
@@ -137,9 +155,21 @@ def build():
     import numpy as np
     items = collect('numpy', [('numpy', np, 'callables'), ('numpy.random', np.random, 'methods'), ('numpy.ndarray', np.ndarray, 'methods')])
     items += collect('numpy', [('numpy.random.Generator', np.random.Generator, 'methods')])
+    items += collect('numpy.linalg', [('numpy.linalg', np.linalg, 'functions')])
+    items += collect('numpy.ma', [('numpy.ma', np.ma, 'both')])
+    for u in (np.add, np.multiply):   # np.add.at, np.add.reduce, np.multiply.accumulate ...
+        items += collect(f'numpy.{u.__name__}', [(f'numpy.{u.__name__}', u, 'methods')])
+    items += [extra('numpy.random.RandomState', np.random.RandomState)] + [extra(f'numpy.linalg.{n}', getattr(np.linalg, n)) for n in ('svd', 'eigh', 'eig', 'inv', 'solve', 'norm', 'det')]
     result['numpy'] = {'version': np.__version__, 'items': items}
     import scipy, scipy.stats
-    result['scipy'] = {'version': scipy.__version__, 'items': collect('scipy.stats', [('scipy.stats', scipy.stats, 'functions')])}
+    import scipy.special, scipy.spatial.distance
+    sc = collect('scipy.stats', [('scipy.stats', scipy.stats, 'functions')])
+    sc += collect('scipy.stats.norm', [('scipy.stats.norm', scipy.stats.norm, 'methods')])
+    sc += collect('scipy.special', [('scipy.special', scipy.special, 'functions')])
+    sc += collect('scipy.spatial.distance', [('scipy.spatial.distance', scipy.spatial.distance, 'functions')])
+    sc += [extra(f'scipy.special.{n}', getattr(scipy.special, n)) for n in ('gamma', 'gammaln', 'beta', 'erf', 'erfc', 'erfinv')]
+    sc += [extra('scipy.stats.gaussian_kde', scipy.stats.gaussian_kde)]
+    result['scipy'] = {'version': scipy.__version__, 'items': sc}
     import datascience as ds
     result['datascience'] = {'version': ds.__version__, 'items':
         collect('datascience', [('datascience.Table', ds.Table, 'methods'), ('datascience', ds, 'both'), ('datascience.are', ds.predicates, 'functions')])}

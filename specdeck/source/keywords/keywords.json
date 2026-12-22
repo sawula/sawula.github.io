@@ -301,51 +301,196 @@
         }
       ]
     },
-    "Model": {
-      "library": "sklearn.linear_model.LinearRegression",
+    "Split train and test": {
+      "library": "sklearn.model_selection.train_test_split",
+      "kind": "PREPROCESS",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame to split",
+          "role": "in"
+        },
+        {
+          "shown": "test_size",
+          "maps_to": "test_size",
+          "help": "the fraction of rows kept back for testing, e.g. 0.25"
+        },
+        {
+          "shown": "random_state",
+          "maps_to": "random_state",
+          "help": "a number, so the split is the same every time"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the training rows",
+          "role": "out"
+        },
+        {
+          "shown": "test (dataframe)",
+          "maps_to": null,
+          "help": "name of the rows kept back for testing"
+        }
+      ]
+    },
+    "Fit a model": {
+      "library": "sklearn.estimator.fit",
       "kind": "MODEL",
       "prefill": true,
       "keywords": [
         {
           "shown": "input (dataframe)",
           "maps_to": null,
-          "help": "the data frame the model learns from",
+          "help": "the data frame the model learns from (the training rows)",
           "role": "in"
         },
         {
-          "shown": "features",
+          "shown": "model",
           "maps_to": null,
+          "help": "which kind of model and its settings, e.g. LinearRegression, LogisticRegression, DecisionTreeClassifier"
+        },
+        {
+          "shown": "features",
+          "maps_to": "X",
           "help": "the columns it predicts from"
         },
         {
           "shown": "target",
-          "maps_to": null,
+          "maps_to": "y",
           "help": "the column it predicts"
-        },
-        {
-          "shown": "hyperparameters",
-          "maps_to": null,
-          "help": "settings of the model"
-        },
-        {
-          "shown": "fit",
-          "maps_to": null,
-          "help": "how to train it"
-        },
-        {
-          "shown": "predict",
-          "maps_to": null,
-          "help": "what to predict"
-        },
-        {
-          "shown": "evaluate",
-          "maps_to": null,
-          "help": "how to judge it"
         },
         {
           "shown": "output (model)",
           "maps_to": null,
           "help": "name of the trained model",
+          "role": "out"
+        }
+      ]
+    },
+    "Predict": {
+      "library": "sklearn.estimator.predict",
+      "kind": "MODEL",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (model)",
+          "maps_to": null,
+          "help": "the trained model",
+          "role": "in"
+        },
+        {
+          "shown": "data (dataframe)",
+          "maps_to": "X",
+          "help": "the rows to predict for (they need the same feature columns)"
+        },
+        {
+          "shown": "prediction",
+          "maps_to": null,
+          "help": "name of the new column of predictions"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data with its predictions",
+          "role": "out"
+        }
+      ]
+    },
+    "Evaluate": {
+      "library": "sklearn.estimator.score",
+      "kind": "MODEL",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (model)",
+          "maps_to": null,
+          "help": "the trained model",
+          "role": "in"
+        },
+        {
+          "shown": "data (dataframe)",
+          "maps_to": "X",
+          "help": "the rows to judge it on (the test rows)"
+        },
+        {
+          "shown": "target",
+          "maps_to": "y",
+          "help": "the column holding the true answers"
+        },
+        {
+          "shown": "metric",
+          "maps_to": null,
+          "help": "how to judge it, e.g. accuracy, R squared, confusion matrix"
+        },
+        {
+          "shown": "output (number)",
+          "maps_to": null,
+          "help": "name of the score",
+          "role": "out"
+        }
+      ]
+    },
+    "Cluster": {
+      "library": "sklearn.cluster.KMeans",
+      "kind": "MODEL",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame to group",
+          "role": "in"
+        },
+        {
+          "shown": "features",
+          "maps_to": null,
+          "help": "the columns to group on"
+        },
+        {
+          "shown": "n_clusters",
+          "maps_to": "n_clusters",
+          "help": "how many groups"
+        },
+        {
+          "shown": "random_state",
+          "maps_to": "random_state",
+          "help": "a number, so the groups are the same every time"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data with a cluster column",
+          "role": "out"
+        }
+      ]
+    },
+    "Reduce dimensions": {
+      "library": "sklearn.decomposition.PCA",
+      "kind": "MODEL",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame to simplify",
+          "role": "in"
+        },
+        {
+          "shown": "features",
+          "maps_to": null,
+          "help": "the columns to combine"
+        },
+        {
+          "shown": "n_components",
+          "maps_to": "n_components",
+          "help": "how many new columns to keep"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data with the new columns",
           "role": "out"
         }
       ]
