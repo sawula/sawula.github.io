@@ -56,8 +56,7 @@ used = [k for k in spec['kinds'] if any(op['kind'] == k for op in ops.values())]
 for kind in used:
     kit['prompts'][kind.lower()] = [name + ':=' + prefill(op) if op['prefill'] and op['keywords'] else name + ':' for name, op in ops.items() if op['kind'] == kind] + ['>Check']
 labels = [l for l in kit['labels'] if l[0] != 'Step' and l[0] not in spec['kinds']]
-at = [l[0] for l in labels].index('Goal') + 1
-kit['labels'] = labels[:at] + [[k, spec['kinds'][k], EMOJI[k]] for k in used] + labels[at:]
+kit['labels'] = [[k, spec['kinds'][k], EMOJI[k]] for k in used] + labels
 # which kind a step is, for filling a box's label when a step is picked
 kit.pop('family', None); kit.pop('stepFamily', None)
 kit['kinds'] = spec['kinds']
