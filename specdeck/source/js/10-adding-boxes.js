@@ -58,6 +58,7 @@ function fillStep(f, p) {
     b = stepBody(p, given);
   commit(() =>
     growTracked(d, () => {
+      f.label = kindOf(p);
       f.text = b.text;
       f.h = Math.max(f.h, b.h);
       settle(d);
@@ -66,15 +67,18 @@ function fillStep(f, p) {
   select({ kind: 'card', id: f.id });
   setTimeout(() => startBody(f.id), 30);
 }
-// The steps a Step's menu offers, in keywords.json order (a ">" entry is a box inside, not a step).
-const stepEntries = () => KIT.prompts.step.filter((p) => !p.startsWith('>'));
-// Open a menu of steps at `rect`; `pick` gets the chosen entry.
-function openStepMenu(rect, pick, withCheck) {
+// The steps of one kind, in keywords.json order (a ">" entry is a box inside, not a step).
+const kindOf = (p) => KIT.stepKind[pName(p).toLowerCase()];
+const stepsOfKind = (kind) => KIT.prompts[kind.toLowerCase()].filter((p) => !p.startsWith('>'));
+// Open a menu of steps at `rect`; `pick` gets the chosen entry. With a `kind` it lists that kind's steps (and Check); without, every step under its kind.
+function openStepMenu(rect, pick, kind) {
   closeDetMenu();
-  const m = document.createElement('div');
+  const m = document.createElement('div'),
+    list = [];
   m.id = 'detmenu';
-  const list = withCheck ? KIT.prompts.step : stepEntries();
-  m.innerHTML = list.map((p, i) => '<button data-i="' + i + '">' + esc(pName(p)) + '</button>').join('');
+  m.innerHTML = (kind ? [kind] : Object.keys(KIT.kinds).filter((k) => KIT.prompts[k.toLowerCase()]))
+    .map((k) => (kind ? '' : '<div class="gh">' + esc(k) + '</div>') + (kind ? KIT.prompts[k.toLowerCase()] : stepsOfKind(k)).map((p) => '<button data-i="' + (list.push(p) - 1) + '">' + esc(pName(p)) + '</button>').join(''))
+    .join('');
   document.body.appendChild(m);
   m.style.left = Math.min(rect.left, innerWidth - 250) + 'px';
   m.style.top = Math.min(rect.bottom + 4, innerHeight - 320) + 'px';
@@ -95,7 +99,7 @@ function addNext(fromId, p, beforeId) {
   if (!from) return;
   const given = ((/^output(?:[ \t]*\([^)\n]*\))?:[ \t]*(\S+)/im.exec(from.text || '') || [])[1] || '').trim(),
     b = stepBody(p, given),
-    it = newBox('Step');
+    it = newBox(kindOf(p));
   it.text = b.text;
   it.h = b.h;
   const before = beforeId && byId(beforeId);
@@ -122,7 +126,7 @@ function addBlankNext(fromId) {
   const d = deck(),
     from = byId(fromId);
   if (!from) return;
-  const it = newBox('Step');
+  const it = newBox('');
   place0(it, { x: from.x + from.w + 70 + it.w / 2, y: from.y + it.h / 2 });
   commit(() => {
     d.items.push(it);
@@ -139,7 +143,7 @@ function addPrompts(fid, names) {
   const d = deck(),
     f = byId(fid);
   if (!f) return;
-  if (names && names.length === 1 && !pBox(names[0]) && f.kind === 'card' && lab(f) === 'Step' && !f.text && !d.items.some((x) => x.parent === f.id) && KIT.stepFamily[pName(names[0]).toLowerCase()])
+  if (names && names.length === 1 && !pBox(names[0]) && f.kind === 'card' && isStep(f) && !f.text && !d.items.some((x) => x.parent === f.id) && kindOf(names[0]))
     return fillStep(f, names[0]);
   const have = new Set(d.items.filter((x) => x.parent === f.id).map((x) => x.name.toLowerCase()));
   const ps = (names || STARTERS[kindFor(f)] || promptsFor(f).filter((p) => !isOpt(p, f))).filter(
@@ -216,7 +220,7 @@ function openDetMenu(id, btn) {
   const d = deck(),
     f = byId(id);
   if (!f) return;
-  if (lab(f) === 'Step') return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), true);
+  if (isStep(f)) return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), lab(f).toUpperCase());
   const left = leftOf(d, f);
   if (!left.length) return;
   const have = haveOf(d, f),
@@ -321,8 +325,8 @@ function focusTitle() {
 }
 function buildPalette() {
   $('startBtn').onclick = () => {
-    addBox(undefined, 'Step');
-    fillStep(byId(state.sel.id), stepEntries()[0]); // Read data: "what data do you want to work with?"
+    addBox(undefined, 'DATA');
+    fillStep(byId(state.sel.id), stepsOfKind('DATA')[0]); // Read data: "what data do you want to work with?"
   };
   $('addCard').onclick = () => {
     // next to the selected box (inside the same parent), else on the open canvas

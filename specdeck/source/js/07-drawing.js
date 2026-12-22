@@ -137,14 +137,14 @@ function cardKind(it, d) {
 // a view only, nothing in the deck changes except where boxes sit to make room -----
 function isBurger(it, d) {
   if (!state.burgers || !it.collapsed || ioKind(it)) return false;
-  if (lab(it) === 'Step') return true;
+  if (isStep(it)) return true;
   const p = it.parent && d.items.find((i) => i.id === it.parent);
-  return !!p && lab(p) === 'Step';
+  return !!p && isStep(p);
 }
 // a folded Step at the edge of a chain is a tile: IN where nothing is handed to it, OUT where it hands nothing on
 function ioKind(it) {
   const d = deck();
-  if (!d || !state.burgers || !it.collapsed || it.parent || lab(it) !== 'Step') return '';
+  if (!d || !state.burgers || !it.collapsed || it.parent || !isStep(it)) return '';
   const handsIn = d.links.some((l) => l.b === it.id),
     handsOn = d.links.some((l) => l.a === it.id);
   return handsOn && !handsIn ? 'in' : handsIn && !handsOn ? 'out' : '';
@@ -185,7 +185,7 @@ function burgerHTML(it, d, h) {
 }
 // burger view: an open Step box is a big burger, a wide top bun above its steps and a wide bottom bun below them
 function bigBuns(it, d) {
-  if (!state.burgers || lab(it) !== 'Step') return '';
+  if (!state.burgers || !isStep(it)) return '';
   const { inn, out } = burgerNames(d, it);
   return (
     '<div class="bigbun top">' + (inn.length ? 'input: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
@@ -311,7 +311,7 @@ function renderCanvas() {
       (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '') +
       (isBurger(it, d) ? ' burger' : '') +
       (ioKind(it) ? ' io ' + ioKind(it) : '') +
-      (state.burgers && it.kind === 'frame' && !it.collapsed && lab(it) === 'Step' ? ' bare' : '') + // burger view: an open Step box shows only its steps
+      (state.burgers && it.kind === 'frame' && !it.collapsed && isStep(it) ? ' bare' : '') + // burger view: an open Step box shows only its steps
       '';
     place(it, el);
     el.style.background = isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
@@ -463,7 +463,7 @@ function renderLinks() {
       cb = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
     let p = edge(ra, cb),
       q = edge(rb, ca);
-    const big = (x) => state.burgers && x.kind === 'frame' && !x.collapsed && lab(x) === 'Step'; // an open Step box in burger view: wide buns just outside its edges
+    const big = (x) => state.burgers && x.kind === 'frame' && !x.collapsed && isStep(x); // an open Step box in burger view: wide buns just outside its edges
     const bg = isBurger(a, d) || isBurger(b, d) || big(a) || big(b); // burger view: the arrow leaves the bottom bun and enters the top bun, and the buns carry the names
     if (isBurger(a, d) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h - 14 };
     if (isBurger(b, d) && ra.x + ra.w <= rb.x) q = { x: rb.x, y: rb.y + (b.kind === 'frame' ? 39 : 14) };

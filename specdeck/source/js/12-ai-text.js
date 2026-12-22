@@ -44,7 +44,7 @@ function partDeck(d, sid) {
   const result = unitOf(sid);
   whole.add(result.id);
   d.items.forEach((it) => {
-    if (it.parent || lab(it) === 'Step') return;
+    if (it.parent || isStep(it)) return;
     if (!d.items.some((x) => linked.has(x.id) && up(x.id).some((i) => i.id === it.id))) whole.add(it.id);
   });
   for (let n = -1; n !== whole.size; ) {
