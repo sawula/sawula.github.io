@@ -169,7 +169,7 @@ function addPrompts(fid, names) {
           id: nid(),
           kind: 'card',
           name: pName(p),
-          label: pBox(p) ? p.split('|')[1] || lab(f) : 'Detail',
+          label: pBox(p) ? p.split('=')[0].split('|')[1] || lab(f) : 'Detail', // ">Title|Label=lines": the label sits between | and =
           text: p.includes('=') ? p.split('=').slice(1).join('=') : '',
           x,
           y,
@@ -214,13 +214,18 @@ function addPrompts(fid, names) {
   } else select({ kind: 'frame', id: f.id });
 }
 const kindFor = (it) => kindKey(it);
+// A step that has parts (Pipeline) offers them, not the steps of its kind: its menu is KIT.prompts under the step's own name.
+const partsOf = (f) => {
+  const n = ((/^do:[ \t]*(.+)$/im.exec(f.text || '') || [])[1] || '').trim().toLowerCase();
+  return KIT.prompts[n] ? n : '';
+};
 // A small menu under the "+ details" button: pick one detail at a time, or a starter set.
 function openDetMenu(id, btn) {
   closeDetMenu();
   const d = deck(),
     f = byId(id);
   if (!f) return;
-  if (isStep(f)) return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), lab(f).toUpperCase());
+  if (isStep(f)) return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), (partsOf(f) || lab(f)).toUpperCase());
   const left = leftOf(d, f);
   if (!left.length) return;
   const have = haveOf(d, f),
