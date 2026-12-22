@@ -279,29 +279,6 @@
         }
       ]
     },
-    "Show a table": {
-      "library": "pandas.DataFrame.head",
-      "kind": "SUMMARIZE",
-      "prefill": true,
-      "keywords": [
-        {
-          "shown": "input (dataframe)",
-          "maps_to": null,
-          "help": "the data frame to show",
-          "role": "in"
-        },
-        {
-          "shown": "columns to show",
-          "maps_to": null,
-          "help": "which columns"
-        },
-        {
-          "shown": "rows to show",
-          "maps_to": "n",
-          "help": "how many rows"
-        }
-      ]
-    },
     "Split train and test": {
       "library": "sklearn.model_selection.train_test_split",
       "kind": "PREPROCESS",
@@ -799,6 +776,29 @@
           "shown": "title",
           "maps_to": null,
           "help": "the title of the chart"
+        }
+      ]
+    },
+    "Table": {
+      "library": "pandas.DataFrame.head",
+      "kind": "VISUALIZE",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame to show",
+          "role": "in"
+        },
+        {
+          "shown": "columns to show",
+          "maps_to": null,
+          "help": "which columns"
+        },
+        {
+          "shown": "rows to show",
+          "maps_to": "n",
+          "help": "how many rows"
         }
       ]
     },

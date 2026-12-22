@@ -314,7 +314,11 @@ function renderCanvas() {
       (state.burgers && it.kind === 'frame' && !it.collapsed && isStep(it) ? ' bare' : '') + // burger view: an open Step box shows only its steps
       '';
     place(it, el);
-    el.style.background = isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
+    // an open box shows its colour as a stripe behind its kind and title, like a box with boxes inside; a box inside another, or folded, is all colour
+    const stripe = it.kind === 'card' && !it.parent && !it.collapsed && !isBurger(it, d) && !ioKind(it) && !!colorOf(it);
+    el.classList.toggle('stripe', stripe);
+    el.style.setProperty('--kc', stripe ? colorOf(it) : '');
+    el.style.background = stripe || isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
     el.innerHTML = itemHTML(it, d);
   });
   els.forEach((el, id) => {
