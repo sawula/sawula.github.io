@@ -137,6 +137,12 @@
           "help": "how to summarise: count, mean, sum ..."
         },
         {
+         "shown": "margins",
+         "value": "yes",
+         "maps_to": "margins",
+         "help": "yes adds an All row and column of totals"
+        },
+        {
           "shown": "output (dataframe)",
           "maps_to": null,
           "help": "name of the data frame this step makes",

@@ -26,7 +26,7 @@ def prefill(op):
     return _prefill(op)
 
 def _prefill(op):
-    return '\n'.join(k['shown'] + ': ' for k in op['keywords'])
+    return '\n'.join(k['shown'] + ': ' + k.get('value', '') for k in op['keywords'])   # "value": what the line starts out saying
 
 def fix(entry):
     m = re.match(r'^([^:=]+):=(.*)$', entry, re.S)

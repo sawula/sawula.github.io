@@ -163,7 +163,7 @@
   ],
   "summarize": [
    "Group by:=input (dataframe): \ngroup: \nselect: \ncalculate: \noutput (dataframe): ",
-   "Pivot table:=input (dataframe): \nrows: \ncolumns: \nvalues: \ncalculate: \noutput (dataframe): ",
+   "Pivot table:=input (dataframe): \nrows: \ncolumns: \nvalues: \ncalculate: \nmargins: yes\noutput (dataframe): ",
    "Descriptive statistics:=input (dataframe): \ncalculate: \noutput (dataframe): ",
    ">Check|CHECK=this should be true: \nrows after each step: \ntiny test table: \nanswer I expect from it: \nif this happens: \nthen: "
   ],
@@ -355,7 +355,7 @@
    "Filter rows:",
    "Sort by:",
    "Group by:=input (dataframe): \ngroup: \nselect: \ncalculate: \noutput (dataframe): ",
-   "Pivot table:=input (dataframe): \nrows: \ncolumns: \nvalues: \ncalculate: \noutput (dataframe): "
+   "Pivot table:=input (dataframe): \nrows: \ncolumns: \nvalues: \ncalculate: \nmargins: yes\noutput (dataframe): "
   ],
   "interpretation": [
    "What the result means:"
