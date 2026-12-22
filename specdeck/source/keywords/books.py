@@ -23,6 +23,17 @@ PREFER = {'handbook': ['pandas', 'scikit-learn', 'numpy', 'scipy'], 'data8': ['d
 NOT_PLANNED = ('matplotlib', 'seaborn', 'IPython', 'mpl_toolkits', 'plotly', 'bokeh', 'holoviews')   # charts are drawn with Altair; the rest is the notebook tool, not the analysis
 PYTHON_NAMES = set(dir(builtins)) | set(dir(str)) | set(dir(list)) | set(dir(dict)) | set(dir(set)) | set(dir(tuple))
 
+# Calls decided by hand after looking at every 'missing' name (12-21). Method names are matched without their object.
+MPL_METHODS = set('''plot text scatter axis savefig imshow set_title subplots_adjust set_major_formatter set_ylim set_xlim annotate legend
+set_ylabel add_subplot set_major_locator set_visible add_patch add_axes set_xlabel scatter3D grid view_init contour set_label
+set_minor_locator hlines get_xlim get_ylim get_ticklines add_artist set_minor_formatter set_color set_zlabel plot_surface plot_trisurf
+suptitle contourf pcolorfast vlines set_alpha get_supported_filetypes invert_yaxis invert_xaxis get_major_locator get_minor_locator
+get_major_formatter get_minor_formatter set_axisbelow tick_bottom tick_left tick_params get_xticklabels get_yticklabels plot3D contour3D
+plot_wireframe set_zlim set_axis_labels set_xticklabels set_ylabels add_legend set_clim semilogx add_collection3d set_facecolor
+set_zlim3d colorbar set_ticks fill_between add_collection map_table'''.split())    # drawing and styling: charts are Altair here
+OWN_CODE = set('_repr_html_ _gauss_basis evaluate decode read findall toarray'.split())    # a student's own helper or plain Python, not a step
+D8_PREDICATES = set('equal_to not_equal_to above below above_or_equal_to below_or_equal_to not_below containing contained_in'.split())  # the condition in Filter rows
+
 def short(path):
     return path.rsplit('.', 1)[-1]
 
@@ -108,6 +119,8 @@ def dir_of(mod):
 def classify(kind, name, book):
     """-> (status, library, path): step, add (in the inventory), missing, or not planned / python itself"""
     if kind == 'function':
+        if name == 'pandas.datetime':     # removed from pandas; the notebook means Python's datetime
+            return 'python', '', name
         root = name.split('.')[0]
         if root in NOT_PLANNED:
             return 'not planned', root, name
@@ -123,6 +136,12 @@ def classify(kind, name, book):
             return ('step' if any(p in stepped for p in tail) else 'add'), LIB_OF[top], tail[0]
         return 'missing', LIB_OF[top], name
     n = name[1:]
+    if n in MPL_METHODS:
+        return 'not planned', 'matplotlib', name
+    if n in OWN_CODE:
+        return 'python', '', name
+    if book == 'data8' and n in D8_PREDICATES:
+        return 'add', 'datascience', 'datascience.are.' + n
     cand = [(lib, p) for lib, p in by_short.get(n, []) if lib in PREFER[book]]
     cand.sort(key=lambda c: PREFER[book].index(c[0]))
     if cand:
