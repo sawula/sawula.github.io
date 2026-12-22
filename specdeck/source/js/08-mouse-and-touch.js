@@ -215,7 +215,7 @@ function endDrag(e) {
     if (to && to !== dr.from && !deck().links.some((l) => l.a === dr.from.id && l.b === to.id)) {
       commit(() => deck().links.push({ a: dr.from.id, b: to.id }));
       select({ kind: 'link', key: dr.from.id + '>' + to.id });
-    } else if ((!to || to === dr.from) && lab(dr.from) === 'Step') {
+    } else if ((!to || to === dr.from) && (isStep(dr.from) || (!lab(dr.from) && !dr.from.text))) {
       // let go on empty canvas, or just clicked the handle: a new step comes next
       addBlankNext(dr.from.id);
     }

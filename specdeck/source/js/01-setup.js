@@ -30,7 +30,7 @@ const ALIAS = KIT.alias;
 // Optional prompts for each type. "Add detail boxes" puts one small box per prompt inside the box; the answer is that box's text.
 const PROMPTS = KIT.prompts;
 const STARTERS = KIT.starters;
-const showLab = (it) => (lab(it) === 'Detail' ? '' : lab(it) === 'Step' ? stepKindOf(it) || 'Step' : lab(it)); // Detail boxes are recognised by the AI header, so no chip is drawn on them
+const showLab = (it) => (lab(it) === 'Detail' ? '' : lab(it)); // Detail boxes are recognised by the AI header, so no chip is drawn on them
 const kindKey = (it) => {
   const k = lab(it).toLowerCase();
   return ALIAS[k] || k;
@@ -55,17 +55,10 @@ const pName = (p) => p.split('=')[0].replace(/^>/, '').split('|')[0].replace(/:$
 const pBox = (p) => p[0] === '>';
 const OPTIONAL = new Set(KIT.optional || []); // prompts left out of "Add all" (still in the list)
 const isOpt = (p, f) => OPTIONAL.has(pName(p).toLowerCase()) || (!!f && OPTIONAL.has(kindKey(f) + ':' + pName(p).toLowerCase())); // "kind:prompt" is optional only on boxes of that kind
-// The kind of step a Step box is (DATA, PREPROCESS, ...), from the step its "do:" line names; '' until it has one.
-const stepKindOf = (it) => {
-  const m = /^do:[ \t]*(.+)$/im.exec((it && it.text) || '');
-  return (m && KIT.stepKind[m[1].trim().toLowerCase()]) || '';
-};
+// A step is a box whose label is one of the kinds of step (DATA, PREPROCESS, ...).
+const isStep = (it) => Object.prototype.hasOwnProperty.call(KIT.kinds, lab(it).toUpperCase());
 const colorOf = (it) => {
   let k = lab(it).toLowerCase();
-  if (k === 'step') {
-    const kind = stepKindOf(it);
-    return kind ? KIT.kinds[kind] : '#e9edf2'; // a Step is coloured by its kind; a new one with no "do:" yet is grey
-  }
   k = ALIAS[k] || k;
   const m = LABELS.find((x) => x[0].toLowerCase() === k);
   return m ? m[1] : '';

@@ -3,7 +3,7 @@
   "This is a spec deck: a plain-text outline of a data-science program that I drew as boxes on a canvas. Please turn it into a Jupyter notebook in Python that runs in any standard Jupyter (Google Colab, a local Jupyter, or a JupyterHub).",
   "",
   "HOW TO READ IT",
-  "- \"# Name\" is the deck. Each \"- Label: Title\" line is a box (\"- Title\" if it has no label). The indented lines under a box are its instructions. Labels are words I chose, such as Goal, Step, Data viz, Edge case or Style.",
+  "- \"# Name\" is the deck. Each \"- Label: Title\" line is a box (\"- Title\" if it has no label). The indented lines under a box are its instructions. Labels are words I chose, such as DATA, PREPROCESS, SUMMARIZE, Data viz, Edge case or Style.",
   "- A box indented under another box is inside it: the outer box is a step made of smaller parts. A box marked (collapsed) is only folded up on my canvas and is still part of the program.",
   "- (step N) is the run order. Boxes without one follow the arrows, otherwise the order listed. Boxes are listed in reading order: top to bottom, then left to right.",
   "- \"Flow: A → B\" means the result of A feeds B.",
@@ -68,19 +68,24 @@
  },
  "labels": [
   [
-   "Question",
-   "#cdb4f6",
-   "🟪"
-  ],
-  [
-   "Goal",
-   "#cdb4f6",
-   "🟪"
-  ],
-  [
-   "Step",
+   "DATA",
    "#a8cdf4",
    "🟦"
+  ],
+  [
+   "PREPROCESS",
+   "#9fe0d6",
+   "🟩"
+  ],
+  [
+   "SUMMARIZE",
+   "#fbe08a",
+   "🟨"
+  ],
+  [
+   "MODEL",
+   "#f4b8a0",
+   "🟧"
   ],
   [
    "Data viz",
@@ -101,11 +106,6 @@
    "Style",
    "#dcdce4",
    "⬜"
-  ],
-  [
-   "Answer",
-   "#e3d6fb",
-   "🟪"
   ]
  ],
  "alias": {
@@ -116,10 +116,6 @@
   "prompt": "detail"
  },
  "prompts": {
-  "goal": [
-   "Audience:",
-   "Success looks like:"
-  ],
   "data viz": [
    "input (dataframe):",
    "Mark:",
@@ -165,17 +161,26 @@
    ">Steps",
    ">Check"
   ],
-  "step": [
+  "data": [
    "Read data:=source: \none row is a: \noutput (dataframe): \ndtypes: ",
-   "Group by:=input (dataframe): \ngroup: \nselect: \ncalculate: \noutput (dataframe): ",
+   ">Check"
+  ],
+  "preprocess": [
    "Add column:=input (dataframe): \nnew column: \ndtype: \nrule: \noutput (dataframe): ",
-   "Pivot table:=input (dataframe): \nrows: \ncolumns: \nvalues: \ncalculate: \noutput (dataframe): ",
    "Select columns:=input (dataframe): \ncolumns: \noutput (dataframe): ",
    "Filter rows:=input (dataframe): \nrule: \noutput (dataframe): ",
    "Sort by:=input (dataframe): \nby: \norder: \noutput (dataframe): ",
    "Merge:=input (dataframe): \nmerge with: \njoin on: \nrows with no match: \noutput (dataframe): ",
+   ">Check"
+  ],
+  "summarize": [
+   "Group by:=input (dataframe): \ngroup: \nselect: \ncalculate: \noutput (dataframe): ",
+   "Pivot table:=input (dataframe): \nrows: \ncolumns: \nvalues: \ncalculate: \noutput (dataframe): ",
    "Descriptive statistics:=input (dataframe): \ncalculate: \noutput (dataframe): ",
    "Show a table:=input (dataframe): \ncolumns to show: \nrows to show: ",
+   ">Check"
+  ],
+  "model": [
    "Model:=input (dataframe): \nfeatures: \ntarget: \nhyperparameters: \nfit: \npredict: \nevaluate: \noutput (model): ",
    ">Check"
   ]
@@ -291,10 +296,10 @@
   "  words written in that box",
   "  - Detail: Title of a box inside it",
   "    words written in that box",
-  "- Step: Title of the next box",
+  "- PREPROCESS: Title of the next box",
   "Flow: Title of a box → Title of the box its arrow points to",
   "",
-  "Indent two spaces for each box inside a box. A box's label is the word written before the colon or small above its title (Step, Goal, Data viz); if a box has none, write just \"- Title\". Copy words, numbers and names exactly as written. Do not fix, add or reorder anything. Put [?] where you cannot read. Do not add citations or citation marks."
+  "Indent two spaces for each box inside a box. A box's label is the word written before the colon or small above its title (DATA, PREPROCESS, SUMMARIZE, Data viz); if a box has none, write just \"- Title\". Copy words, numbers and names exactly as written. Do not fix, add or reorder anything. Put [?] where you cannot read. Do not add citations or citation marks."
  ],
  "boxRequest": [
   "This is one box from a spec deck: a plain-text outline of a data-science program that I drew as boxes. I already have a Jupyter notebook open and working. Do not write a new notebook. Work only on the cell or cells for the box named under THE BOX TO WRITE A CELL FOR below.",
