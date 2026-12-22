@@ -215,6 +215,9 @@ function endDrag(e) {
     if (to && to !== dr.from && !deck().links.some((l) => l.a === dr.from.id && l.b === to.id)) {
       commit(() => deck().links.push({ a: dr.from.id, b: to.id }));
       select({ kind: 'link', key: dr.from.id + '>' + to.id });
+    } else if (!to && lab(dr.from) === 'Step') {
+      // let go on empty canvas (or just clicked the handle): which step comes next?
+      openStepMenu({ left: e.clientX, bottom: e.clientY }, (p) => addNext(dr.from.id, p));
     }
   }
 }

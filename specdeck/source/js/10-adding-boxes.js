@@ -43,19 +43,77 @@ function addIn(fid, deferFocus, label) {
   select({ kind: 'card', id: it.id });
   deferFocus ? setTimeout(focusTitle, 60) : focusTitle();
 }
-// A fresh Step box that is given a step from the menu (Read data, Group by, ...) becomes that step itself: a "do:" line names it, then the step's own prompt lines. No box inside a box.
+// What a Step box holds once it is a given step: a "do:" line naming it, then the step's own prompt lines
+// (an empty "input" line is filled with `given`, the name of what the step before hands on).
+function stepBody(p, given) {
+  const body = p.includes('=') ? p.split('=').slice(1).join('=') : '';
+  const lines = (body ? '\n' + body : '').replace(/^(input(?:[ \t]*\([^)\n]*\))?:)[ \t]*$/im, given ? '$1 ' + given : '$1');
+  return { text: 'do: ' + pName(p) + lines, h: 84 + 21 * (1 + body.split('\n').filter(Boolean).length) + 40 }; // title, the lines, and the buttons
+}
+// A fresh Step box that is given a step from the menu (Read data, Group by, ...) becomes that step itself. No box inside a box.
 function fillStep(f, p) {
   const d = deck(),
-    body = p.includes('=') ? p.split('=').slice(1).join('=') : '';
+    b = stepBody(p);
   commit(() =>
     growTracked(d, () => {
-      f.text = 'do: ' + pName(p) + (body ? '\n' + body : '');
-      f.h = Math.max(f.h, 84 + 21 * (1 + body.split('\n').filter(Boolean).length) + 40); // title, the lines, and the buttons
+      f.text = b.text;
+      f.h = Math.max(f.h, b.h);
       settle(d);
     })
   );
   select({ kind: 'card', id: f.id });
   setTimeout(() => startBody(f.id), 30);
+}
+// The steps a Step's menu offers, in keywords.json order (a ">" entry is a box inside, not a step).
+const stepEntries = () => KIT.prompts.step.filter((p) => !p.startsWith('>'));
+// Open a menu of steps at `rect`; `pick` gets the chosen entry.
+function openStepMenu(rect, pick, withCheck) {
+  closeDetMenu();
+  const m = document.createElement('div');
+  m.id = 'detmenu';
+  const list = withCheck ? KIT.prompts.step : stepEntries();
+  m.innerHTML = list.map((p, i) => '<button data-i="' + i + '">' + esc(pName(p)) + '</button>').join('');
+  document.body.appendChild(m);
+  m.style.left = Math.min(rect.left, innerWidth - 250) + 'px';
+  m.style.top = Math.min(rect.bottom + 4, innerHeight - 320) + 'px';
+  m.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    closeDetMenu();
+    pick(list[+b.dataset.i]);
+  });
+}
+// The next step of a chain: a new Step to the right of `fromId`, joined to it by an arrow and already told what it is given.
+// With `beforeId` it goes between the two: the arrow from `fromId` to `beforeId` becomes two.
+function addNext(fromId, p, beforeId) {
+  const d = deck(),
+    from = byId(fromId);
+  if (!from) return;
+  const given = ((/^output(?:[ \t]*\([^)\n]*\))?:[ \t]*(\S+)/im.exec(from.text || '') || [])[1] || '').trim(),
+    b = stepBody(p, given),
+    it = newBox('Step');
+  it.text = b.text;
+  it.h = b.h;
+  const before = beforeId && byId(beforeId);
+  if (!before) place0(it, { x: from.x + from.w + 70 + it.w / 2, y: from.y + it.h / 2 });
+  commit(() => {
+    if (before) {
+      // between two steps: it takes the place of the one after, which and everything to its right slide over to make room
+      const top = (o) => (o.parent ? top(byId(o.parent)) : o),
+        dx = it.w + 70;
+      d.items.filter((o) => top(o).x >= before.x).forEach((o) => (o.x += dx));
+      it.x = before.x - dx;
+      it.y = before.y;
+      d.links = d.links.filter((l) => !(l.a === fromId && l.b === beforeId)).concat({ a: it.id, b: beforeId });
+    }
+    d.items.push(it);
+    d.links.push({ a: fromId, b: it.id });
+    settle(d, [it]);
+  });
+  select({ kind: 'card', id: it.id });
+  focusTitle();
 }
 function addPrompts(fid, names) {
   const d = deck(),
@@ -138,6 +196,7 @@ function openDetMenu(id, btn) {
   const d = deck(),
     f = byId(id);
   if (!f) return;
+  if (lab(f) === 'Step') return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), true);
   const left = leftOf(d, f);
   if (!left.length) return;
   const have = haveOf(d, f),
@@ -241,7 +300,10 @@ function focusTitle() {
   }
 }
 function buildPalette() {
-  $('startBtn').onclick = () => addBox(undefined, 'Step');
+  $('startBtn').onclick = () => {
+    addBox(undefined, 'Step');
+    fillStep(byId(state.sel.id), stepEntries()[0]); // Read data: "what data do you want to work with?"
+  };
   $('addCard').onclick = () => {
     // next to the selected box (inside the same parent), else on the open canvas
     const s0 = state.sel,

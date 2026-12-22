@@ -131,7 +131,8 @@ function inspector() {
       esc(a.name) +
       '] to [' +
       esc(b.name) +
-      ']</span></div><div class="r"><button class="btn" id="rev">Reverse arrow</button><button class="btn danger" id="del">Delete arrow</button></div><div class="r"><span class="muted" style="text-align:center;white-space:normal">The boxes stay.</span></div>';
+      ']</span></div><div class="r"><button class="btn" id="ins">Insert a step</button><button class="btn" id="rev">Reverse arrow</button><button class="btn danger" id="del">Delete arrow</button></div><div class="r"><span class="muted" style="text-align:center;white-space:normal">The boxes stay.</span></div>';
+    $('ins').onclick = () => openStepMenu($('ins').getBoundingClientRect(), (p) => addNext(a.id, p, b.id));
     $('rev').onclick = () => {
       commit(() => {
         const l = d.links.find((l) => l.a + '>' + l.b === s.key);
