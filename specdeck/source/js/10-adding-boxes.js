@@ -43,25 +43,83 @@ function addIn(fid, deferFocus, label) {
   select({ kind: 'card', id: it.id });
   deferFocus ? setTimeout(focusTitle, 60) : focusTitle();
 }
-// A fresh Process box that is given one step (Group by, Add column, ...) becomes that step itself: a "do:" line names it, then the step's own prompt lines. No box inside a box.
+// What a Step box holds once it is a given step: a "do:" line naming it, then the step's own prompt lines
+// (an empty "input" line is filled with `given`, the name of what the step before hands on).
+function stepBody(p, given) {
+  const body = p.includes('=') ? p.split('=').slice(1).join('=') : '';
+  const lines = (body ? '\n' + body : '').replace(/^(input(?:[ \t]*\([^)\n]*\))?:)[ \t]*$/im, given ? '$1 ' + given : '$1');
+  return { text: 'do: ' + pName(p) + lines, h: 84 + 21 * (1 + body.split('\n').filter(Boolean).length) + 40 }; // title, the lines, and the buttons
+}
+// A fresh Step box that is given a step from the menu (Read data, Group by, ...) becomes that step itself. No box inside a box.
 function fillStep(f, p) {
   const d = deck(),
-    body = p.includes('=') ? p.split('=').slice(1).join('=') : '';
+    b = stepBody(p);
   commit(() =>
     growTracked(d, () => {
-      f.text = 'do: ' + pName(p) + (body ? '\n' + body : '');
-      f.h = Math.max(f.h, 84 + 21 * (1 + body.split('\n').filter(Boolean).length) + 40); // title, the lines, and the buttons
+      f.text = b.text;
+      f.h = Math.max(f.h, b.h);
       settle(d);
     })
   );
   select({ kind: 'card', id: f.id });
   setTimeout(() => startBody(f.id), 30);
 }
+// The steps a Step's menu offers, in keywords.json order (a ">" entry is a box inside, not a step).
+const stepEntries = () => KIT.prompts.step.filter((p) => !p.startsWith('>'));
+// Open a menu of steps at `rect`; `pick` gets the chosen entry.
+function openStepMenu(rect, pick, withCheck) {
+  closeDetMenu();
+  const m = document.createElement('div');
+  m.id = 'detmenu';
+  const list = withCheck ? KIT.prompts.step : stepEntries();
+  m.innerHTML = list.map((p, i) => '<button data-i="' + i + '">' + esc(pName(p)) + '</button>').join('');
+  document.body.appendChild(m);
+  m.style.left = Math.min(rect.left, innerWidth - 250) + 'px';
+  m.style.top = Math.min(rect.bottom + 4, innerHeight - 320) + 'px';
+  m.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    closeDetMenu();
+    pick(list[+b.dataset.i]);
+  });
+}
+// The next step of a chain: a new Step to the right of `fromId`, joined to it by an arrow and already told what it is given.
+// With `beforeId` it goes between the two: the arrow from `fromId` to `beforeId` becomes two.
+function addNext(fromId, p, beforeId) {
+  const d = deck(),
+    from = byId(fromId);
+  if (!from) return;
+  const given = ((/^output(?:[ \t]*\([^)\n]*\))?:[ \t]*(\S+)/im.exec(from.text || '') || [])[1] || '').trim(),
+    b = stepBody(p, given),
+    it = newBox('Step');
+  it.text = b.text;
+  it.h = b.h;
+  const before = beforeId && byId(beforeId);
+  if (!before) place0(it, { x: from.x + from.w + 70 + it.w / 2, y: from.y + it.h / 2 });
+  commit(() => {
+    if (before) {
+      // between two steps: it takes the place of the one after, which and everything to its right slide over to make room
+      const top = (o) => (o.parent ? top(byId(o.parent)) : o),
+        dx = it.w + 70;
+      d.items.filter((o) => top(o).x >= before.x).forEach((o) => (o.x += dx));
+      it.x = before.x - dx;
+      it.y = before.y;
+      d.links = d.links.filter((l) => !(l.a === fromId && l.b === beforeId)).concat({ a: it.id, b: beforeId });
+    }
+    d.items.push(it);
+    d.links.push({ a: fromId, b: it.id });
+    settle(d, [it]);
+  });
+  select({ kind: 'card', id: it.id });
+  focusTitle();
+}
 function addPrompts(fid, names) {
   const d = deck(),
     f = byId(fid);
   if (!f) return;
-  if (names && names.length === 1 && !pBox(names[0]) && f.kind === 'card' && lab(f) === 'Process' && !f.text && !d.items.some((x) => x.parent === f.id) && /^(group by|add column|select columns|filter rows|sort by|pivot table)$/i.test(pName(names[0])))
+  if (names && names.length === 1 && !pBox(names[0]) && f.kind === 'card' && lab(f) === 'Step' && !f.text && !d.items.some((x) => x.parent === f.id) && KIT.stepFamily[pName(names[0]).toLowerCase()])
     return fillStep(f, names[0]);
   const have = new Set(d.items.filter((x) => x.parent === f.id).map((x) => x.name.toLowerCase()));
   const ps = (names || STARTERS[kindFor(f)] || promptsFor(f).filter((p) => !isOpt(p, f))).filter(
@@ -138,6 +196,7 @@ function openDetMenu(id, btn) {
   const d = deck(),
     f = byId(id);
   if (!f) return;
+  if (lab(f) === 'Step') return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), true);
   const left = leftOf(d, f);
   if (!left.length) return;
   const have = haveOf(d, f),
@@ -240,59 +299,11 @@ function focusTitle() {
     startInline(s.id);
   }
 }
-function addStarter() {
-  const r = rectOf(),
-    v = state.v,
-    gap = 90,
-    names = ['Data', 'Process', 'Output'],
-    total = names.length * CW + (names.length - 1) * gap;
-  // an empty deck gets the row in the middle of the window; otherwise it goes below everything already there
-  const old = deck()
-      .items.filter((i) => !i.parent)
-      .map(vr),
-    cx = (r.width / 2 - v.x) / v.k,
-    cy = (r.height / 2 - v.y) / v.k,
-    x0 = Math.round((old.length ? Math.min(...old.map((b) => b.x)) : cx - total / 2) / 10) * 10,
-    y0 = old.length
-      ? Math.ceil((Math.max(...old.map((b) => b.y + b.h)) + gap) / 10) * 10
-      : Math.round((cy - 10) / 10) * 10;
-  const ph = {
-    Question: 'Write your question',
-    Data: 'Name this data',
-    Process: 'Name this process',
-    Output: 'Name this output',
-    Answer: 'Write your answer'
-  };
-  // arrows are saved by title, so a later chain numbers its titles to keep them different
-  const used = new Set(deck().items.map((i) => i.name));
-  let num = 1;
-  const title = (n) => ph[n] + (num > 1 ? ' ' + num : '');
-  while (names.some((n) => used.has(title(n)))) num++;
-  const bs = names.map((n, i) => ({
-    id: nid(),
-    kind: 'card',
-    name: title(n),
-    label: n,
-    ph: true,
-    text: '',
-    x: x0 + i * (CW + gap),
-    y: y0,
-    w: CW,
-    h: 130
-  }));
-  commit(() => {
-    bs.forEach((b) => deck().items.push(b));
-    for (let i = 0; i < bs.length - 1; i++) deck().links.push({ a: bs[i].id, b: bs[i + 1].id });
-  });
-  select(null);
-  if (!old.length) return fit(); // a row of boxes can be wider than the window at 100%
-  const k = Math.min(1, (r.width - 60) / total); // show the new row, not the whole deck
-  state.v = { k, x: r.width / 2 - (x0 + total / 2) * k, y: r.height / 2 - (y0 + 65) * k };
-  applyView();
-}
 function buildPalette() {
-  $('startBtn').onclick = addStarter;
-  $('addChain').onclick = addStarter;
+  $('startBtn').onclick = () => {
+    addBox(undefined, 'Step');
+    fillStep(byId(state.sel.id), stepEntries()[0]); // Read data: "what data do you want to work with?"
+  };
   $('addCard').onclick = () => {
     // next to the selected box (inside the same parent), else on the open canvas
     const s0 = state.sel,

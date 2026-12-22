@@ -4,7 +4,7 @@
   python3 keywords/apply.py           # update prompts.json
   python3 keywords/apply.py --check   # change nothing; exit 1 if prompts.json is out of step with keywords.json
 
-Only the text after ':=' in entries like "Group by:=from: \\ngroup: ..." is touched. Nothing else in prompts.json changes.
+Only the text after ':=' in entries like "Group by:=input (dataframe): \\ngroup: ..." is touched. Nothing else in prompts.json changes.
 """
 import json, re, sys
 from pathlib import Path
@@ -13,15 +13,15 @@ here = Path(__file__).resolve().parent
 path = here.parent / 'prompts.json'
 ops = json.loads((here / 'keywords.json').read_text(encoding='utf-8'))['operations']
 
-ROLES = {'in': ('input', 'from'), 'out': ('output', 'new dataframe')}   # the words js/07-drawing.js and js/12-ai-text.js read (older decks: from, new dataframe)
+ROLES = {'in': 'input', 'out': 'output'}   # the words js/07-drawing.js and js/12-ai-text.js read
 
 def prefill(op):
     for k in op['keywords']:
         role = k.get('role')
         base = re.sub(r'\s*\(.*\)\s*$', '', k['shown']).strip().lower()
-        if role and base not in ROLES[role]:
-            raise SystemExit(f"keywords.json: '{k['shown']}' is read by the tool's code, so it must start with one of {ROLES[role]} (any word in brackets after it is free)")
-        if not role and base in sum(ROLES.values(), ()):
+        if role and base != ROLES[role]:
+            raise SystemExit(f"keywords.json: '{k['shown']}' is read by the tool's code, so it must start with {ROLES[role]} (any word in brackets after it is free)")
+        if not role and base in ROLES.values():
             raise SystemExit(f"keywords.json: '{k['shown']}' is a word the tool's code reads: give it role 'in' or 'out'")
     return _prefill(op)
 
@@ -45,22 +45,13 @@ def walk(x):
     return x
 
 old = path.read_text(encoding='utf-8')
-new_obj = walk(json.loads(old))
-# prompts.json is written with a fixed style: reuse the old text and swap only the changed strings
-new = old
-def swap(o, n):
-    global new
-    if isinstance(o, list):
-        for x, y in zip(o, n):
-            swap(x, y)
-    elif isinstance(o, dict):
-        for k in o:
-            swap(o[k], n[k])
-    elif isinstance(o, str) and o != n:
-        a, b = json.dumps(o, ensure_ascii=False), json.dumps(n, ensure_ascii=False)
-        assert a in new or b in new, 'cannot find the old text to replace'
-        new = new.replace(a, b)
-swap(json.loads(old), new_obj)
+kit = walk(json.loads(old))
+# the Step menu (the "*" button on a Step box) is every step in keywords.json, in its order
+kit['prompts']['step'] = [name + ':=' + prefill(op) if op['prefill'] and op['keywords'] else name + ':' for name, op in ops.items()] + ['>Check']
+# colour of a Step box: by the library its "do:" function comes from
+FAMILY = {'pandas': 'pandas', 'sklearn': 'scikit-learn', 'altair': 'altair', 'keras': 'keras'}
+kit['stepFamily'] = {name.lower(): FAMILY.get(op['library'].split('.')[0], 'other') for name, op in ops.items()}
+new = json.dumps(kit, indent=1, ensure_ascii=False)
 if '--check' in sys.argv:
     print('prompts.json is in step with keywords.json' if new == old else 'prompts.json is OUT of step: run keywords/apply.py')
     sys.exit(0 if new == old else 1)

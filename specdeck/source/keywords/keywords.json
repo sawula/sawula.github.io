@@ -1,6 +1,33 @@
 {
   "_about": "Edit this file. It says which keywords each step's box starts with, and what library parameter each one stands for. 'shown' is the exact word students see and the AI reads (keep it a plain, exact name). 'maps_to' is the library parameter it feeds, or null when it is a Spec Deck idea. 'role': 'in' or 'out' marks the two keywords the tool's code reads to draw arrow names and order the code: their first word must be input (older: from) or output (older: new dataframe), any word in brackets after it is free. 'prefill': false means the step gets no pre-filled lines (the library parameters are only listed in the report). After editing run: python3 keywords/apply.py   (writes prompts.json), then keywords/report.py.",
   "operations": {
+    "Read data": {
+      "library": "pandas.read_csv",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "source",
+          "maps_to": "filepath_or_buffer",
+          "help": "a file name or web address"
+        },
+        {
+          "shown": "one row is a",
+          "maps_to": null,
+          "help": "what one row of the data stands for"
+        },
+        {
+          "shown": "dtypes",
+          "maps_to": "dtype",
+          "help": "the type of each column"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data frame the data is loaded into",
+          "role": "out"
+        }
+      ]
+    },
     "Group by": {
       "library": "pandas.DataFrame.groupby",
       "prefill": true,
@@ -39,9 +66,10 @@
       "prefill": true,
       "keywords": [
         {
-          "shown": "dataframe",
+          "shown": "input (dataframe)",
           "maps_to": null,
-          "help": "the data frame that gets the new column"
+          "help": "the data frame that gets the new column",
+          "role": "in"
         },
         {
           "shown": "new column",
@@ -57,6 +85,12 @@
           "shown": "rule",
           "maps_to": null,
           "help": "how each value is worked out"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of what this step makes (leave the same name to change the data frame in place)",
+          "role": "out"
         }
       ]
     },
@@ -98,6 +132,113 @@
         }
       ]
     },
+    "Select columns": {
+      "library": "pandas.DataFrame.filter",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame this step starts from",
+          "role": "in"
+        },
+        {
+          "shown": "columns",
+          "maps_to": "items",
+          "help": "the columns to keep"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of what this step makes",
+          "role": "out"
+        }
+      ]
+    },
+    "Filter rows": {
+      "library": "pandas.DataFrame.query",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame this step starts from",
+          "role": "in"
+        },
+        {
+          "shown": "rule",
+          "maps_to": "expr",
+          "help": "which rows to keep"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of what this step makes",
+          "role": "out"
+        }
+      ]
+    },
+    "Sort by": {
+      "library": "pandas.DataFrame.sort_values",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame this step starts from",
+          "role": "in"
+        },
+        {
+          "shown": "by",
+          "maps_to": "by",
+          "help": "the column(s) to sort on"
+        },
+        {
+          "shown": "order",
+          "maps_to": "ascending",
+          "help": "smallest first or largest first"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of what this step makes",
+          "role": "out"
+        }
+      ]
+    },
+    "Merge": {
+      "library": "pandas.DataFrame.merge",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame to keep all rows of",
+          "role": "in"
+        },
+        {
+          "shown": "merge with",
+          "maps_to": "right",
+          "help": "the other data frame"
+        },
+        {
+          "shown": "join on",
+          "maps_to": "on",
+          "help": "the column(s) that match up"
+        },
+        {
+          "shown": "rows with no match",
+          "maps_to": "how",
+          "help": "what to do with rows that find no partner: keep, drop"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of what this step makes",
+          "role": "out"
+        }
+      ]
+    },
     "Descriptive statistics": {
       "library": "pandas.DataFrame.describe",
       "prefill": true,
@@ -121,20 +262,75 @@
         }
       ]
     },
-    "Select columns": {
-      "library": "pandas.DataFrame.filter",
-      "prefill": false,
-      "keywords": []
+    "Show a table": {
+      "library": "pandas.DataFrame.head",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame to show",
+          "role": "in"
+        },
+        {
+          "shown": "columns to show",
+          "maps_to": null,
+          "help": "which columns"
+        },
+        {
+          "shown": "rows to show",
+          "maps_to": "n",
+          "help": "how many rows"
+        }
+      ]
     },
-    "Filter rows": {
-      "library": "pandas.DataFrame.query",
-      "prefill": false,
-      "keywords": []
-    },
-    "Sort by": {
-      "library": "pandas.DataFrame.sort_values",
-      "prefill": false,
-      "keywords": []
+    "Model": {
+      "library": "sklearn.linear_model.LinearRegression",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame the model learns from",
+          "role": "in"
+        },
+        {
+          "shown": "features",
+          "maps_to": null,
+          "help": "the columns it predicts from"
+        },
+        {
+          "shown": "target",
+          "maps_to": null,
+          "help": "the column it predicts"
+        },
+        {
+          "shown": "hyperparameters",
+          "maps_to": null,
+          "help": "settings of the model"
+        },
+        {
+          "shown": "fit",
+          "maps_to": null,
+          "help": "how to train it"
+        },
+        {
+          "shown": "predict",
+          "maps_to": null,
+          "help": "what to predict"
+        },
+        {
+          "shown": "evaluate",
+          "maps_to": null,
+          "help": "how to judge it"
+        },
+        {
+          "shown": "output (model)",
+          "maps_to": null,
+          "help": "name of the trained model",
+          "role": "out"
+        }
+      ]
     }
   }
 }

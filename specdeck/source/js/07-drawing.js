@@ -45,7 +45,7 @@ const foot = (d, it) =>
   '<button class="fdet" data-add="1" title="Add a box inside">' +
   BOXPLUS +
   '</button></div>';
-// A big block shows its kind before its title ("PROCESS · Rank countries"); a box inside one of the same kind does not repeat it.
+// A big block shows its kind before its title ("STEP · Rank countries"); a box inside one of the same kind does not repeat it.
 // Box text with the words a prompt fills in (group:, select:, ...) in italics; the text itself stays plain.
 const PROMPT_WORDS = new Set(
   Object.values(KIT.prompts)
@@ -61,14 +61,14 @@ const PROMPT_WORDS = new Set(
           .matchAll(/^\s*([A-Za-z][\w ]*?)(?:\s*\([^)\n]*\))?:/gm)
       ].map((m) => m[1].toLowerCase())
     )
-    .concat('result', 'from', 'new dataframe', 'do') // older decks; do: names the step in a Process box
+    .concat('do') // do: names the step in a Step box
 );
 const plainHTML = (t) =>
   esc(t).replace(/^(\s*(?:• )?)([A-Za-z][\w ]*?)(\s*\([^)\n]*\))?:/gm, (all, pre, w, br) =>
     PROMPT_WORDS.has(w.toLowerCase()) ? pre + '<em>' + w + (br || '') + ':</em>' : all
   );
 // Two or more "• name: definition" lines in a row show as two aligned columns. The text itself stays as typed.
-// The name is one word, or one of the prompt words that has a space ("new dataframe", "new column").
+// The name is one word, or one of the prompt words that has a space ("new column", "one row is a").
 // Letters may carry accents (black_résumés). A definition with " | " in it is split into more columns: "• coins: n = 10 | p = 0.5".
 const COLUMN_LINE = /^[ \t]*• ([\p{L}_][\p{L}\p{N}_ ]*):[ \t]+(\S.*)$/u;
 const isColumnName = (w) => !w.includes(' ') || PROMPT_WORDS.has(w.toLowerCase());
@@ -133,15 +133,22 @@ function cardKind(it, d) {
     p = it.parent && d.items.find((i) => i.id === it.parent);
   return p && showLab(p) === l ? '' : l;
 }
-// ----- burger view: a folded Process box (or a step inside one) drawn as a burger, a folded Data or Output box as an IN or OUT tile;
+// ----- burger view: a folded Step box (or a step inside a Step box) drawn as a burger, what comes in on top and what goes out below;
 // a view only, nothing in the deck changes except where boxes sit to make room -----
 function isBurger(it, d) {
-  if (!state.burgers || !it.collapsed) return false;
-  if (lab(it) === 'Process') return true;
+  if (!state.burgers || !it.collapsed || ioKind(it)) return false;
+  if (lab(it) === 'Step') return true;
   const p = it.parent && d.items.find((i) => i.id === it.parent);
-  return !!p && lab(p) === 'Process';
+  return !!p && lab(p) === 'Step';
 }
-const ioKind = (it) => (state.burgers && it.collapsed ? { Data: 'in', Output: 'out' }[lab(it)] || '' : '');
+// a folded Step at the edge of a chain is a tile: IN where nothing is handed to it, OUT where it hands nothing on
+function ioKind(it) {
+  const d = deck();
+  if (!d || !state.burgers || !it.collapsed || it.parent || lab(it) !== 'Step') return '';
+  const handsIn = d.links.some((l) => l.b === it.id),
+    handsOn = d.links.some((l) => l.a === it.id);
+  return handsOn && !handsIn ? 'in' : handsIn && !handsOn ? 'out' : '';
+}
 const BURGER_W = 300;
 // title above (a box with steps), a pill bun on top, one patty per step, a pill bun below
 function burgerSize(it) {
@@ -176,9 +183,9 @@ function burgerHTML(it, d, h) {
     h
   );
 }
-// burger view: an open Process box is a big burger, a wide top bun above its steps and a wide bottom bun below them
+// burger view: an open Step box is a big burger, a wide top bun above its steps and a wide bottom bun below them
 function bigBuns(it, d) {
-  if (!state.burgers || lab(it) !== 'Process') return '';
+  if (!state.burgers || lab(it) !== 'Step') return '';
   const { inn, out } = burgerNames(d, it);
   return (
     '<div class="bigbun top">' + (inn.length ? 'input: ' + esc(inn.join(', ')) : '&nbsp;') + '</div>' +
@@ -191,15 +198,14 @@ function ioHTML(it, h) {
     (ioKind(it) === 'in' ? 'IN' : 'OUT') + '</b><span class="ioN">' + esc(dn(it)) + '</span></div>' + h
   );
 }
-const inOut = (l) => (state.burgers ? { Data: 'IN', Output: 'OUT' }[l] || l : l); // burger view calls Data IN and Output OUT
 function itemHTML(it, d) {
   const h = isSel(it) ? handles(it) : '',
-    l = inOut(showLab(it));
+    l = showLab(it);
   if (it.kind === 'frame') {
     const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
     if (it.collapsed) {
-      if (isBurger(it, d)) return burgerHTML(it, d, h);
       if (ioKind(it)) return ioHTML(it, h);
+      if (isBurger(it, d)) return burgerHTML(it, d, h);
       return (
         '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
         (meta || '&nbsp;') +
@@ -234,8 +240,8 @@ function itemHTML(it, d) {
     );
   }
   if (it.collapsed) {
-    if (isBurger(it, d)) return burgerHTML(it, d, h);
     if (ioKind(it)) return ioHTML(it, h);
+    if (isBurger(it, d)) return burgerHTML(it, d, h);
     const meta = [it.step ? 'step ' + it.step : '', l ? esc(l) : ''].filter(Boolean).join(' · ');
     return (
       '<div class="ctile"><button class="tgl" data-toggle="1" title="Expand">▸</button><div class="cn"><div class="tg">' +
@@ -254,7 +260,7 @@ function itemHTML(it, d) {
     (colbl ? ' ci' : '') +
     '">' +
     (it.step || cardKind(it, d)
-      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(inOut(cardKind(it, d))) + '</div>'
+      ? '<div class="tg">' + (it.step ? '<span class="stp">' + esc(it.step) + '</span>' : '') + esc(cardKind(it, d)) + '</div>'
       : colbl
         ? '<div class="tg">&nbsp;</div>'
         : '') +
@@ -304,8 +310,9 @@ function renderCanvas() {
       (isSel(it) ? ' sel' : '') +
       (it.kind === 'card' && !it.collapsed && canAdd(it) ? ' hd' : '') +
       (isBurger(it, d) ? ' burger' : '') +
-      (state.burgers && it.kind === 'frame' && !it.collapsed && lab(it) === 'Process' ? ' bare' : '') + // burger view: an open Process box shows only its steps
-      (ioKind(it) ? ' io ' + ioKind(it) : '');
+      (ioKind(it) ? ' io ' + ioKind(it) : '') +
+      (state.burgers && it.kind === 'frame' && !it.collapsed && lab(it) === 'Step' ? ' bare' : '') + // burger view: an open Step box shows only its steps
+      '';
     place(it, el);
     el.style.background = isBurger(it, d) || ioKind(it) ? '' : it.kind === 'card' || it.collapsed ? colorOf(it) : '';
     el.innerHTML = itemHTML(it, d);
@@ -331,9 +338,8 @@ function edge(r, toward) {
   return { x: c.x + dx * t, y: c.y + dy * t };
 }
 // ----- names on arrows: what one box hands to the next, read from what is already typed -----
-const OUT_WORD = /^(new[ _]dataframe|output)$/i,
-  IN_WORD = /^(from|input|data)$/i,
-  BOTH_WORD = /^dataframe$/i; // Add column changes a data frame: it comes in and goes out
+const OUT_WORD = /^output$/i,
+  IN_WORD = /^input$/i;
 // {made, used}: the names in one box, from "word: name" lines (the name may be on the next line) or a box titled by the word
 function namesIn(it) {
   const made = [],
@@ -343,12 +349,12 @@ function namesIn(it) {
     const n = (value.trim().match(/^[A-Za-z_]\w*/) || [])[0];
     if (!n) return;
     if (OUT_WORD.test(word)) outOnly.push(n);
-    if (OUT_WORD.test(word) || BOTH_WORD.test(word)) made.push(n);
-    if (IN_WORD.test(word) || BOTH_WORD.test(word)) used.push(n);
+    if (OUT_WORD.test(word)) made.push(n);
+    if (IN_WORD.test(word)) used.push(n);
   };
   const lines = (it.text || '').split('\n');
   lines.forEach((line, i) => {
-    const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z_ ]+?)\s*(?:\([^)]*\))?\s*:\s*(.*)$/); // \"output (dataframe): name\": the bracket names the type
+    const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z_ ]+?)\s*(?:\([^)]*\))?\s*:\s*(.*)$/); // "output (dataframe): name": the parentheses name the type
     const next = lines[i + 1] || '';
     if (m) put(m[1], m[2] || (next.includes(':') ? '' : next)); // an empty field does not take the next field's word
   });
@@ -457,7 +463,7 @@ function renderLinks() {
       cb = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
     let p = edge(ra, cb),
       q = edge(rb, ca);
-    const big = (x) => state.burgers && x.kind === 'frame' && !x.collapsed && lab(x) === 'Process'; // an open Process box in burger view: wide buns just outside its edges
+    const big = (x) => state.burgers && x.kind === 'frame' && !x.collapsed && lab(x) === 'Step'; // an open Step box in burger view: wide buns just outside its edges
     const bg = isBurger(a, d) || isBurger(b, d) || big(a) || big(b); // burger view: the arrow leaves the bottom bun and enters the top bun, and the buns carry the names
     if (isBurger(a, d) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h - 14 };
     if (isBurger(b, d) && ra.x + ra.w <= rb.x) q = { x: rb.x, y: rb.y + (b.kind === 'frame' ? 39 : 14) };
