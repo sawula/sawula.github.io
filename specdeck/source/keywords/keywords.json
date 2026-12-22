@@ -639,6 +639,129 @@
           "help": "its hyperparameters"
         }
       ]
+    },
+    "Neural network": {
+      "library": "keras.models.Sequential",
+      "kind": "MODEL",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data the network learns from (the training rows)",
+          "role": "in"
+        },
+        {
+          "shown": "features",
+          "maps_to": null,
+          "help": "the columns (or images) it predicts from"
+        },
+        {
+          "shown": "target",
+          "maps_to": null,
+          "help": "the column it predicts"
+        },
+        {
+          "shown": "loss",
+          "maps_to": null,
+          "help": "e.g. binary_crossentropy, sparse_categorical_crossentropy, mse"
+        },
+        {
+          "shown": "optimizer",
+          "maps_to": null,
+          "help": "e.g. adam, sgd"
+        },
+        {
+          "shown": "epochs",
+          "maps_to": null,
+          "help": "how many passes through the training rows"
+        },
+        {
+          "shown": "batch_size",
+          "maps_to": null,
+          "help": "rows per step"
+        },
+        {
+          "shown": "output (model)",
+          "maps_to": null,
+          "help": "name of the trained network",
+          "role": "out"
+        }
+      ]
+    },
+    "Dense": {
+      "library": "keras.layers.Dense",
+      "kind": "MODEL",
+      "parent": "Neural network",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "units",
+          "maps_to": "units",
+          "help": "how many neurons"
+        },
+        {
+          "shown": "activation",
+          "maps_to": "activation",
+          "help": "e.g. relu, sigmoid, softmax"
+        }
+      ]
+    },
+    "Dropout": {
+      "library": "keras.layers.Dropout",
+      "kind": "MODEL",
+      "parent": "Neural network",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "rate",
+          "maps_to": "rate",
+          "help": "fraction switched off in training, e.g. 0.2"
+        }
+      ]
+    },
+    "Conv2D": {
+      "library": "keras.layers.Conv2D",
+      "kind": "MODEL",
+      "parent": "Neural network",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "filters",
+          "maps_to": "filters",
+          "help": "how many filters"
+        },
+        {
+          "shown": "kernel_size",
+          "maps_to": "kernel_size",
+          "help": "filter size, e.g. 3"
+        },
+        {
+          "shown": "activation",
+          "maps_to": "activation",
+          "help": "e.g. relu"
+        }
+      ]
+    },
+    "MaxPooling2D": {
+      "library": "keras.layers.MaxPooling2D",
+      "kind": "MODEL",
+      "parent": "Neural network",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "pool_size",
+          "maps_to": "pool_size",
+          "help": "e.g. 2"
+        }
+      ]
+    },
+    "Flatten": {
+      "library": "keras.layers.Flatten",
+      "kind": "MODEL",
+      "parent": "Neural network",
+      "prefill": true,
+      "keywords": []
     }
   }
 }

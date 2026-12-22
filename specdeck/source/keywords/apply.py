@@ -52,6 +52,9 @@ EMOJI = {'DATA': '🟦', 'PREPROCESS': '🟩', 'SUMMARIZE': '🟨', 'MODEL': '�
 for kind in spec['kinds']:
     kit['prompts'].pop(kind.lower(), None)
 kit['prompts'].pop('step', None)
+for op in ops.values():
+    if op.get('parent'):
+        kit['prompts'].pop(op['parent'].lower(), None)
 steps = {n: op for n, op in ops.items() if not op.get('parent')}   # a step with a "parent" is a part of that step (a box inside it), not a step of its own
 used = [k for k in spec['kinds'] if any(op['kind'] == k for op in steps.values())]
 for kind in used:
