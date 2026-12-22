@@ -1,8 +1,16 @@
 {
-  "_about": "Edit this file. It says which keywords each step's box starts with, and what library parameter each one stands for. 'shown' is the exact word students see and the AI reads (keep it a plain, exact name). 'maps_to' is the library parameter it feeds, or null when it is a Spec Deck idea. 'role': 'in' or 'out' marks the two keywords the tool's code reads to draw arrow names and order the code: their first word must be input (older: from) or output (older: new dataframe), any word in brackets after it is free. 'prefill': false means the step gets no pre-filled lines (the library parameters are only listed in the report). After editing run: python3 keywords/apply.py   (writes prompts.json), then keywords/report.py.",
+  "_about": "Edit this file. It says which keywords each step's box starts with, and what library parameter each one stands for. 'shown' is the exact word students see and the AI reads (keep it a plain, exact name). 'maps_to' is the library parameter it feeds, or null when it is a Spec Deck idea. 'role': 'in' or 'out' marks the two keywords the tool's code reads to draw arrow names and order the code: their first word must be input (older: from) or output (older: new dataframe), any word in brackets after it is free. 'prefill': false means the step gets no pre-filled lines (the library parameters are only listed in the report). After editing run: python3 keywords/apply.py   (writes prompts.json), then keywords/report.py. 'kinds' lists the kinds of step in order with the colour of each; every step has one 'kind' (the small header on its box and its colour).",
+  "kinds": {
+    "DATA": "#a8cdf4",
+    "PREPROCESS": "#9fe0d6",
+    "SUMMARIZE": "#fbe08a",
+    "MODEL": "#f4b8a0",
+    "CHART": "#b4e29a"
+  },
   "operations": {
     "Read data": {
       "library": "pandas.read_csv",
+      "kind": "DATA",
       "prefill": true,
       "keywords": [
         {
@@ -30,6 +38,7 @@
     },
     "Group by": {
       "library": "pandas.DataFrame.groupby",
+      "kind": "SUMMARIZE",
       "prefill": true,
       "keywords": [
         {
@@ -63,6 +72,7 @@
     },
     "Add column": {
       "library": "pandas.DataFrame.assign",
+      "kind": "PREPROCESS",
       "prefill": true,
       "keywords": [
         {
@@ -96,6 +106,7 @@
     },
     "Pivot table": {
       "library": "pandas.pivot_table",
+      "kind": "SUMMARIZE",
       "prefill": true,
       "keywords": [
         {
@@ -134,6 +145,7 @@
     },
     "Select columns": {
       "library": "pandas.DataFrame.filter",
+      "kind": "PREPROCESS",
       "prefill": true,
       "keywords": [
         {
@@ -157,6 +169,7 @@
     },
     "Filter rows": {
       "library": "pandas.DataFrame.query",
+      "kind": "PREPROCESS",
       "prefill": true,
       "keywords": [
         {
@@ -180,6 +193,7 @@
     },
     "Sort by": {
       "library": "pandas.DataFrame.sort_values",
+      "kind": "PREPROCESS",
       "prefill": true,
       "keywords": [
         {
@@ -208,6 +222,7 @@
     },
     "Merge": {
       "library": "pandas.DataFrame.merge",
+      "kind": "PREPROCESS",
       "prefill": true,
       "keywords": [
         {
@@ -241,6 +256,7 @@
     },
     "Descriptive statistics": {
       "library": "pandas.DataFrame.describe",
+      "kind": "SUMMARIZE",
       "prefill": true,
       "keywords": [
         {
@@ -264,6 +280,7 @@
     },
     "Show a table": {
       "library": "pandas.DataFrame.head",
+      "kind": "SUMMARIZE",
       "prefill": true,
       "keywords": [
         {
@@ -286,6 +303,7 @@
     },
     "Model": {
       "library": "sklearn.linear_model.LinearRegression",
+      "kind": "MODEL",
       "prefill": true,
       "keywords": [
         {

@@ -353,24 +353,24 @@
  "optional": [
   "check"
  ],
- "family": {
-  "pandas": "#a8cdf4",
-  "scikit-learn": "#fbe08a",
-  "altair": "#b4e29a",
-  "keras": "#9fe0d6",
-  "other": "#e9edf2"
+ "kinds": {
+  "DATA": "#a8cdf4",
+  "PREPROCESS": "#9fe0d6",
+  "SUMMARIZE": "#fbe08a",
+  "MODEL": "#f4b8a0",
+  "CHART": "#b4e29a"
  },
- "stepFamily": {
-  "read data": "pandas",
-  "group by": "pandas",
-  "add column": "pandas",
-  "pivot table": "pandas",
-  "select columns": "pandas",
-  "filter rows": "pandas",
-  "sort by": "pandas",
-  "merge": "pandas",
-  "descriptive statistics": "pandas",
-  "show a table": "pandas",
-  "model": "scikit-learn"
+ "stepKind": {
+  "read data": "DATA",
+  "group by": "SUMMARIZE",
+  "add column": "PREPROCESS",
+  "pivot table": "SUMMARIZE",
+  "select columns": "PREPROCESS",
+  "filter rows": "PREPROCESS",
+  "sort by": "PREPROCESS",
+  "merge": "PREPROCESS",
+  "descriptive statistics": "SUMMARIZE",
+  "show a table": "SUMMARIZE",
+  "model": "MODEL"
  }
 }
