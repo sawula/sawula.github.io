@@ -70,23 +70,38 @@ function fillStep(f, p) {
 // The steps of one kind, in keywords.json order (a ">" entry is a box inside, not a step).
 const kindOf = (p) => KIT.stepKind[pName(p).toLowerCase()];
 const stepsOfKind = (kind) => KIT.prompts[kind.toLowerCase()].filter((p) => !p.startsWith('>'));
-// Open a menu of steps at `rect`; `pick` gets the chosen entry. With a `kind` it lists that kind's steps (and Check); without, every step under its kind.
+// Open a menu of steps at `rect`; `pick` gets the chosen entry. With a `kind` it lists that kind's steps (and Check);
+// without, it first asks for the kind, then lists that kind's steps in the same menu.
 function openStepMenu(rect, pick, kind) {
   closeDetMenu();
-  const m = document.createElement('div'),
-    list = [];
+  const m = document.createElement('div');
+  let list = [];
   m.id = 'detmenu';
-  m.innerHTML = (kind ? [kind] : Object.keys(KIT.kinds).filter((k) => KIT.prompts[k.toLowerCase()]))
-    .map((k) => (kind ? '' : '<div class="gh">' + esc(k) + '</div>') + (kind ? KIT.prompts[k.toLowerCase()] : stepsOfKind(k)).map((p) => '<button data-i="' + (list.push(p) - 1) + '">' + esc(pName(p)) + '</button>').join(''))
-    .join('');
+  const item = (p) => '<button data-i="' + (list.push(p) - 1) + '">' + esc(pName(p)) + '</button>',
+    place = () => (m.style.top = Math.max(8, Math.min(rect.bottom + 4, innerHeight - m.offsetHeight - 8)) + 'px'),
+    showKinds = () => {
+      m.innerHTML = Object.keys(KIT.kinds)
+        .filter((k) => KIT.prompts[k.toLowerCase()])
+        .map((k) => '<button data-kind="' + esc(k) + '">' + esc(k) + ' ›</button>')
+        .join('');
+      place();
+    },
+    showSteps = (k, steps) => {
+      list = [];
+      m.innerHTML = (kind ? '' : '<button class="gh" data-back>‹ ' + esc(k) + '</button>') + steps.map(item).join('');
+      place();
+    };
   document.body.appendChild(m);
   m.style.left = Math.min(rect.left, innerWidth - 250) + 'px';
-  m.style.top = Math.min(rect.bottom + 4, innerHeight - 320) + 'px';
+  if (kind) showSteps(kind, KIT.prompts[kind.toLowerCase()]);
+  else showKinds();
   m.addEventListener('pointerdown', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     e.preventDefault();
     e.stopPropagation();
+    if (b.dataset.kind) return showSteps(b.dataset.kind, stepsOfKind(b.dataset.kind));
+    if ('back' in b.dataset) return showKinds();
     closeDetMenu();
     pick(list[+b.dataset.i]);
   });
