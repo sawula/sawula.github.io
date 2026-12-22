@@ -215,9 +215,9 @@ function endDrag(e) {
     if (to && to !== dr.from && !deck().links.some((l) => l.a === dr.from.id && l.b === to.id)) {
       commit(() => deck().links.push({ a: dr.from.id, b: to.id }));
       select({ kind: 'link', key: dr.from.id + '>' + to.id });
-    } else if (!to && lab(dr.from) === 'Step') {
-      // let go on empty canvas (or just clicked the handle): which step comes next?
-      openStepMenu({ left: e.clientX, bottom: e.clientY }, (p) => addNext(dr.from.id, p));
+    } else if ((!to || to === dr.from) && lab(dr.from) === 'Step') {
+      // let go on empty canvas, or just clicked the handle: a new step comes next
+      addBlankNext(dr.from.id);
     }
   }
 }
@@ -276,8 +276,33 @@ cv.addEventListener('dblclick', (e) => {
 });
 
 // A card grows to fit what is written in it (never shrinks): boxes below it in the same group slide down, parents stretch.
+// A table in a box (see textHTML) gets the width it needs, so its rows stay on one line. Boxes to its right slide over.
+const MAX_CARD_W = 560;
+function widenForTable(it) {
+  const el = els.get(it.id),
+    bd = el && el.querySelector('.bd');
+  if (!bd) return false;
+  let extra = 0;
+  bd.querySelectorAll('.cols').forEach((t) => {
+    const w0 = t.style.width;
+    t.style.width = 'max-content';
+    extra = Math.max(extra, t.offsetWidth - bd.clientWidth);
+    t.style.width = w0;
+  });
+  const dx = Math.min(it.w + Math.ceil(extra) + 2, MAX_CARD_W) - it.w;
+  if (extra <= 0 || dx <= 0) return false;
+  const d = deck(),
+    right = it.x + it.w;
+  d.items.filter((o) => !o.parent && o !== it && o.x >= right).forEach((o) => (o.x += dx));
+  it.w += dx;
+  return true;
+}
 function fitCard(it, live) {
   if (!it || it.kind !== 'card') return;
+  if (!it.parent && widenForTable(it)) {
+    renderAll();
+    live = false;
+  }
   const el = els.get(it.id),
     inn = el && el.querySelector('.in'),
     last = inn && inn.lastElementChild;
@@ -394,6 +419,7 @@ function startBody(id) {
     if (snap() !== before) pushHist(before);
     save();
     renderAll();
+    fitCard(it); // a table in the text widens the box; the text may also need a taller one
   });
 }
 // Rename a box in place: edit its title where it sits on the canvas.

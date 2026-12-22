@@ -1,0 +1,5021 @@
+{
+"summary": {
+"handbook": {
+"cells": 1145,
+"cells_not_parsed": 2,
+"calls": {
+"not planned": 604,
+"missing": 608,
+"add": 1286,
+"step": 94,
+"python": 104
+},
+"distinct": {
+"not planned": 68,
+"missing": 111,
+"add": 219,
+"step": 8,
+"python": 42
+}
+},
+"data8": {
+"cells": 1080,
+"cells_not_parsed": 2,
+"calls": {
+"add": 1950,
+"not planned": 312,
+"missing": 88,
+"python": 16
+},
+"distinct": {
+"add": 67,
+"not planned": 15,
+"missing": 16,
+"python": 7
+}
+}
+},
+"books": {
+"handbook": [
+{
+"name": "matplotlib.pyplot.plot",
+"kind": "function",
+"count": 77,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.plot",
+"in": "02.07-Fancy-Indexing.ipynb"
+},
+{
+"name": ".plot",
+"kind": "method",
+"count": 76,
+"status": "missing",
+"library": "",
+"path": ".plot",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": ".fit",
+"kind": "method",
+"count": 69,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.fit",
+"in": "04.03-Errorbars.ipynb"
+},
+{
+"name": "matplotlib.pyplot.subplots",
+"kind": "function",
+"count": 67,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.subplots",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": "matplotlib.pyplot.scatter",
+"kind": "function",
+"count": 65,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.scatter",
+"in": "02.07-Fancy-Indexing.ipynb"
+},
+{
+"name": "numpy.linspace",
+"kind": "function",
+"count": 59,
+"status": "add",
+"library": "numpy",
+"path": "numpy.linspace",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": ".text",
+"kind": "method",
+"count": 52,
+"status": "missing",
+"library": "",
+"path": ".text",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": "numpy.array",
+"kind": "function",
+"count": 50,
+"status": "add",
+"library": "numpy",
+"path": "numpy.array",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "numpy.sin",
+"kind": "function",
+"count": 47,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sin",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": ".predict",
+"kind": "method",
+"count": 46,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.predict",
+"in": "04.03-Errorbars.ipynb"
+},
+{
+"name": ".scatter",
+"kind": "method",
+"count": 42,
+"status": "missing",
+"library": "",
+"path": ".scatter",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "pandas.DataFrame",
+"kind": "function",
+"count": 41,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame",
+"in": "03.01-Introducing-Pandas-Objects.ipynb"
+},
+{
+"name": "numpy.arange",
+"kind": "function",
+"count": 38,
+"status": "add",
+"library": "numpy",
+"path": "numpy.arange",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": ".axis",
+"kind": "method",
+"count": 37,
+"status": "missing",
+"library": "",
+"path": ".axis",
+"in": "04.06-Customizing-Legends.ipynb"
+},
+{
+"name": "pandas.Series",
+"kind": "function",
+"count": 34,
+"status": "add",
+"library": "pandas",
+"path": "pandas.Series",
+"in": "03.01-Introducing-Pandas-Objects.ipynb"
+},
+{
+"name": ".savefig",
+"kind": "method",
+"count": 34,
+"status": "missing",
+"library": "",
+"path": ".savefig",
+"in": "04.00-Introduction-To-Matplotlib.ipynb"
+},
+{
+"name": ".ravel",
+"kind": "method",
+"count": 32,
+"status": "add",
+"library": "numpy",
+"path": "numpy.ravel",
+"in": "04.05-Histograms-and-Binnings.ipynb"
+},
+{
+"name": ".reshape",
+"kind": "method",
+"count": 29,
+"status": "add",
+"library": "numpy",
+"path": "numpy.reshape",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": "matplotlib.pyplot.style.use",
+"kind": "function",
+"count": 29,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.style.use",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": ".sum",
+"kind": "method",
+"count": 27,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.sum",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": ".head",
+"kind": "method",
+"count": 27,
+"status": "step",
+"library": "pandas",
+"path": "pandas.DataFrame.head",
+"in": "03.07-Merge-and-Join.ipynb"
+},
+{
+"name": "numpy.cos",
+"kind": "function",
+"count": 26,
+"status": "add",
+"library": "numpy",
+"path": "numpy.cos",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.random.RandomState",
+"kind": "function",
+"count": 25,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.random.RandomState",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": ".imshow",
+"kind": "method",
+"count": 25,
+"status": "missing",
+"library": "",
+"path": ".imshow",
+"in": "04.07-Customizing-Colorbars.ipynb"
+},
+{
+"name": ".mean",
+"kind": "method",
+"count": 24,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.mean",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "matplotlib.pyplot.axis",
+"kind": "function",
+"count": 23,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.axis",
+"in": "04.01-Simple-Line-Plots.ipynb"
+},
+{
+"name": ".set_title",
+"kind": "method",
+"count": 23,
+"status": "missing",
+"library": "",
+"path": ".set_title",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "matplotlib.pyplot.figure",
+"kind": "function",
+"count": 22,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.figure",
+"in": "04.00-Introduction-To-Matplotlib.ipynb"
+},
+{
+"name": "matplotlib.pyplot.axes",
+"kind": "function",
+"count": 22,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.axes",
+"in": "04.01-Simple-Line-Plots.ipynb"
+},
+{
+"name": "matplotlib.pyplot.ylabel",
+"kind": "function",
+"count": 21,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.ylabel",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": ".set",
+"kind": "method",
+"count": 20,
+"status": "python",
+"library": "",
+"path": ".set",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": ".fit_transform",
+"kind": "method",
+"count": 20,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.fit_transform",
+"in": "04.07-Customizing-Colorbars.ipynb"
+},
+{
+"name": ".subplots_adjust",
+"kind": "method",
+"count": 20,
+"status": "missing",
+"library": "",
+"path": ".subplots_adjust",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": ".groupby",
+"kind": "method",
+"count": 19,
+"status": "step",
+"library": "pandas",
+"path": "pandas.DataFrame.groupby",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": ".randn",
+"kind": "method",
+"count": 19,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.randn",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": "numpy.random.default_rng",
+"kind": "function",
+"count": 18,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.default_rng",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": "matplotlib.pyplot.colorbar",
+"kind": "function",
+"count": 18,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.colorbar",
+"in": "02.05-Computation-on-arrays-broadcasting.ipynb"
+},
+{
+"name": ".format",
+"kind": "method",
+"count": 18,
+"status": "python",
+"library": "",
+"path": ".format",
+"in": "03.06-Concat-And-Append.ipynb"
+},
+{
+"name": "matplotlib.pyplot.xlabel",
+"kind": "function",
+"count": 17,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.xlabel",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": ".set_major_formatter",
+"kind": "method",
+"count": 17,
+"status": "missing",
+"library": "",
+"path": ".set_major_formatter",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": ".rand",
+"kind": "method",
+"count": 16,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.rand",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": "matplotlib.pyplot.NullFormatter",
+"kind": "function",
+"count": 16,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.NullFormatter",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": ".integers",
+"kind": "method",
+"count": 15,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.Generator.integers",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": ".max",
+"kind": "method",
+"count": 15,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.max",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "matplotlib.pyplot.gca",
+"kind": "function",
+"count": 15,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.gca",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": "sklearn.linear_model.LinearRegression",
+"kind": "function",
+"count": 15,
+"status": "step",
+"library": "scikit-learn",
+"path": "sklearn.linear_model.LinearRegression",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": "sklearn.datasets.make_blobs",
+"kind": "function",
+"count": 15,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.make_blobs",
+"in": "05.05-Naive-Bayes.ipynb"
+},
+{
+"name": ".set_ylim",
+"kind": "method",
+"count": 14,
+"status": "missing",
+"library": "",
+"path": ".set_ylim",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": ".random",
+"kind": "method",
+"count": 13,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.random",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "numpy.sum",
+"kind": "function",
+"count": 13,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sum",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": ".min",
+"kind": "method",
+"count": 13,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.min",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "numpy.allclose",
+"kind": "function",
+"count": 13,
+"status": "add",
+"library": "numpy",
+"path": "numpy.allclose",
+"in": "03.12-Performance-Eval-and-Query.ipynb"
+},
+{
+"name": ".set_xlim",
+"kind": "method",
+"count": 13,
+"status": "missing",
+"library": "",
+"path": ".set_xlim",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": "numpy.zeros",
+"kind": "function",
+"count": 12,
+"status": "add",
+"library": "numpy",
+"path": "numpy.zeros",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "pandas.read_csv",
+"kind": "function",
+"count": 12,
+"status": "step",
+"library": "pandas",
+"path": "pandas.read_csv",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": ".annotate",
+"kind": "method",
+"count": 12,
+"status": "missing",
+"library": "",
+"path": ".annotate",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": "sklearn.decomposition.PCA",
+"kind": "function",
+"count": 12,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.decomposition.PCA",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": "sklearn.pipeline.make_pipeline",
+"kind": "function",
+"count": 12,
+"status": "missing",
+"library": "scikit-learn",
+"path": "sklearn.pipeline.make_pipeline",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": "numpy.exp",
+"kind": "function",
+"count": 11,
+"status": "add",
+"library": "numpy",
+"path": "numpy.exp",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "matplotlib.pyplot.hist",
+"kind": "function",
+"count": 11,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.hist",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "matplotlib.pyplot.imshow",
+"kind": "function",
+"count": 11,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.imshow",
+"in": "02.05-Computation-on-arrays-broadcasting.ipynb"
+},
+{
+"name": "matplotlib.pyplot.ylim",
+"kind": "function",
+"count": 11,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.ylim",
+"in": "04.01-Simple-Line-Plots.ipynb"
+},
+{
+"name": "numpy.meshgrid",
+"kind": "function",
+"count": 11,
+"status": "add",
+"library": "numpy",
+"path": "numpy.meshgrid",
+"in": "04.04-Density-and-Contour-Plots.ipynb"
+},
+{
+"name": "matplotlib.pyplot.text",
+"kind": "function",
+"count": 11,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.text",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": "numpy.vstack",
+"kind": "function",
+"count": 10,
+"status": "add",
+"library": "numpy",
+"path": "numpy.vstack",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": "numpy.median",
+"kind": "function",
+"count": 10,
+"status": "add",
+"library": "numpy",
+"path": "numpy.median",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": ".normal",
+"kind": "method",
+"count": 10,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.normal",
+"in": "02.07-Fancy-Indexing.ipynb"
+},
+{
+"name": ".pivot_table",
+"kind": "method",
+"count": 10,
+"status": "step",
+"library": "pandas",
+"path": "pandas.pivot_table",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": "matplotlib.pyplot.legend",
+"kind": "function",
+"count": 10,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.legend",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "matplotlib.pyplot.subplot",
+"kind": "function",
+"count": 10,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.subplot",
+"in": "04.00-Introduction-To-Matplotlib.ipynb"
+},
+{
+"name": "matplotlib.pyplot.xlim",
+"kind": "function",
+"count": 10,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.xlim",
+"in": "04.01-Simple-Line-Plots.ipynb"
+},
+{
+"name": "numpy.dot",
+"kind": "function",
+"count": 10,
+"status": "add",
+"library": "numpy",
+"path": "numpy.dot",
+"in": "04.07-Customizing-Colorbars.ipynb"
+},
+{
+"name": "sklearn.mixture.GaussianMixture",
+"kind": "function",
+"count": 10,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.mixture.GaussianMixture",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": "matplotlib.pyplot.annotate",
+"kind": "function",
+"count": 10,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.annotate",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".join",
+"kind": "method",
+"count": 9,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.join",
+"in": "03.06-Concat-And-Append.ipynb"
+},
+{
+"name": ".transform",
+"kind": "method",
+"count": 9,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.transform",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": ".legend",
+"kind": "method",
+"count": 9,
+"status": "missing",
+"library": "",
+"path": ".legend",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "matplotlib.pyplot.cm.get_cmap",
+"kind": "function",
+"count": 9,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.cm.get_cmap",
+"in": "04.07-Customizing-Colorbars.ipynb"
+},
+{
+"name": "numpy.sqrt",
+"kind": "function",
+"count": 9,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sqrt",
+"in": "04.07-Customizing-Colorbars.ipynb"
+},
+{
+"name": ".set_ylabel",
+"kind": "method",
+"count": 9,
+"status": "missing",
+"library": "",
+"path": ".set_ylabel",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "sklearn.cluster.KMeans",
+"kind": "function",
+"count": 9,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.cluster.KMeans",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": ".dropna",
+"kind": "method",
+"count": 8,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.dropna",
+"in": "03.04-Missing-Values.ipynb"
+},
+{
+"name": ".unstack",
+"kind": "method",
+"count": 8,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.unstack",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": ".astype",
+"kind": "method",
+"count": 8,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.astype",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": "pandas.eval",
+"kind": "function",
+"count": 8,
+"status": "add",
+"library": "pandas",
+"path": "pandas.eval",
+"in": "03.12-Performance-Eval-and-Query.ipynb"
+},
+{
+"name": "sklearn.datasets.load_digits",
+"kind": "function",
+"count": 8,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.load_digits",
+"in": "04.07-Customizing-Colorbars.ipynb"
+},
+{
+"name": ".add_subplot",
+"kind": "method",
+"count": 8,
+"status": "missing",
+"library": "",
+"path": ".add_subplot",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": ".set_major_locator",
+"kind": "method",
+"count": 8,
+"status": "missing",
+"library": "",
+"path": ".set_major_locator",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": "sklearn.metrics.accuracy_score",
+"kind": "function",
+"count": 8,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.metrics.accuracy_score",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": ".isnull",
+"kind": "method",
+"count": 7,
+"status": "add",
+"library": "pandas",
+"path": "pandas.isnull",
+"in": "03.04-Missing-Values.ipynb"
+},
+{
+"name": "sklearn.manifold.Isomap",
+"kind": "function",
+"count": 7,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.manifold.Isomap",
+"in": "04.07-Customizing-Colorbars.ipynb"
+},
+{
+"name": ".set_visible",
+"kind": "method",
+"count": 7,
+"status": "missing",
+"library": "",
+"path": ".set_visible",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": "matplotlib.pyplot.rc",
+"kind": "function",
+"count": 7,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.rc",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": "matplotlib.pyplot.style.context",
+"kind": "function",
+"count": 7,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.style.context",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": "numpy.ravel",
+"kind": "function",
+"count": 7,
+"status": "add",
+"library": "numpy",
+"path": "numpy.ravel",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "sklearn.svm.SVC",
+"kind": "function",
+"count": 7,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.svm.SVC",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": "sklearn.tree.DecisionTreeClassifier",
+"kind": "function",
+"count": 7,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.tree.DecisionTreeClassifier",
+"in": "05.08-Random-Forests.ipynb"
+},
+{
+"name": ".fit_predict",
+"kind": "method",
+"count": 7,
+"status": "missing",
+"library": "",
+"path": ".fit_predict",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": ".add_patch",
+"kind": "method",
+"count": 7,
+"status": "missing",
+"library": "",
+"path": ".add_patch",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": "numpy.concatenate",
+"kind": "function",
+"count": 6,
+"status": "add",
+"library": "numpy",
+"path": "numpy.concatenate",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": ".set_index",
+"kind": "method",
+"count": 6,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.set_index",
+"in": "02.06-Boolean-Arrays-and-Masks.ipynb"
+},
+{
+"name": ".fillna",
+"kind": "method",
+"count": 6,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.fillna",
+"in": "03.04-Missing-Values.ipynb"
+},
+{
+"name": "numpy.random.randn",
+"kind": "function",
+"count": 6,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.randn",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": "pandas.merge",
+"kind": "function",
+"count": 6,
+"status": "add",
+"library": "pandas",
+"path": "pandas.merge",
+"in": "03.07-Merge-and-Join.ipynb"
+},
+{
+"name": ".query",
+"kind": "method",
+"count": 6,
+"status": "step",
+"library": "pandas",
+"path": "pandas.DataFrame.query",
+"in": "03.07-Merge-and-Join.ipynb"
+},
+{
+"name": "seaborn.load_dataset",
+"kind": "function",
+"count": 6,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.load_dataset",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": "matplotlib.pyplot.clim",
+"kind": "function",
+"count": 6,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.clim",
+"in": "04.06-Customizing-Legends.ipynb"
+},
+{
+"name": ".add_axes",
+"kind": "method",
+"count": 6,
+"status": "missing",
+"library": "",
+"path": ".add_axes",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": ".set_xlabel",
+"kind": "method",
+"count": 6,
+"status": "missing",
+"library": "",
+"path": ".set_xlabel",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "seaborn.axes_style",
+"kind": "function",
+"count": 6,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.axes_style",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "sklearn.preprocessing.PolynomialFeatures",
+"kind": "function",
+"count": 6,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.preprocessing.PolynomialFeatures",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": "numpy.random.random",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.random",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "numpy.all",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "numpy",
+"path": "numpy.all",
+"in": "02.06-Boolean-Arrays-and-Masks.ipynb"
+},
+{
+"name": "numpy.zeros_like",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "numpy",
+"path": "numpy.zeros_like",
+"in": "02.07-Fancy-Indexing.ipynb"
+},
+{
+"name": "numpy.dtype",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "numpy",
+"path": "numpy.dtype",
+"in": "02.09-Structured-Data-NumPy.ipynb"
+},
+{
+"name": "numpy.random.rand",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.rand",
+"in": "03.01-Introducing-Pandas-Objects.ipynb"
+},
+{
+"name": "matplotlib.pyplot.fill_between",
+"kind": "function",
+"count": 5,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.fill_between",
+"in": "04.03-Errorbars.ipynb"
+},
+{
+"name": ".hist",
+"kind": "method",
+"count": 5,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.hist",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": ".scatter3D",
+"kind": "method",
+"count": 5,
+"status": "missing",
+"library": "",
+"path": ".scatter3D",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "sklearn.model_selection.train_test_split",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.model_selection.train_test_split",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": "sklearn.naive_bayes.GaussianNB",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.naive_bayes.GaussianNB",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": "sklearn.metrics.confusion_matrix",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.metrics.confusion_matrix",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": "seaborn.heatmap",
+"kind": "function",
+"count": 5,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.heatmap",
+"in": "05.02-Introducing-Scikit-Learn.ipynb"
+},
+{
+"name": "sklearn.model_selection.GridSearchCV",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.model_selection.GridSearchCV",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": "numpy.full_like",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "numpy",
+"path": "numpy.full_like",
+"in": "05.13-Kernel-Density-Estimation.ipynb"
+},
+{
+"name": "numpy.ones",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "numpy",
+"path": "numpy.ones",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "numpy.percentile",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "numpy",
+"path": "numpy.percentile",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "numpy.sort",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sort",
+"in": "02.08-Sorting.ipynb"
+},
+{
+"name": "numpy.argsort",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "numpy",
+"path": "numpy.argsort",
+"in": "02.08-Sorting.ipynb"
+},
+{
+"name": "pandas.MultiIndex.from_product",
+"kind": "function",
+"count": 4,
+"status": "missing",
+"library": "pandas",
+"path": "pandas.MultiIndex.from_product",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": ".describe",
+"kind": "method",
+"count": 4,
+"status": "step",
+"library": "pandas",
+"path": "pandas.DataFrame.describe",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": "pandas.to_datetime",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "pandas",
+"path": "pandas.to_datetime",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": "datetime.datetime",
+"kind": "function",
+"count": 4,
+"status": "python",
+"library": "",
+"path": "datetime.datetime",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": ".split",
+"kind": "method",
+"count": 4,
+"status": "add",
+"library": "numpy",
+"path": "numpy.split",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": ".contains",
+"kind": "method",
+"count": 4,
+"status": "missing",
+"library": "",
+"path": ".contains",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": "pandas.date_range",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "pandas",
+"path": "pandas.date_range",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": ".eval",
+"kind": "method",
+"count": 4,
+"status": "add",
+"library": "pandas",
+"path": "pandas.eval",
+"in": "03.12-Performance-Eval-and-Query.ipynb"
+},
+{
+"name": "matplotlib.pyplot.errorbar",
+"kind": "function",
+"count": 4,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.errorbar",
+"in": "04.03-Errorbars.ipynb"
+},
+{
+"name": "matplotlib.pyplot.GridSpec",
+"kind": "function",
+"count": 4,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.GridSpec",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": "matplotlib.dates.MonthLocator",
+"kind": "function",
+"count": 4,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.dates.MonthLocator",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": ".grid",
+"kind": "method",
+"count": 4,
+"status": "missing",
+"library": "",
+"path": ".grid",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": ".view_init",
+"kind": "method",
+"count": 4,
+"status": "missing",
+"library": "",
+"path": ".view_init",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "seaborn.kdeplot",
+"kind": "function",
+"count": 4,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.kdeplot",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": ".map",
+"kind": "method",
+"count": 4,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.map",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "sklearn.model_selection.cross_val_score",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.model_selection.cross_val_score",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": ".round",
+"kind": "method",
+"count": 4,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.round",
+"in": "05.05-Naive-Bayes.ipynb"
+},
+{
+"name": ".contour",
+"kind": "method",
+"count": 4,
+"status": "missing",
+"library": "",
+"path": ".contour",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": "ipywidgets.interact",
+"kind": "function",
+"count": 4,
+"status": "python",
+"library": "",
+"path": "ipywidgets.interact",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": "sklearn.datasets.fetch_lfw_people",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.fetch_lfw_people",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": ".inverse_transform",
+"kind": "method",
+"count": 4,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.inverse_transform",
+"in": "05.09-Principal-Component-Analysis.ipynb"
+},
+{
+"name": "sklearn.metrics.pairwise_distances_argmin",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.metrics.pairwise_distances_argmin",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": "matplotlib.pyplot.Rectangle",
+"kind": "function",
+"count": 4,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.Rectangle",
+"in": "05.13-Kernel-Density-Estimation.ipynb"
+},
+{
+"name": ".score",
+"kind": "method",
+"count": 4,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.score",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "numpy.empty",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.empty",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "numpy.hstack",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.hstack",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": "numpy.tan",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.tan",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": ".std",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.std",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "matplotlib.pyplot.title",
+"kind": "function",
+"count": 3,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.title",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": ".multivariate_normal",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.multivariate_normal",
+"in": "02.07-Fancy-Indexing.ipynb"
+},
+{
+"name": ".view",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.ndarray.view",
+"in": "02.09-Structured-Data-NumPy.ipynb"
+},
+{
+"name": "pandas.Index",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "pandas",
+"path": "pandas.Index",
+"in": "03.01-Introducing-Pandas-Objects.ipynb"
+},
+{
+"name": "._repr_html_",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": "._repr_html_",
+"in": "03.06-Concat-And-Append.ipynb"
+},
+{
+"name": "pandas.concat",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "pandas",
+"path": "pandas.concat",
+"in": "03.06-Concat-And-Append.ipynb"
+},
+{
+"name": ".drop",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.drop",
+"in": "03.07-Merge-and-Join.ipynb"
+},
+{
+"name": ".any",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.any",
+"in": "03.07-Merge-and-Join.ipynb"
+},
+{
+"name": ".aggregate",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.aggregate",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": ".capitalize",
+"kind": "method",
+"count": 3,
+"status": "python",
+"library": "",
+"path": ".capitalize",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": ".len",
+"kind": "method",
+"count": 3,
+"status": "python",
+"library": "",
+"path": ".len",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": "numpy.datetime64",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.datetime64",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas_datareader.data.asfreq",
+"kind": "function",
+"count": 3,
+"status": "python",
+"library": "",
+"path": "pandas_datareader.data.asfreq",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": ".rolling",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.rolling",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas_datareader.data.groupby",
+"kind": "function",
+"count": 3,
+"status": "python",
+"library": "",
+"path": "pandas_datareader.data.groupby",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "matplotlib.pyplot.contour",
+"kind": "function",
+"count": 3,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.contour",
+"in": "04.04-Density-and-Contour-Plots.ipynb"
+},
+{
+"name": ".set_label",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".set_label",
+"in": "04.05-Histograms-and-Binnings.ipynb"
+},
+{
+"name": ".set_minor_locator",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".set_minor_locator",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": "matplotlib.pyplot.NullLocator",
+"kind": "function",
+"count": 3,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.NullLocator",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": "seaborn.catplot",
+"kind": "function",
+"count": 3,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.catplot",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "seaborn.jointplot",
+"kind": "function",
+"count": 3,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.jointplot",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "seaborn.lmplot",
+"kind": "function",
+"count": 3,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.lmplot",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": ".hlines",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".hlines",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": "numpy.mean",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.mean",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": ".get_feature_names_out",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.get_feature_names_out",
+"in": "05.04-Feature-Engineering.ipynb"
+},
+{
+"name": ".predict_proba",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.predict_proba",
+"in": "05.05-Naive-Bayes.ipynb"
+},
+{
+"name": "sklearn.datasets.fetch_20newsgroups",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.fetch_20newsgroups",
+"in": "05.05-Naive-Bayes.ipynb"
+},
+{
+"name": "numpy.degrees",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.degrees",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": ".get_xlim",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".get_xlim",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": ".get_ylim",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".get_ylim",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": "numpy.unique",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.unique",
+"in": "05.08-Random-Forests.ipynb"
+},
+{
+"name": "numpy.cumsum",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.cumsum",
+"in": "05.09-Principal-Component-Analysis.ipynb"
+},
+{
+"name": "sklearn.manifold.MDS",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.manifold.MDS",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": ".permutation",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.permutation",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": "sklearn.neighbors.KernelDensity",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.neighbors.KernelDensity",
+"in": "05.13-Kernel-Density-Estimation.ipynb"
+},
+{
+"name": "skimage.color.rgb2gray",
+"kind": "function",
+"count": 3,
+"status": "python",
+"library": "",
+"path": "skimage.color.rgb2gray",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "skimage.feature.hog",
+"kind": "function",
+"count": 3,
+"status": "python",
+"library": "",
+"path": "skimage.feature.hog",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": ".get_ticklines",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".get_ticklines",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "helpers_05_08.visualize_tree",
+"kind": "function",
+"count": 3,
+"status": "python",
+"library": "",
+"path": "helpers_05_08.visualize_tree",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "random.random",
+"kind": "function",
+"count": 2,
+"status": "python",
+"library": "",
+"path": "random.random",
+"in": "01.07-Timing-and-Profiling.ipynb"
+},
+{
+"name": "numpy.random.normal",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.normal",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "numpy.eye",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.eye",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": ".copy",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.copy",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": "numpy.abs",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.abs",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.arccos",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.arccos",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.power",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.power",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.log",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.log",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.log10",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.log10",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.min",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.min",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "numpy.max",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.max",
+"in": "02.04-Computation-on-arrays-aggregates.ipynb"
+},
+{
+"name": "numpy.count_nonzero",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.count_nonzero",
+"in": "02.06-Boolean-Arrays-and-Masks.ipynb"
+},
+{
+"name": "numpy.any",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.any",
+"in": "02.06-Boolean-Arrays-and-Masks.ipynb"
+},
+{
+"name": "numpy.add.at",
+"kind": "function",
+"count": 2,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.add.at",
+"in": "02.07-Fancy-Indexing.ipynb"
+},
+{
+"name": ".sort",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sort",
+"in": "02.08-Sorting.ipynb"
+},
+{
+"name": "numpy.partition",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.partition",
+"in": "02.08-Sorting.ipynb"
+},
+{
+"name": ".union",
+"kind": "method",
+"count": 2,
+"status": "python",
+"library": "",
+"path": ".union",
+"in": "03.01-Introducing-Pandas-Objects.ipynb"
+},
+{
+"name": ".keys",
+"kind": "method",
+"count": 2,
+"status": "python",
+"library": "",
+"path": ".keys",
+"in": "03.02-Data-Indexing-and-Selection.ipynb"
+},
+{
+"name": ".add",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.add",
+"in": "03.03-Operations-in-Pandas.ipynb"
+},
+{
+"name": "pandas.MultiIndex.from_tuples",
+"kind": "function",
+"count": 2,
+"status": "missing",
+"library": "pandas",
+"path": "pandas.MultiIndex.from_tuples",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": ".reindex",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.reindex",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": ".stack",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.stack",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": "numpy.round",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.round",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": ".unique",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.unique",
+"in": "03.07-Merge-and-Join.ipynb"
+},
+{
+"name": ".median",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.median",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": "numpy.argmax",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.argmax",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": ".strftime",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".strftime",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas.timedelta_range",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.timedelta_range",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": ".asfreq",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.asfreq",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": ".resample",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.resample",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas_datareader.data.plot",
+"kind": "function",
+"count": 2,
+"status": "python",
+"library": "",
+"path": "pandas_datareader.data.plot",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas_datareader.data.resample",
+"kind": "function",
+"count": 2,
+"status": "python",
+"library": "",
+"path": "pandas_datareader.data.resample",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "sklearn.datasets.load_iris",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.load_iris",
+"in": "04.02-Simple-Scatter-Plots.ipynb"
+},
+{
+"name": "numpy.histogram",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.histogram",
+"in": "04.05-Histograms-and-Binnings.ipynb"
+},
+{
+"name": ".add_artist",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".add_artist",
+"in": "04.06-Customizing-Legends.ipynb"
+},
+{
+"name": ".set_minor_formatter",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".set_minor_formatter",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": "matplotlib.dates.DateFormatter",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.dates.DateFormatter",
+"in": "04.09-Text-and-Annotation.ipynb"
+},
+{
+"name": "matplotlib.pyplot.MaxNLocator",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.MaxNLocator",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": "matplotlib.pyplot.MultipleLocator",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.MultipleLocator",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": ".set_color",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".set_color",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": "numpy.random.seed",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.seed",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": ".set_zlabel",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".set_zlabel",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": ".plot_surface",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".plot_surface",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": ".plot_trisurf",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".plot_trisurf",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "seaborn.pairplot",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.pairplot",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "seaborn.violinplot",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.violinplot",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "sklearn.model_selection.LeaveOneOut",
+"kind": "function",
+"count": 2,
+"status": "missing",
+"library": "scikit-learn",
+"path": "sklearn.model_selection.LeaveOneOut",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": "sklearn.model_selection.validation_curve",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.model_selection.validation_curve",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": "sklearn.feature_extraction.DictVectorizer",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.feature_extraction.DictVectorizer",
+"in": "05.04-Feature-Engineering.ipynb"
+},
+{
+"name": ".toarray",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".toarray",
+"in": "05.04-Feature-Engineering.ipynb"
+},
+{
+"name": "sklearn.feature_extraction.text.TfidfVectorizer",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.feature_extraction.TfidfVectorizer",
+"in": "05.04-Feature-Engineering.ipynb"
+},
+{
+"name": "sklearn.impute.SimpleImputer",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.impute.SimpleImputer",
+"in": "05.04-Feature-Engineering.ipynb"
+},
+{
+"name": "._gauss_basis",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": "._gauss_basis",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": "numpy.radians",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.radians",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": ".decision_function",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.decision_function",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": ".suptitle",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".suptitle",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": "sklearn.metrics.classification_report",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.metrics.classification_report",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": ".contourf",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".contourf",
+"in": "05.08-Random-Forests.ipynb"
+},
+{
+"name": "sklearn.ensemble.RandomForestClassifier",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.ensemble.RandomForestClassifier",
+"in": "05.08-Random-Forests.ipynb"
+},
+{
+"name": "matplotlib.pyplot.close",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.close",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "matplotlib.image.imread",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.image.imread",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "sklearn.metrics.pairwise_distances",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.metrics.pairwise_distances",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "numpy.sign",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sign",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "numpy.asarray",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.asarray",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "sklearn.datasets.make_moons",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.make_moons",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": "scipy.stats.mode",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "scipy",
+"path": "scipy.stats.mode",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": "numpy.linalg.svd",
+"kind": "function",
+"count": 2,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.linalg.svd",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": "numpy.arctan2",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.arctan2",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": "matplotlib.patches.Ellipse",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.patches.Ellipse",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": ".sample",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.sample",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": ".aic",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".aic",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": ".score_samples",
+"kind": "method",
+"count": 2,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.estimator.score_samples",
+"in": "05.13-Kernel-Density-Estimation.ipynb"
+},
+{
+"name": "skimage.transform.resize",
+"kind": "function",
+"count": 2,
+"status": "python",
+"library": "",
+"path": "skimage.transform.resize",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "mpl_toolkits.mplot3d.art3d.Line3DCollection",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "mpl_toolkits",
+"path": "mpl_toolkits.mplot3d.art3d.Line3DCollection",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".pcolorfast",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".pcolorfast",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".vlines",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".vlines",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "seaborn.set_style",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.set_style",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "array.array",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "array.array",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "numpy.full",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.full",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "numpy.random.randint",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.randint",
+"in": "02.01-Understanding-Data-Types.ipynb"
+},
+{
+"name": "numpy.split",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.split",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": "numpy.vsplit",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.vsplit",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": "numpy.hsplit",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.hsplit",
+"in": "02.02-The-Basics-Of-NumPy-Arrays.ipynb"
+},
+{
+"name": "numpy.add",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.add",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.absolute",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.absolute",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.arcsin",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.arcsin",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.arctan",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.arctan",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.exp2",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.exp2",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.log2",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.log2",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.expm1",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.expm1",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.log1p",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.log1p",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "scipy.special.gamma",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.special.gamma",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "scipy.special.gammaln",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.special.gammaln",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "scipy.special.beta",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.special.beta",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "scipy.special.erf",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.special.erf",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "scipy.special.erfc",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.special.erfc",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "scipy.special.erfinv",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.special.erfinv",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.multiply",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.multiply",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.add.reduce",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.add.reduce",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.multiply.reduce",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.multiply.reduce",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.add.accumulate",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.add.accumulate",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.multiply.accumulate",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.multiply.accumulate",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.multiply.outer",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.outer",
+"in": "02.03-Computation-on-arrays-ufuncs.ipynb"
+},
+{
+"name": "numpy.logaddexp",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.logaddexp",
+"in": "02.05-Computation-on-arrays-broadcasting.ipynb"
+},
+{
+"name": "vega_datasets.data.seattle_weather",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "vega_datasets.data.seattle_weather",
+"in": "02.06-Boolean-Arrays-and-Masks.ipynb"
+},
+{
+"name": "numpy.random.choice",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.choice",
+"in": "02.07-Fancy-Indexing.ipynb"
+},
+{
+"name": "numpy.searchsorted",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.searchsorted",
+"in": "02.07-Fancy-Indexing.ipynb"
+},
+{
+"name": ".diagonal",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.diagonal",
+"in": "02.08-Sorting.ipynb"
+},
+{
+"name": "numpy.argpartition",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.argpartition",
+"in": "02.08-Sorting.ipynb"
+},
+{
+"name": ".intersection",
+"kind": "method",
+"count": 1,
+"status": "python",
+"library": "",
+"path": ".intersection",
+"in": "03.01-Introducing-Pandas-Objects.ipynb"
+},
+{
+"name": ".symmetric_difference",
+"kind": "method",
+"count": 1,
+"status": "python",
+"library": "",
+"path": ".symmetric_difference",
+"in": "03.01-Introducing-Pandas-Objects.ipynb"
+},
+{
+"name": ".items",
+"kind": "method",
+"count": 1,
+"status": "python",
+"library": "",
+"path": ".items",
+"in": "03.02-Data-Indexing-and-Selection.ipynb"
+},
+{
+"name": ".subtract",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.subtract",
+"in": "03.03-Operations-in-Pandas.ipynb"
+},
+{
+"name": "numpy.nansum",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.nansum",
+"in": "03.04-Missing-Values.ipynb"
+},
+{
+"name": "numpy.nanmin",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.nanmin",
+"in": "03.04-Missing-Values.ipynb"
+},
+{
+"name": "numpy.nanmax",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.nanmax",
+"in": "03.04-Missing-Values.ipynb"
+},
+{
+"name": ".notnull",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.notnull",
+"in": "03.04-Missing-Values.ipynb"
+},
+{
+"name": "pandas.MultiIndex.from_arrays",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "pandas",
+"path": "pandas.MultiIndex.from_arrays",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": "pandas.MultiIndex",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.MultiIndex",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": ".sort_index",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.sort_index",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": ".reset_index",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.reset_index",
+"in": "03.05-Hierarchical-Indexing.ipynb"
+},
+{
+"name": ".sort_values",
+"kind": "method",
+"count": 1,
+"status": "step",
+"library": "pandas",
+"path": "pandas.DataFrame.sort_values",
+"in": "03.07-Merge-and-Join.ipynb"
+},
+{
+"name": ".tail",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.tail",
+"in": "03.07-Merge-and-Join.ipynb"
+},
+{
+"name": ".randint",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.randint",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": ".apply",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.apply",
+"in": "03.08-Aggregation-and-Grouping.ipynb"
+},
+{
+"name": "pandas.cut",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.cut",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": "pandas.qcut",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.qcut",
+"in": "03.09-Pivot-Tables.ipynb"
+},
+{
+"name": ".lower",
+"kind": "method",
+"count": 1,
+"status": "python",
+"library": "",
+"path": ".lower",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": ".startswith",
+"kind": "method",
+"count": 1,
+"status": "python",
+"library": "",
+"path": ".startswith",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": ".extract",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.extract",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": ".findall",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".findall",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": ".get_dummies",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.get_dummies",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": "pandas.read_json",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.read_json",
+"in": "03.10-Working-With-Strings.ipynb"
+},
+{
+"name": "dateutil.parser.parse",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "dateutil.parser.parse",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas.to_timedelta",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.to_timedelta",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas.DatetimeIndex",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DatetimeIndex",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": ".to_period",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.to_period",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas.period_range",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.period_range",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas.tseries.offsets.BDay",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "pandas",
+"path": "pandas.tseries.offsets.BDay",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas_datareader.data.DataReader",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "pandas_datareader.data.DataReader",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": ".shift",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.shift",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": ".set_alpha",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_alpha",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas_datareader.data.head",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "pandas_datareader.data.head",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "pandas_datareader.data.dropna",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "pandas_datareader.data.dropna",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "numpy.where",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.where",
+"in": "03.11-Working-with-Time-Series.ipynb"
+},
+{
+"name": "numexpr.evaluate",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "numexpr.evaluate",
+"in": "03.12-Performance-Eval-and-Query.ipynb"
+},
+{
+"name": "IPython.display.Image",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "IPython",
+"path": "IPython.display.Image",
+"in": "04.00-Introduction-To-Matplotlib.ipynb"
+},
+{
+"name": ".get_supported_filetypes",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".get_supported_filetypes",
+"in": "04.00-Introduction-To-Matplotlib.ipynb"
+},
+{
+"name": "sklearn.gaussian_process.GaussianProcessRegressor",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.gaussian_process.GaussianProcessRegressor",
+"in": "04.03-Errorbars.ipynb"
+},
+{
+"name": "matplotlib.pyplot.contourf",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.contourf",
+"in": "04.04-Density-and-Contour-Plots.ipynb"
+},
+{
+"name": "matplotlib.pyplot.clabel",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.clabel",
+"in": "04.04-Density-and-Contour-Plots.ipynb"
+},
+{
+"name": "matplotlib.pyplot.hist2d",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.hist2d",
+"in": "04.05-Histograms-and-Binnings.ipynb"
+},
+{
+"name": "numpy.histogram2d",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.histogram2d",
+"in": "04.05-Histograms-and-Binnings.ipynb"
+},
+{
+"name": "matplotlib.pyplot.hexbin",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.hexbin",
+"in": "04.05-Histograms-and-Binnings.ipynb"
+},
+{
+"name": "scipy.stats.gaussian_kde",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.stats.gaussian_kde",
+"in": "04.05-Histograms-and-Binnings.ipynb"
+},
+{
+"name": ".evaluate",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".evaluate",
+"in": "04.05-Histograms-and-Binnings.ipynb"
+},
+{
+"name": "matplotlib.legend.Legend",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.legend.Legend",
+"in": "04.06-Customizing-Legends.ipynb"
+},
+{
+"name": "matplotlib.colors.LinearSegmentedColormap.from_list",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.colors.LinearSegmentedColormap.from_list",
+"in": "04.07-Customizing-Colorbars.ipynb"
+},
+{
+"name": ".invert_yaxis",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".invert_yaxis",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": ".invert_xaxis",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".invert_xaxis",
+"in": "04.08-Multiple-Subplots.ipynb"
+},
+{
+"name": ".get_major_locator",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".get_major_locator",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": ".get_minor_locator",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".get_minor_locator",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": ".get_major_formatter",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".get_major_formatter",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": ".get_minor_formatter",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".get_minor_formatter",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": "sklearn.datasets.fetch_olivetti_faces",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.fetch_olivetti_faces",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": "matplotlib.pyplot.FuncFormatter",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.FuncFormatter",
+"in": "04.10-Customizing-Ticks.ipynb"
+},
+{
+"name": ".set_axisbelow",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_axisbelow",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": "matplotlib.pyplot.grid",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.grid",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": ".values",
+"kind": "method",
+"count": 1,
+"status": "python",
+"library": "",
+"path": ".values",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": ".tick_bottom",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".tick_bottom",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": ".tick_left",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".tick_left",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": ".tick_params",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".tick_params",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": ".get_xticklabels",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".get_xticklabels",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": ".get_yticklabels",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".get_yticklabels",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": "matplotlib.cycler",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.cycler",
+"in": "04.11-Settings-and-Stylesheets.ipynb"
+},
+{
+"name": ".plot3D",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".plot3D",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": ".contour3D",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".contour3D",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": ".plot_wireframe",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".plot_wireframe",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "matplotlib.tri.Triangulation",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.tri.Triangulation",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": ".set_zlim",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_zlim",
+"in": "04.12-Three-Dimensional-Plotting.ipynb"
+},
+{
+"name": "seaborn.set",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.set",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "numpy.random.multivariate_normal",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.multivariate_normal",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "seaborn.FacetGrid",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.FacetGrid",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": ".set_axis_labels",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_axis_labels",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": ".set_xticklabels",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_xticklabels",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": ".set_ylabels",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_ylabels",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "datetime.timedelta",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "datetime.timedelta",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "seaborn.displot",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.displot",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "matplotlib.pyplot.axvline",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.axvline",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "seaborn.PairGrid",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "seaborn",
+"path": "seaborn.PairGrid",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": ".add_legend",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".add_legend",
+"in": "04.14-Visualization-With-Seaborn.ipynb"
+},
+{
+"name": "sklearn.neighbors.KNeighborsClassifier",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.neighbors.KNeighborsClassifier",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": "sklearn.model_selection.learning_curve",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.model_selection.learning_curve",
+"in": "05.03-Hyperparameters-and-Model-Validation.ipynb"
+},
+{
+"name": "sklearn.feature_extraction.text.CountVectorizer",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.feature_extraction.CountVectorizer",
+"in": "05.04-Feature-Engineering.ipynb"
+},
+{
+"name": "sklearn.naive_bayes.MultinomialNB",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.naive_bayes.MultinomialNB",
+"in": "05.05-Naive-Bayes.ipynb"
+},
+{
+"name": "sklearn.linear_model.Ridge",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.linear_model.Ridge",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": "sklearn.linear_model.Lasso",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.linear_model.Lasso",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": "pandas.tseries.holiday.USFederalHolidayCalendar",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "pandas",
+"path": "pandas.tseries.holiday.USFederalHolidayCalendar",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": ".holidays",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".holidays",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": "pandas.datetime",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "pandas",
+"path": "pandas.datetime",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": "numpy.clip",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.clip",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": "numpy.std",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.std",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": "sklearn.utils.resample",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scikit-learn",
+"path": "sklearn.utils.resample",
+"in": "05.06-Linear-Regression.ipynb"
+},
+{
+"name": "ipywidgets.fixed",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "ipywidgets.fixed",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": "sklearn.datasets.make_circles",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.make_circles",
+"in": "05.07-Support-Vector-Machines.ipynb"
+},
+{
+"name": "helpers_05_08.plot_tree_interactive",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "helpers_05_08.plot_tree_interactive",
+"in": "05.08-Random-Forests.ipynb"
+},
+{
+"name": "helpers_05_08.randomized_tree_interactive",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "helpers_05_08.randomized_tree_interactive",
+"in": "05.08-Random-Forests.ipynb"
+},
+{
+"name": "sklearn.ensemble.BaggingClassifier",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.ensemble.BaggingClassifier",
+"in": "05.08-Random-Forests.ipynb"
+},
+{
+"name": "sklearn.ensemble.RandomForestRegressor",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.ensemble.RandomForestRegressor",
+"in": "05.08-Random-Forests.ipynb"
+},
+{
+"name": "numpy.deg2rad",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.deg2rad",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "numpy.linalg.eigh",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.linalg.eigh",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "sklearn.manifold.LocallyLinearEmbedding",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.manifold.LocallyLinearEmbedding",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "matplotlib.offsetbox.AnnotationBbox",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.offsetbox.AnnotationBbox",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "matplotlib.offsetbox.OffsetImage",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.offsetbox.OffsetImage",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "sklearn.datasets.fetch_openml",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.fetch_openml",
+"in": "05.10-Manifold-Learning.ipynb"
+},
+{
+"name": "sklearn.cluster.SpectralClustering",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.cluster.SpectralClustering",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": "sklearn.manifold.TSNE",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.manifold.TSNE",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": "sklearn.datasets.load_sample_image",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.load_sample_image",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": "sklearn.cluster.MiniBatchKMeans",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.cluster.MiniBatchKMeans",
+"in": "05.11-K-Means.ipynb"
+},
+{
+"name": "matplotlib.pyplot.Circle",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.Circle",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": "scipy.spatial.distance.cdist",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.spatial.distance.cdist",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": ".bic",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".bic",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": ".set_clim",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_clim",
+"in": "05.12-Gaussian-Mixtures.ipynb"
+},
+{
+"name": ".pdf",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".pdf",
+"in": "05.13-Kernel-Density-Estimation.ipynb"
+},
+{
+"name": "scipy.stats.norm",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.stats.norm",
+"in": "05.13-Kernel-Density-Estimation.ipynb"
+},
+{
+"name": "numpy.logspace",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.logspace",
+"in": "05.13-Kernel-Density-Estimation.ipynb"
+},
+{
+"name": ".semilogx",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".semilogx",
+"in": "05.13-Kernel-Density-Estimation.ipynb"
+},
+{
+"name": "skimage.data.chelsea",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "skimage.data.chelsea",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "skimage.data.camera",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "skimage.data.camera",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "sklearn.feature_extraction.image.PatchExtractor",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.feature_extraction.PatchExtractor",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "itertools.chain",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "itertools.chain",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "sklearn.svm.LinearSVC",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.svm.LinearSVC",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "skimage.data.astronaut",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "skimage.data.astronaut",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "skimage.transform.rescale",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "skimage.transform.rescale",
+"in": "05.14-Image-Features.ipynb"
+},
+{
+"name": "os.path.exists",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "os.path.exists",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "os.makedirs",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "os.makedirs",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".update",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.update",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".add_collection3d",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".add_collection3d",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".set_facecolor",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_facecolor",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".set_zlim3d",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_zlim3d",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "sklearn.datasets.make_swiss_roll",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.datasets.make_swiss_roll",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".colorbar",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".colorbar",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".set_ticks",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".set_ticks",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".prod",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.prod",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "numpy.ma.masked_array",
+"kind": "function",
+"count": 1,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.ma.masked_array",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".title",
+"kind": "method",
+"count": 1,
+"status": "python",
+"library": "",
+"path": ".title",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".fill_between",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".fill_between",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".shuffle",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.shuffle",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".kneighbors",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".kneighbors",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": ".add_collection",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".add_collection",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "sklearn.neighbors.NearestNeighbors",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "scikit-learn",
+"path": "sklearn.neighbors.NearestNeighbors",
+"in": "06.00-Figure-Code.ipynb"
+},
+{
+"name": "numpy.isnan",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.isnan",
+"in": "06.00-Figure-Code.ipynb"
+}
+],
+"data8": [
+{
+"name": ".column",
+"kind": "method",
+"count": 280,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.column",
+"in": "Another_Kind_Of_Character.ipynb"
+},
+{
+"name": "datascience.make_array",
+"kind": "function",
+"count": 146,
+"status": "add",
+"library": "datascience",
+"path": "datascience.make_array",
+"in": "Arrays.ipynb"
+},
+{
+"name": "numpy.arange",
+"kind": "function",
+"count": 125,
+"status": "add",
+"library": "numpy",
+"path": "numpy.arange",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "datascience.Table",
+"kind": "function",
+"count": 91,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": ".with_column",
+"kind": "method",
+"count": 80,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.with_column",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": ".where",
+"kind": "method",
+"count": 78,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.where",
+"in": "Introduction_to_Tables.ipynb"
+},
+{
+"name": ".with_columns",
+"kind": "method",
+"count": 76,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.with_columns",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "numpy.mean",
+"kind": "function",
+"count": 73,
+"status": "add",
+"library": "numpy",
+"path": "numpy.mean",
+"in": "Properties_of_the_Mean.ipynb"
+},
+{
+"name": ".hist",
+"kind": "method",
+"count": 72,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.hist",
+"in": "Visualizing_Numerical_Distributions.ipynb"
+},
+{
+"name": ".item",
+"kind": "method",
+"count": 64,
+"status": "add",
+"library": "numpy",
+"path": "numpy.ndarray.item",
+"in": "More_on_Arrays.ipynb"
+},
+{
+"name": ".read_table",
+"kind": "method",
+"count": 63,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.read_table",
+"in": "Introduction_to_Tables.ipynb"
+},
+{
+"name": "matplotlib.pyplot.style.use",
+"kind": "function",
+"count": 62,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.style.use",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": ".select",
+"kind": "method",
+"count": 62,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.select",
+"in": "Introduction_to_Tables.ipynb"
+},
+{
+"name": ".scatter",
+"kind": "method",
+"count": 61,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.scatter",
+"in": "Overlaid_Graphs.ipynb"
+},
+{
+"name": "numpy.append",
+"kind": "function",
+"count": 51,
+"status": "add",
+"library": "numpy",
+"path": "numpy.append",
+"in": "Iteration.ipynb"
+},
+{
+"name": "numpy.std",
+"kind": "function",
+"count": 50,
+"status": "add",
+"library": "numpy",
+"path": "numpy.std",
+"in": "Variability.ipynb"
+},
+{
+"name": "matplotlib.pyplot.scatter",
+"kind": "function",
+"count": 45,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.scatter",
+"in": "Another_Kind_Of_Character.ipynb"
+},
+{
+"name": "matplotlib.pyplot.plot",
+"kind": "function",
+"count": 43,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.plot",
+"in": "Applying_a_Function_to_a_Column.ipynb"
+},
+{
+"name": ".sample",
+"kind": "method",
+"count": 42,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.sample",
+"in": "Empirical_Distributions.ipynb"
+},
+{
+"name": ".group",
+"kind": "method",
+"count": 36,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.group",
+"in": "Visualizing_Categorical_Distributions.ipynb"
+},
+{
+"name": "datascience.percentile",
+"kind": "function",
+"count": 35,
+"status": "add",
+"library": "datascience",
+"path": "datascience.percentile",
+"in": "Percentiles.ipynb"
+},
+{
+"name": ".show",
+"kind": "method",
+"count": 33,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.show",
+"in": "Introduction_to_Tables.ipynb"
+},
+{
+"name": "numpy.array",
+"kind": "function",
+"count": 32,
+"status": "add",
+"library": "numpy",
+"path": "numpy.array",
+"in": "Method_of_Least_Squares.ipynb"
+},
+{
+"name": ".equal_to",
+"kind": "method",
+"count": 31,
+"status": "missing",
+"library": "",
+"path": ".equal_to",
+"in": "Selecting_Rows.ipynb"
+},
+{
+"name": "matplotlib.pyplot.ylim",
+"kind": "function",
+"count": 31,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.ylim",
+"in": "Assessing_a_Model.ipynb"
+},
+{
+"name": ".sort",
+"kind": "method",
+"count": 30,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.sort",
+"in": "Introduction_to_Tables.ipynb"
+},
+{
+"name": ".drop",
+"kind": "method",
+"count": 29,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.drop",
+"in": "Introduction_to_Tables.ipynb"
+},
+{
+"name": "matplotlib.pyplot.title",
+"kind": "function",
+"count": 27,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.title",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "matplotlib.use",
+"kind": "function",
+"count": 26,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.use",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": ".take",
+"kind": "method",
+"count": 21,
+"status": "add",
+"library": "numpy",
+"path": "numpy.take",
+"in": "Selecting_Rows.ipynb"
+},
+{
+"name": "matplotlib.pyplot.xlim",
+"kind": "function",
+"count": 21,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.xlim",
+"in": "Multiple_Categories.ipynb"
+},
+{
+"name": ".relabeled",
+"kind": "method",
+"count": 20,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.relabeled",
+"in": "Introduction_to_Tables.ipynb"
+},
+{
+"name": ".row",
+"kind": "method",
+"count": 20,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.row",
+"in": "Nearest_Neighbors.ipynb"
+},
+{
+"name": ".apply",
+"kind": "method",
+"count": 19,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.apply",
+"in": "Applying_a_Function_to_a_Column.ipynb"
+},
+{
+"name": ".join",
+"kind": "method",
+"count": 16,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.join",
+"in": "Joining_Tables_by_Columns.ipynb"
+},
+{
+"name": "numpy.count_nonzero",
+"kind": "function",
+"count": 16,
+"status": "add",
+"library": "numpy",
+"path": "numpy.count_nonzero",
+"in": "Iteration.ipynb"
+},
+{
+"name": "numpy.sqrt",
+"kind": "function",
+"count": 16,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sqrt",
+"in": "Variability_of_the_Sample_Mean.ipynb"
+},
+{
+"name": "numpy.random.normal",
+"kind": "function",
+"count": 16,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.normal",
+"in": "Correlation.ipynb"
+},
+{
+"name": "numpy.random.choice",
+"kind": "function",
+"count": 15,
+"status": "add",
+"library": "numpy",
+"path": "numpy.random.choice",
+"in": "Conditional_Statements.ipynb"
+},
+{
+"name": "matplotlib.pyplot.xlabel",
+"kind": "function",
+"count": 14,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.xlabel",
+"in": "Another_Kind_Of_Character.ipynb"
+},
+{
+"name": "matplotlib.pyplot.ylabel",
+"kind": "function",
+"count": 14,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.ylabel",
+"in": "Another_Kind_Of_Character.ipynb"
+},
+{
+"name": ".barh",
+"kind": "method",
+"count": 14,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.barh",
+"in": "Visualizing_Categorical_Distributions.ipynb"
+},
+{
+"name": "matplotlib.pyplot.figure",
+"kind": "function",
+"count": 12,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.figure",
+"in": "Another_Kind_Of_Character.ipynb"
+},
+{
+"name": ".above",
+"kind": "method",
+"count": 11,
+"status": "missing",
+"library": "",
+"path": ".above",
+"in": "Selecting_Rows.ipynb"
+},
+{
+"name": "numpy.round",
+"kind": "function",
+"count": 11,
+"status": "add",
+"library": "numpy",
+"path": "numpy.round",
+"in": "Visualizing_Numerical_Distributions.ipynb"
+},
+{
+"name": "numpy.char.count",
+"kind": "function",
+"count": 10,
+"status": "missing",
+"library": "numpy",
+"path": "numpy.char.count",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "matplotlib.pyplot.subplot",
+"kind": "function",
+"count": 10,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.subplot",
+"in": "Regression_Model.ipynb"
+},
+{
+"name": ".between",
+"kind": "method",
+"count": 9,
+"status": "add",
+"library": "pandas",
+"path": "pandas.Series.between",
+"in": "Selecting_Rows.ipynb"
+},
+{
+"name": ".pivot",
+"kind": "method",
+"count": 9,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.pivot",
+"in": "Cross-Classifying_by_More_than_One_Variable.ipynb"
+},
+{
+"name": ".plot",
+"kind": "method",
+"count": 8,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.plot",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "numpy.cumsum",
+"kind": "function",
+"count": 8,
+"status": "add",
+"library": "numpy",
+"path": "numpy.cumsum",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "numpy.set_printoptions",
+"kind": "function",
+"count": 8,
+"status": "add",
+"library": "numpy",
+"path": "numpy.set_printoptions",
+"in": "Sorting_Rows.ipynb"
+},
+{
+"name": "numpy.average",
+"kind": "function",
+"count": 8,
+"status": "add",
+"library": "numpy",
+"path": "numpy.average",
+"in": "Applying_a_Function_to_a_Column.ipynb"
+},
+{
+"name": ".relabel",
+"kind": "method",
+"count": 8,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.relabel",
+"in": "Bike_Sharing_in_the_Bay_Area.ipynb"
+},
+{
+"name": "datascience.sample_proportions",
+"kind": "function",
+"count": 8,
+"status": "add",
+"library": "datascience",
+"path": "datascience.sample_proportions",
+"in": "Random_Sampling_in_Python.ipynb"
+},
+{
+"name": ".split",
+"kind": "method",
+"count": 7,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.split",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "numpy.sum",
+"kind": "function",
+"count": 7,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sum",
+"in": "Nearest_Neighbors.ipynb"
+},
+{
+"name": ".sum",
+"kind": "method",
+"count": 6,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sum",
+"in": "Arrays.ipynb"
+},
+{
+"name": ".set_format",
+"kind": "method",
+"count": 6,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.set_format",
+"in": "Example_Population_Trends.ipynb"
+},
+{
+"name": "scipy.stats.norm.cdf",
+"kind": "function",
+"count": 6,
+"status": "missing",
+"library": "scipy",
+"path": "scipy.stats.norm.cdf",
+"in": "SD_and_the_Normal_Curve.ipynb"
+},
+{
+"name": ".below",
+"kind": "method",
+"count": 5,
+"status": "missing",
+"library": "",
+"path": ".below",
+"in": "Example_Population_Trends.ipynb"
+},
+{
+"name": ".bin",
+"kind": "method",
+"count": 5,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.bin",
+"in": "Visualizing_Numerical_Distributions.ipynb"
+},
+{
+"name": ".append",
+"kind": "method",
+"count": 5,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.append",
+"in": "Monty_Hall_Problem.ipynb"
+},
+{
+"name": "numpy.ones",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "numpy",
+"path": "numpy.ones",
+"in": "Deflategate.ipynb"
+},
+{
+"name": "datascience.plot_normal_cdf",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "datascience",
+"path": "datascience.plot_normal_cdf",
+"in": "SD_and_the_Normal_Curve.ipynb"
+},
+{
+"name": "numpy.max",
+"kind": "function",
+"count": 5,
+"status": "add",
+"library": "numpy",
+"path": "numpy.max",
+"in": "Regression_Model.ipynb"
+},
+{
+"name": "warnings.simplefilter",
+"kind": "function",
+"count": 4,
+"status": "python",
+"library": "",
+"path": "warnings.simplefilter",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": ".mean",
+"kind": "method",
+"count": 4,
+"status": "add",
+"library": "numpy",
+"path": "numpy.mean",
+"in": "Arrays.ipynb"
+},
+{
+"name": ".not_equal_to",
+"kind": "method",
+"count": 4,
+"status": "missing",
+"library": "",
+"path": ".not_equal_to",
+"in": "Selecting_Rows.ipynb"
+},
+{
+"name": ".map_table",
+"kind": "method",
+"count": 4,
+"status": "missing",
+"library": "",
+"path": ".map_table",
+"in": "Bike_Sharing_in_the_Bay_Area.ipynb"
+},
+{
+"name": "numpy.median",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "numpy",
+"path": "numpy.median",
+"in": "Empirical_Distribution_of_a_Statistic.ipynb"
+},
+{
+"name": ".move_to_start",
+"kind": "method",
+"count": 4,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.move_to_start",
+"in": "Sampling_and_Empirical_Distributions.ipynb"
+},
+{
+"name": "datascience.minimize",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "datascience",
+"path": "datascience.minimize",
+"in": "Method_of_Least_Squares.ipynb"
+},
+{
+"name": "numpy.min",
+"kind": "function",
+"count": 4,
+"status": "add",
+"library": "numpy",
+"path": "numpy.min",
+"in": "Regression_Model.ipynb"
+},
+{
+"name": "re.sub",
+"kind": "function",
+"count": 3,
+"status": "python",
+"library": "",
+"path": "re.sub",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": ".decode",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".decode",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": ".read",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".read",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "urllib.request.urlopen",
+"kind": "function",
+"count": 3,
+"status": "python",
+"library": "",
+"path": "urllib.request.urlopen",
+"in": "Literary_Characters.ipynb"
+},
+{
+"name": "math.log",
+"kind": "function",
+"count": 3,
+"status": "python",
+"library": "",
+"path": "math.log",
+"in": "Calls.ipynb"
+},
+{
+"name": ".replace",
+"kind": "method",
+"count": 3,
+"status": "add",
+"library": "pandas",
+"path": "pandas.DataFrame.replace",
+"in": "String_Methods.ipynb"
+},
+{
+"name": "numpy.diff",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.diff",
+"in": "Arrays.ipynb"
+},
+{
+"name": ".containing",
+"kind": "method",
+"count": 3,
+"status": "missing",
+"library": "",
+"path": ".containing",
+"in": "Selecting_Rows.ipynb"
+},
+{
+"name": "numpy.abs",
+"kind": "function",
+"count": 3,
+"status": "add",
+"library": "numpy",
+"path": "numpy.abs",
+"in": "Multiple_Categories.ipynb"
+},
+{
+"name": "numpy.prod",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.prod",
+"in": "More_on_Arrays.ipynb"
+},
+{
+"name": ".contained_in",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".contained_in",
+"in": "Example_Sex_Ratios.ipynb"
+},
+{
+"name": ".set_major_locator",
+"kind": "method",
+"count": 2,
+"status": "missing",
+"library": "",
+"path": ".set_major_locator",
+"in": "Visualization.ipynb"
+},
+{
+"name": "matplotlib.ticker.MaxNLocator",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.ticker.MaxNLocator",
+"in": "Visualization.ipynb"
+},
+{
+"name": "matplotlib.pyplot.gca",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.gca",
+"in": "Visualization.ipynb"
+},
+{
+"name": "numpy.sort",
+"kind": "function",
+"count": 2,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sort",
+"in": "Percentiles.ipynb"
+},
+{
+"name": "matplotlib.pyplot.xticks",
+"kind": "function",
+"count": 2,
+"status": "not planned",
+"library": "matplotlib",
+"path": "matplotlib.pyplot.xticks",
+"in": "Variability.ipynb"
+},
+{
+"name": "math.sqrt",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "math.sqrt",
+"in": "Calls.ipynb"
+},
+{
+"name": "operator.add",
+"kind": "function",
+"count": 1,
+"status": "python",
+"library": "",
+"path": "operator.add",
+"in": "Calls.ipynb"
+},
+{
+"name": ".upper",
+"kind": "method",
+"count": 1,
+"status": "python",
+"library": "",
+"path": ".upper",
+"in": "String_Methods.ipynb"
+},
+{
+"name": ".not_below",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".not_below",
+"in": "Selecting_Rows.ipynb"
+},
+{
+"name": ".above_or_equal_to",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".above_or_equal_to",
+"in": "Selecting_Rows.ipynb"
+},
+{
+"name": ".min",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.min",
+"in": "Sampling_from_a_Population.ipynb"
+},
+{
+"name": ".max",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.max",
+"in": "Sampling_from_a_Population.ipynb"
+},
+{
+"name": ".below_or_equal_to",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".below_or_equal_to",
+"in": "Empirical_Distribution_of_a_Statistic.ipynb"
+},
+{
+"name": "IPython.display.Image",
+"kind": "function",
+"count": 1,
+"status": "not planned",
+"library": "IPython",
+"path": "IPython.display.Image",
+"in": "Bootstrap.ipynb"
+},
+{
+"name": "numpy.ndarray.astype",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.ndarray.astype",
+"in": "Bootstrap.ipynb"
+},
+{
+"name": ".with_rows",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.with_rows",
+"in": "Bootstrap.ipynb"
+},
+{
+"name": "numpy.cos",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.cos",
+"in": "Rows_of_Tables.ipynb"
+},
+{
+"name": "numpy.sin",
+"kind": "function",
+"count": 1,
+"status": "add",
+"library": "numpy",
+"path": "numpy.sin",
+"in": "Rows_of_Tables.ipynb"
+},
+{
+"name": ".add_subplot",
+"kind": "method",
+"count": 1,
+"status": "missing",
+"library": "",
+"path": ".add_subplot",
+"in": "Implementing_the_Classifier.ipynb"
+},
+{
+"name": ".with_row",
+"kind": "method",
+"count": 1,
+"status": "add",
+"library": "datascience",
+"path": "datascience.Table.with_row",
+"in": "Multiple_Regression.ipynb"
+}
+]
+}
+}
