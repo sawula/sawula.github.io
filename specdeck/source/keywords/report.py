@@ -16,7 +16,12 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 kw = json.loads((here / 'keywords.json').read_text(encoding='utf-8'))
 inv = json.loads((here / 'inventory.json').read_text(encoding='utf-8'))
-data = json.dumps({'kw': kw, 'inv': inv}, ensure_ascii=False).replace('</', '<\\/')
+books = json.loads((here / 'books.json').read_text(encoding='utf-8'))
+# Data 8's own library (datascience) has its own names; the tool keeps the plain step names. Which step does each call stand for?
+D8_STEP = {'where': 'Filter rows', 'select': 'Select columns', 'drop': 'Select columns', 'with_column': 'Add column',
+           'with_columns': 'Add column', 'group': 'Group by', 'pivot': 'Pivot table', 'join': 'Merge', 'sort': 'Sort by',
+           'read_table': 'Read data', 'show': 'Show a table'}
+data = json.dumps({'kw': kw, 'inv': inv, 'books': books, 'd8': D8_STEP}, ensure_ascii=False).replace('</', '<\\/')
 
 PAGE = r'''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spec Deck keywords</title>
 <style>
@@ -41,6 +46,13 @@ The two marked <b>read by the tool</b> must start with <code>input</code> or <co
 <input type="text" id="q" placeholder="Search pandas, scikit-learn, Altair, Keras: merge, LinearRegression, mark_bar, Dense ..." style="width:70%">
 <select id="lib"><option value="">all libraries</option><option>pandas</option><option>scikit-learn</option><option>altair</option><option>keras</option></select>
 <div class="dim" id="count"></div><div id="results"></div></div>
+<div id="cover"><h2 style="margin-top:1em">Book coverage</h2>
+<p class="dim">Every function the two books call in their code cells. <b>Step</b>: already a step. <b>Same as a step</b>: Data 8's own name for something a plain step does.
+<b>Can add</b>: in the inventory, one click makes it a step. <b>Missing</b>: not in the inventory yet (mostly drawing commands). <b>Not planned</b>: matplotlib and the like (charts are Altair here). <b>Python</b>: plain Python, no step needed.</p>
+<label>Book <select id="bk"><option value="handbook">Python Data Science Handbook</option><option value="data8">Data 8</option></select></label>
+<label style="margin-left:1em">Show <select id="bs"><option value="">everything</option><option value="step">Step</option><option value="same">Same as a step</option><option value="add">Can add</option><option value="missing">Missing</option><option value="not planned">Not planned</option><option value="python">Python</option></select></label>
+<input type="text" id="bq" placeholder="filter by name" style="width:16em;margin-left:1em">
+<div id="bsum" class="dim" style="margin:.5em 0"></div><div id="bres"></div></div>
 <div id="app"></div>
 <script>
 const DATA = __DATA__;
@@ -155,12 +167,30 @@ function addStep(path) {
   let name = it.name.split('.').pop().replace(/_/g, ' '); name = name[0].toUpperCase() + name.slice(1);
   if (state[name]) name += ' (' + it.lib + ')';
   state[name] = {library: path, kind: Object.keys(DATA.kw.kinds)[0], prefill: false, shown: [], custom: true};
-  render();
+  render(); cover();
   const h = document.getElementById('step-' + name); if (h) h.scrollIntoView();
 }
 document.getElementById('q').addEventListener('input', search);
 document.getElementById('lib').addEventListener('change', search);
 search();
+// ----- book coverage -----
+const stepFor = it => { const n = Object.keys(state).find(k => state[k].library === it.path); if (n) return n;
+  return it.library === 'datascience' ? (DATA.d8[it.name.replace(/^.*\./, '')] || '') : ''; };
+const cstatus = it => { const n = Object.keys(state).find(k => state[k].library === it.path);
+  if (n) return 'step'; if (it.library === 'datascience' && DATA.d8[it.name.replace(/^.*\./, '')]) return 'same'; return it.status; };
+function cover() {
+  const bk = document.getElementById('bk').value, want = document.getElementById('bs').value, q = lc(document.getElementById('bq').value).trim();
+  const rows = DATA.books.books[bk].map(it => ({it, st: cstatus(it)}));
+  const tot = {}, dis = {}; rows.forEach(r => { tot[r.st] = (tot[r.st] || 0) + r.it.count; dis[r.st] = (dis[r.st] || 0) + 1; });
+  const ord = ['step', 'same', 'add', 'missing', 'not planned', 'python'];
+  document.getElementById('bsum').textContent = DATA.books.summary[bk].cells + ' code cells. ' + ord.filter(k => dis[k]).map(k => `${k}: ${dis[k]} names, ${tot[k]} calls`).join(' · ');
+  const hits = rows.filter(r => (!want || r.st === want) && (!q || lc(r.it.name + ' ' + r.it.path).includes(q))).sort((a, b) => b.it.count - a.it.count);
+  document.getElementById('bres').innerHTML = `<div class="dim">${hits.length} names` + (hits.length > 60 ? ', showing the first 60' : '') + '.</div><table><tr><th>Function</th><th>Calls</th><th>Status</th><th>Step</th><th>First seen in</th><th></th></tr>' +
+    hits.slice(0, 60).map(({it, st}) => `<tr><td>${esc(it.name)}<div class="lib">${esc(it.path)}</div></td><td>${it.count}</td><td>${st === 'same' ? 'same as a step' : st}</td><td>${esc(stepFor(it))}</td><td class="lib">${esc(it.in)}</td>
+      <td>${st === 'add' && INDEX[it.path] ? `<button data-act="addfn" data-path="${esc(it.path)}">Add as a step</button>` : ''}</td></tr>`).join('') + '</table>';
+}
+['bk', 'bs'].forEach(i => document.getElementById(i).addEventListener('change', cover)); document.getElementById('bq').addEventListener('input', cover);
+cover();
 function result() {
   const ops = {};
   for (const [name, op] of Object.entries(state)) ops[name] = {library: op.library, kind: op.kind, prefill: op.prefill,
