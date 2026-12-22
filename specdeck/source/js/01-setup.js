@@ -42,11 +42,12 @@ const promptsFor = (it) => {
   if (lab(it) !== 'Detail' && SUB[t]) return SUB[t]; // a box named Transform, Fields, ... has its own short list
   let k = lab(it).toLowerCase();
   k = ALIAS[k] || k;
-  const ps = PROMPTS[k];
+  if (k === 'check') return []; // a CHECK box already holds all its lines
+  const ps = PROMPTS[k === 'visualize' ? 'chart' : k]; // a chart's menu is its encodings and chart types
   return ps
     ? ps.some((p) => p[0] === '>')
       ? ps
-      : ps.concat(['Insight:'], k === 'data viz' ? CHART_TYPES.map((t) => 'Chart type=' + t) : [])
+      : ps.concat(['Insight:'], k === 'visualize' ? CHART_TYPES.map((t) => 'Chart type=' + t) : [])
     : [];
 };
 // A prompt like "Chart type=Bar chart" makes a Detail box titled "Chart type" with the text already filled in.

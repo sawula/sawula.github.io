@@ -241,7 +241,7 @@ function openDetMenu(id, btn) {
   const d = deck(),
     f = byId(id);
   if (!f) return;
-  if (isStep(f)) return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), (partsOf(f) || lab(f)).toUpperCase());
+  if (isStep(f) && kindFor(f) !== 'visualize') return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), (partsOf(f) || lab(f)).toUpperCase());
   const left = leftOf(d, f);
   if (!left.length) return;
   const have = haveOf(d, f),
@@ -255,7 +255,7 @@ function openDetMenu(id, btn) {
     (st.length
       ? row(STARTERS[kindFor(f)] ? 'Starter set: ' + st.map((p) => p.replace(/ \(.*|:$/g, '')).join(', ') : 'Add all', st, 'all')
       : '') + (STARTERS[kindFor(f)] && fresh.length > st.length ? row('Add all (' + fresh.length + ')', fresh, 'all') : '');
-  if (kindFor(f) === 'data viz') {
+  if (kindFor(f) === 'visualize') {
     // two separate lists, one at a time: Altair / Vega-Lite encodings, or chart types
     const enc = left.filter((p) => !p.includes('=') && COMMON.some((c) => pName(p).startsWith(c))),
       rare = left.filter((p) => !p.includes('=') && !COMMON.some((c) => pName(p).startsWith(c))),
@@ -263,7 +263,6 @@ function openDetMenu(id, btn) {
     const back = '<button class="blank" type="button" data-view="top">‹ Back</button>';
     const views = {
       top:
-        top +
         (enc.length || rare.length ? '<button type="button" data-view="enc">Altair / Vega-Lite (declarative) ▸</button>' : '') +
         (types.length ? '<button type="button" data-view="types">Chart types ▸</button>' : ''),
       enc:

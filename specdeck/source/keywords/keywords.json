@@ -4,8 +4,9 @@
     "DATA": "#a8cdf4",
     "PREPROCESS": "#9fe0d6",
     "SUMMARIZE": "#fbe08a",
+    "VISUALIZE": "#d3c2f2",
     "MODEL": "#f4b8a0",
-    "CHART": "#b4e29a"
+    "CHECK": "#e3cfae"
   },
   "operations": {
     "Read data": {
@@ -762,6 +763,87 @@
       "parent": "Neural network",
       "prefill": true,
       "keywords": []
+    },
+    "Chart": {
+      "library": "altair.Chart",
+      "kind": "VISUALIZE",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data it uses",
+          "role": "in"
+        },
+        {
+          "shown": "mark",
+          "maps_to": null,
+          "help": "bar, point, line ..."
+        },
+        {
+          "shown": "x (field – type)",
+          "maps_to": null,
+          "help": "what goes across"
+        },
+        {
+          "shown": "y (field – type)",
+          "maps_to": null,
+          "help": "what goes up"
+        },
+        {
+          "shown": "color (field – type)",
+          "maps_to": null,
+          "help": "what the colour shows"
+        },
+        {
+          "shown": "title",
+          "maps_to": null,
+          "help": "the title of the chart"
+        }
+      ]
+    },
+    "Check": {
+      "library": "assert",
+      "kind": "CHECK",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data it uses",
+          "role": "in"
+        },
+        {
+          "shown": "this should be true",
+          "maps_to": null,
+          "help": "a fact the result must satisfy"
+        },
+        {
+          "shown": "rows after each step",
+          "maps_to": null,
+          "help": "how many rows you expect"
+        },
+        {
+          "shown": "tiny test table",
+          "maps_to": null,
+          "help": "a few rows made up by you"
+        },
+        {
+          "shown": "answer I expect from it",
+          "maps_to": null,
+          "help": "what the tiny table should give"
+        },
+        {
+          "shown": "if this happens",
+          "maps_to": null,
+          "help": "something that can go wrong"
+        },
+        {
+          "shown": "then",
+          "maps_to": null,
+          "help": "what the program should do about it"
+        }
+      ]
     }
   }
 }

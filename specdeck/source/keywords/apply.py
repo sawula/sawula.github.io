@@ -48,7 +48,8 @@ old = path.read_text(encoding='utf-8')
 kit = walk(json.loads(old))
 # each kind of step is a box label; its menu ("*") lists that kind's steps, in keywords.json order, then a Check box
 spec = json.loads((here / 'keywords.json').read_text(encoding='utf-8'))
-EMOJI = {'DATA': '🟦', 'PREPROCESS': '🟩', 'SUMMARIZE': '🟨', 'MODEL': '🟧', 'CHART': '🟪'}
+EMOJI = {'DATA': '🟦', 'PREPROCESS': '🟩', 'SUMMARIZE': '🟨', 'VISUALIZE': '🟪', 'MODEL': '🟧', 'CHECK': '🟫'}
+CHECK = '>Check|CHECK=' + '\n'.join(k['shown'] + ': ' for k in ops['Check']['keywords'] if not k.get('role'))
 for kind in spec['kinds']:
     kit['prompts'].pop(kind.lower(), None)
 kit['prompts'].pop('step', None)
@@ -58,10 +59,11 @@ for op in ops.values():
 steps = {n: op for n, op in ops.items() if not op.get('parent')}   # a step with a "parent" is a part of that step (a box inside it), not a step of its own
 used = [k for k in spec['kinds'] if any(op['kind'] == k for op in steps.values())]
 for kind in used:
-    kit['prompts'][kind.lower()] = [name + ':=' + prefill(op) if op['prefill'] and op['keywords'] else name + ':' for name, op in steps.items() if op['kind'] == kind] + ['>Check']
+    kit['prompts'][kind.lower()] = [name + ':=' + prefill(op) if op['prefill'] and op['keywords'] else name + ':' for name, op in steps.items() if op['kind'] == kind] + ([] if kind == 'CHECK' else [CHECK])
 for parent in sorted({op['parent'] for op in ops.values() if op.get('parent')}):
     assert parent in steps, parent + ' has parts but is not a step'
-    kit['prompts'][parent.lower()] = ['>' + name + '|' + op['kind'] + '=' + prefill(op) for name, op in ops.items() if op.get('parent') == parent] + ['>Check']
+    kit['prompts'][parent.lower()] = ['>' + name + '|' + op['kind'] + '=' + prefill(op) for name, op in ops.items() if op.get('parent') == parent] + [CHECK]
+kit['prompts']['function'] = [CHECK if p.startswith('>Check') else p for p in kit['prompts']['function']]
 labels = [l for l in kit['labels'] if l[0] != 'Step' and l[0] not in spec['kinds']]
 kit['labels'] = [[k, spec['kinds'][k], EMOJI[k]] for k in used] + labels
 # which kind a step is, for filling a box's label when a step is picked
