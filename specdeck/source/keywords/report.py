@@ -21,6 +21,8 @@ books = json.loads((here / 'books.json').read_text(encoding='utf-8'))
 D8_STEP = {'where': 'Filter rows', 'select': 'Select columns', 'drop': 'Select columns', 'with_column': 'Add column',
            'with_columns': 'Add column', 'group': 'Group by', 'pivot': 'Pivot table', 'join': 'Merge', 'sort': 'Sort by',
            'read_table': 'Read data', 'show': 'Show a table'}
+for _p in ('equal_to', 'not_equal_to', 'above', 'below', 'above_or_equal_to', 'below_or_equal_to', 'not_below', 'containing', 'contained_in'):
+    D8_STEP[_p] = 'Filter rows'      # the condition inside where(...)
 data = json.dumps({'kw': kw, 'inv': inv, 'books': books, 'd8': D8_STEP}, ensure_ascii=False).replace('</', '<\\/')
 
 PAGE = r'''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spec Deck keywords</title>
