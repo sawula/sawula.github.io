@@ -147,7 +147,7 @@ function addPrompts(fid, names) {
     return fillStep(f, names[0]);
   const have = new Set(d.items.filter((x) => x.parent === f.id).map((x) => x.name.toLowerCase()));
   const ps = (names || STARTERS[kindFor(f)] || promptsFor(f).filter((p) => !isOpt(p, f))).filter(
-    (p) => !have.has(pName(p).toLowerCase()) || (names && names.length === 1 && isRep(p))
+    (p) => !have.has(pName(p).toLowerCase()) || (names && names.length === 1 && (isRep(p) || isPart(p)))
   );
   if (!ps.length) return;
   const n0 = d.items.length;
@@ -213,6 +213,7 @@ function addPrompts(fid, names) {
     setTimeout(() => startBody(first.id), 30);
   } else select({ kind: 'frame', id: f.id });
 }
+const isPart = (p) => pBox(p) && p.includes('|'); // ">Name|KIND=lines": a part of a step (Scale numbers in a Pipeline) may be added again, a fact (Detail) is asked once
 const kindFor = (it) => kindKey(it);
 // A step that has parts (Pipeline) offers them, not the steps of its kind: its menu is KIT.prompts under the step's own name.
 const partsOf = (f) => {
