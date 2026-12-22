@@ -551,6 +551,27 @@ button {
   user-select: none;
   z-index: 3;
 }
+#world .card.stripe {
+  background-color: #f7f6f1;
+}
+#world .card.stripe .in .tg,
+#world .card.stripe .in .nm {
+  background: var(--kc);
+  margin-left: -9px;
+  margin-right: -9px;
+  margin-bottom: 0;
+  padding-left: 38px;
+  padding-right: 9px;
+}
+#world .card.stripe .in .tg {
+  margin-top: -8px;
+  padding-top: 8px;
+  height: auto;
+}
+#world .card.stripe .in .nm {
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+}
 .card .ctg {
   position: absolute;
   left: 10px;

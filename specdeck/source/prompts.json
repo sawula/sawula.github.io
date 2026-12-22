@@ -165,11 +165,11 @@
    "Group by:=input (dataframe): \ngroup: \nselect: \ncalculate: \noutput (dataframe): ",
    "Pivot table:=input (dataframe): \nrows: \ncolumns: \nvalues: \ncalculate: \noutput (dataframe): ",
    "Descriptive statistics:=input (dataframe): \ncalculate: \noutput (dataframe): ",
-   "Show a table:=input (dataframe): \ncolumns to show: \nrows to show: ",
    ">Check|CHECK=this should be true: \nrows after each step: \ntiny test table: \nanswer I expect from it: \nif this happens: \nthen: "
   ],
   "visualize": [
    "Chart:=input (dataframe): \nmark: \nx (field – type): \ny (field – type): \ncolor (field – type): \ntitle: ",
+   "Table:=input (dataframe): \ncolumns to show: \nrows to show: ",
    ">Check|CHECK=this should be true: \nrows after each step: \ntiny test table: \nanswer I expect from it: \nif this happens: \nthen: "
   ],
   "model": [
@@ -382,7 +382,6 @@
   "sort by": "PREPROCESS",
   "merge": "PREPROCESS",
   "descriptive statistics": "SUMMARIZE",
-  "show a table": "SUMMARIZE",
   "split train and test": "PREPROCESS",
   "fit a model": "MODEL",
   "predict": "MODEL",
@@ -392,6 +391,7 @@
   "pipeline": "MODEL",
   "neural network": "MODEL",
   "chart": "VISUALIZE",
+  "table": "VISUALIZE",
   "check": "CHECK"
  }
 }
