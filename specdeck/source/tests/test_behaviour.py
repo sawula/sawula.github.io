@@ -11,11 +11,11 @@ MODES = {'notebook': (True,), 'tab': (False,)}.get(os.environ.get('MODE'), (True
 DECK = """# Test deck
 - Goal: aim @(40,0) 220x130
   compare things
-- Data: source @(0,230) 260x220
+- DATA: source @(0,230) 260x220
   - Source @(20,300) 220x130
     a csv file
-- Process: clean @(320,230) 220x140
-- Data viz: charts @(580,230) 280x410
+- PREPROCESS: clean @(320,230) 220x140
+- VISUALIZE: charts @(580,230) 280x410
   - chart one @(600,300) 220x150
     stacked bar
   - chart two (collapsed) @(600,466) 220x130
@@ -80,7 +80,7 @@ def session(browser, html, embedded):
     step('click selects', lambda: page.mouse.click(*mid('clean')))
     step('right click menu', lambda: menu('clean'))
     step('more', lambda: L('#more').click())
-    step('label', lambda: L('#f-label').select_option('Data'))
+    step('label', lambda: L('#f-label').select_option('DATA'))
     step('step number', lambda: (L('#f-step').fill('2'), L('#f-step').press('Tab')))
     step('copy box for gemini', lambda: L('#code').click())
     trace.append(('clipboard', tidy(frame.evaluate('navigator.clipboard.readText()'))))
