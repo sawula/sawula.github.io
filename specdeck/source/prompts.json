@@ -171,6 +171,7 @@
    "Filter rows:=input (dataframe): \nrule: \noutput (dataframe): ",
    "Sort by:=input (dataframe): \nby: \norder: \noutput (dataframe): ",
    "Merge:=input (dataframe): \nmerge with: \njoin on: \nrows with no match: \noutput (dataframe): ",
+   "Split train and test:=input (dataframe): \ntest_size: \nrandom_state: \noutput (dataframe): \ntest (dataframe): ",
    ">Check"
   ],
   "summarize": [
@@ -181,7 +182,11 @@
    ">Check"
   ],
   "model": [
-   "Model:=input (dataframe): \nfeatures: \ntarget: \nhyperparameters: \nfit: \npredict: \nevaluate: \noutput (model): ",
+   "Fit a model:=input (dataframe): \nmodel: \nfeatures: \ntarget: \noutput (model): ",
+   "Predict:=input (model): \ndata (dataframe): \nprediction: \noutput (dataframe): ",
+   "Evaluate:=input (model): \ndata (dataframe): \ntarget: \nmetric: \noutput (number): ",
+   "Cluster:=input (dataframe): \nfeatures: \nn_clusters: \nrandom_state: \noutput (dataframe): ",
+   "Reduce dimensions:=input (dataframe): \nfeatures: \nn_components: \noutput (dataframe): ",
    ">Check"
   ]
  },
@@ -376,6 +381,11 @@
   "merge": "PREPROCESS",
   "descriptive statistics": "SUMMARIZE",
   "show a table": "SUMMARIZE",
-  "model": "MODEL"
+  "split train and test": "PREPROCESS",
+  "fit a model": "MODEL",
+  "predict": "MODEL",
+  "evaluate": "MODEL",
+  "cluster": "MODEL",
+  "reduce dimensions": "MODEL"
  }
 }
