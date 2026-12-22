@@ -494,6 +494,151 @@
           "role": "out"
         }
       ]
+    },
+    "Pipeline": {
+      "library": "sklearn.pipeline.make_pipeline",
+      "kind": "MODEL",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "the data frame the pipeline learns from (the training rows)",
+          "role": "in"
+        },
+        {
+          "shown": "features",
+          "maps_to": "X",
+          "help": "the columns it predicts from"
+        },
+        {
+          "shown": "target",
+          "maps_to": "y",
+          "help": "the column it predicts"
+        },
+        {
+          "shown": "output (model)",
+          "maps_to": null,
+          "help": "name of the trained pipeline",
+          "role": "out"
+        }
+      ]
+    },
+    "Impute missing values": {
+      "library": "sklearn.impute.SimpleImputer",
+      "kind": "PREPROCESS",
+      "parent": "Pipeline",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "columns",
+          "maps_to": null,
+          "help": "the columns to fill in"
+        },
+        {
+          "shown": "strategy",
+          "maps_to": "strategy",
+          "help": "what to fill with: mean, median, most_frequent"
+        }
+      ]
+    },
+    "Scale numbers": {
+      "library": "sklearn.preprocessing.StandardScaler",
+      "kind": "PREPROCESS",
+      "parent": "Pipeline",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "columns",
+          "maps_to": null,
+          "help": "the columns to scale"
+        },
+        {
+          "shown": "method",
+          "maps_to": null,
+          "help": "StandardScaler (mean 0, spread 1) or MinMaxScaler (0 to 1)"
+        }
+      ]
+    },
+    "Encode categories": {
+      "library": "sklearn.preprocessing.OneHotEncoder",
+      "kind": "PREPROCESS",
+      "parent": "Pipeline",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "columns",
+          "maps_to": null,
+          "help": "the text columns to turn into 0/1 columns"
+        }
+      ]
+    },
+    "Polynomial features": {
+      "library": "sklearn.preprocessing.PolynomialFeatures",
+      "kind": "PREPROCESS",
+      "parent": "Pipeline",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "columns",
+          "maps_to": null,
+          "help": "the columns to build from"
+        },
+        {
+          "shown": "degree",
+          "maps_to": "degree",
+          "help": "the highest power, e.g. 2 or 3"
+        }
+      ]
+    },
+    "Text to counts": {
+      "library": "sklearn.feature_extraction.text.TfidfVectorizer",
+      "kind": "PREPROCESS",
+      "parent": "Pipeline",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "column",
+          "maps_to": null,
+          "help": "the text column"
+        },
+        {
+          "shown": "method",
+          "maps_to": null,
+          "help": "CountVectorizer (word counts) or TfidfVectorizer (weighted counts)"
+        }
+      ]
+    },
+    "Reduce dimensions in pipeline": {
+      "library": "sklearn.decomposition.PCA",
+      "kind": "PREPROCESS",
+      "parent": "Pipeline",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "n_components",
+          "maps_to": "n_components",
+          "help": "how many new columns to keep"
+        }
+      ]
+    },
+    "Model": {
+      "library": "sklearn.linear_model.LinearRegression",
+      "kind": "MODEL",
+      "parent": "Pipeline",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "model",
+          "maps_to": null,
+          "help": "the model, last in the pipeline, e.g. LinearRegression, LogisticRegression, SVC"
+        },
+        {
+          "shown": "settings",
+          "maps_to": null,
+          "help": "its hyperparameters"
+        }
+      ]
     }
   }
 }

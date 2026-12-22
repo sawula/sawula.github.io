@@ -52,15 +52,19 @@ EMOJI = {'DATA': '🟦', 'PREPROCESS': '🟩', 'SUMMARIZE': '🟨', 'MODEL': '�
 for kind in spec['kinds']:
     kit['prompts'].pop(kind.lower(), None)
 kit['prompts'].pop('step', None)
-used = [k for k in spec['kinds'] if any(op['kind'] == k for op in ops.values())]
+steps = {n: op for n, op in ops.items() if not op.get('parent')}   # a step with a "parent" is a part of that step (a box inside it), not a step of its own
+used = [k for k in spec['kinds'] if any(op['kind'] == k for op in steps.values())]
 for kind in used:
-    kit['prompts'][kind.lower()] = [name + ':=' + prefill(op) if op['prefill'] and op['keywords'] else name + ':' for name, op in ops.items() if op['kind'] == kind] + ['>Check']
+    kit['prompts'][kind.lower()] = [name + ':=' + prefill(op) if op['prefill'] and op['keywords'] else name + ':' for name, op in steps.items() if op['kind'] == kind] + ['>Check']
+for parent in sorted({op['parent'] for op in ops.values() if op.get('parent')}):
+    assert parent in steps, parent + ' has parts but is not a step'
+    kit['prompts'][parent.lower()] = ['>' + name + '|' + op['kind'] + '=' + prefill(op) for name, op in ops.items() if op.get('parent') == parent] + ['>Check']
 labels = [l for l in kit['labels'] if l[0] != 'Step' and l[0] not in spec['kinds']]
 kit['labels'] = [[k, spec['kinds'][k], EMOJI[k]] for k in used] + labels
 # which kind a step is, for filling a box's label when a step is picked
 kit.pop('family', None); kit.pop('stepFamily', None)
 kit['kinds'] = spec['kinds']
-kit['stepKind'] = {name.lower(): op['kind'] for name, op in ops.items()}
+kit['stepKind'] = {name.lower(): op['kind'] for name, op in steps.items()}
 assert all(k in spec['kinds'] for k in kit['stepKind'].values()), 'a step has a kind that is not in "kinds"'
 new = json.dumps(kit, indent=1, ensure_ascii=False)
 if '--check' in sys.argv:
