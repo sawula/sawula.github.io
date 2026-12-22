@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Make inventory.json: every public function and class of pandas, scikit-learn, Altair and Keras, with parameter
+"""Make inventory.json: every public function and class of pandas, scikit-learn, Altair, Keras, NumPy, SciPy (stats) and datascience (Data 8's Table), with parameter
 names, defaults and one-line descriptions. The editor searches this to add a step from any function.
 
   python3 keywords/inventory.py
 
-Needs the four libraries installed (Keras needs a backend: KERAS_BACKEND=jax with jax installed is enough).
+Needs the libraries installed (`pip install datascience` for Data 8's) (Keras needs a backend: KERAS_BACKEND=jax with jax installed is enough).
 The result is a snapshot of the installed versions; do not edit it. Edit keywords.json instead.
 """
 import importlib, inspect, json, os, re, warnings
@@ -89,6 +89,8 @@ def collect(label, roots):
                 continue
             if kind == 'both' and not (inspect.isfunction(member) or inspect.isclass(member)):
                 continue
+            if kind == 'callables' and not (callable(member) and not isinstance(member, type(inspect)) and (inspect.isroutine(member) or inspect.isclass(member) or hasattr(member, 'reduce'))):
+                continue
             path = f'{prefix}.{n}'
             if path in seen:
                 continue
@@ -103,7 +105,7 @@ def build():
     import pandas as pd
     from pandas.api.typing import DataFrameGroupBy
     result['pandas'] = {'version': pd.__version__, 'items':
-        collect('pandas', [('pandas', pd, 'functions'), ('pandas.DataFrame', pd.DataFrame, 'methods'),
+        collect('pandas', [('pandas', pd, 'functions'), ('pandas', pd, 'classes'), ('pandas.DataFrame', pd.DataFrame, 'methods'),
                            ('pandas.Series', pd.Series, 'methods'), ('pandas.core.groupby.DataFrameGroupBy', DataFrameGroupBy, 'methods')])}
     import sklearn
     from sklearn.utils import all_estimators
@@ -113,6 +115,10 @@ def build():
     for m in mods:
         mod = importlib.import_module(f'sklearn.{m}')
         items += collect(f'sklearn.{m}', [(f'sklearn.{m}', mod, 'functions')])
+    # the methods every estimator has (fit, predict, ...), shown once under sklearn.estimator
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.decomposition import PCA
+    items += collect('sklearn.estimator', [('sklearn.estimator', LogisticRegression, 'methods'), ('sklearn.estimator', PCA, 'methods')])
     result['scikit-learn'] = {'version': sklearn.__version__, 'items': items}
     import altair as alt
     chart = [('altair.Chart', alt.Chart, 'methods'), ('altair', alt, 'functions')]
@@ -128,6 +134,15 @@ def build():
         mod = getattr(keras, sub, None) or importlib.import_module(f'keras.{sub}')
         ks += collect(f'keras.{sub}', [(f'keras.{sub}', mod, 'both')])
     result['keras'] = {'version': keras.__version__, 'items': ks}
+    import numpy as np
+    items = collect('numpy', [('numpy', np, 'callables'), ('numpy.random', np.random, 'methods'), ('numpy.ndarray', np.ndarray, 'methods')])
+    items += collect('numpy', [('numpy.random.Generator', np.random.Generator, 'methods')])
+    result['numpy'] = {'version': np.__version__, 'items': items}
+    import scipy, scipy.stats
+    result['scipy'] = {'version': scipy.__version__, 'items': collect('scipy.stats', [('scipy.stats', scipy.stats, 'functions')])}
+    import datascience as ds
+    result['datascience'] = {'version': ds.__version__, 'items':
+        collect('datascience', [('datascience.Table', ds.Table, 'methods'), ('datascience', ds, 'both'), ('datascience.are', ds.predicates, 'functions')])}
     return result
 
 if __name__ == '__main__':

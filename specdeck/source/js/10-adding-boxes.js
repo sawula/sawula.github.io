@@ -53,7 +53,9 @@ function stepBody(p, given) {
 // A fresh Step box that is given a step from the menu (Read data, Group by, ...) becomes that step itself. No box inside a box.
 function fillStep(f, p) {
   const d = deck(),
-    b = stepBody(p);
+    from = d.links.filter((l) => l.b === f.id).map((l) => byId(l.a))[0],
+    given = ((/^output(?:[ \t]*\([^)\n]*\))?:[ \t]*(\S+)/im.exec((from && from.text) || '') || [])[1] || '').trim(),
+    b = stepBody(p, given);
   commit(() =>
     growTracked(d, () => {
       f.text = b.text;
@@ -114,6 +116,24 @@ function addNext(fromId, p, beforeId) {
   });
   select({ kind: 'card', id: it.id });
   focusTitle();
+}
+// Click the → handle of a Step: a new, empty Step joins it by an arrow (named after what the first one hands on), and the step menu opens on it.
+function addBlankNext(fromId) {
+  const d = deck(),
+    from = byId(fromId);
+  if (!from) return;
+  const it = newBox('Step');
+  place0(it, { x: from.x + from.w + 70 + it.w / 2, y: from.y + it.h / 2 });
+  commit(() => {
+    d.items.push(it);
+    d.links.push({ a: fromId, b: it.id });
+    settle(d, [it]);
+  });
+  select({ kind: 'card', id: it.id });
+  setTimeout(() => {
+    const el = els.get(it.id);
+    if (el) openStepMenu(el.getBoundingClientRect(), (p) => fillStep(byId(it.id), p));
+  }, 60);
 }
 function addPrompts(fid, names) {
   const d = deck(),

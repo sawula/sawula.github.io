@@ -166,7 +166,7 @@
    ">Check"
   ],
   "step": [
-   "Read data:=source: \none row is a: \ndtypes: \noutput (dataframe): ",
+   "Read data:=source: \none row is a: \noutput (dataframe): \ndtypes: ",
    "Group by:=input (dataframe): \ngroup: \nselect: \ncalculate: \noutput (dataframe): ",
    "Add column:=input (dataframe): \nnew column: \ndtype: \nrule: \noutput (dataframe): ",
    "Pivot table:=input (dataframe): \nrows: \ncolumns: \nvalues: \ncalculate: \noutput (dataframe): ",

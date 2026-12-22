@@ -16,15 +16,15 @@
           "help": "what one row of the data stands for"
         },
         {
-          "shown": "dtypes",
-          "maps_to": "dtype",
-          "help": "the type of each column"
-        },
-        {
           "shown": "output (dataframe)",
           "maps_to": null,
           "help": "name of the data frame the data is loaded into",
           "role": "out"
+        },
+        {
+          "shown": "dtypes",
+          "maps_to": "dtype",
+          "help": "the type of each column"
         }
       ]
     },
