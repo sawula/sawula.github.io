@@ -37,6 +37,117 @@
         }
       ]
     },
+    "Example data": {
+      "library": "sklearn.datasets.make_blobs",
+      "kind": "DATA",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "dataset",
+          "maps_to": null,
+          "help": "a built-in or made-up example, e.g. make_blobs, make_moons, load_iris"
+        },
+        {
+          "shown": "n_samples",
+          "maps_to": "n_samples",
+          "help": "how many rows"
+        },
+        {
+          "shown": "centers",
+          "maps_to": "centers",
+          "help": "for blobs: how many groups, or where their centres are"
+        },
+        {
+          "shown": "cluster_std",
+          "maps_to": "cluster_std",
+          "help": "for blobs: how spread out each group is"
+        },
+        {
+          "shown": "random_state",
+          "maps_to": "random_state",
+          "help": "a number, so the data is the same every time"
+        },
+        {
+          "shown": "columns made",
+          "maps_to": null,
+          "help": "the names of the columns",
+          "value": "x1, x2, true_group"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data frame that is made",
+          "role": "out"
+        }
+      ]
+    },
+    "Make numbers": {
+      "library": "numpy.linspace",
+      "kind": "DATA",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "x from",
+          "maps_to": "start",
+          "help": "the smallest x"
+        },
+        {
+          "shown": "x to",
+          "maps_to": "stop",
+          "help": "the largest x"
+        },
+        {
+          "shown": "how many",
+          "maps_to": "num",
+          "help": "how many points"
+        },
+        {
+          "shown": "y rule",
+          "maps_to": null,
+          "help": "how y is worked out from x"
+        },
+        {
+          "shown": "noise (standard deviation)",
+          "maps_to": null,
+          "help": "how far the points scatter around the rule"
+        },
+        {
+          "shown": "random_state",
+          "maps_to": null,
+          "help": "a number, so the data is the same every time"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data frame with columns x and y",
+          "role": "out"
+        }
+      ]
+    },
+    "Read image": {
+      "library": "skimage.io.imread",
+      "kind": "DATA",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "source",
+          "maps_to": "fname",
+          "help": "a file name or web address of a picture"
+        },
+        {
+          "shown": "columns made",
+          "maps_to": null,
+          "help": "one row per pixel",
+          "value": "row, column, red, green, blue (one row per pixel)"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the data frame of pixels",
+          "role": "out"
+        }
+      ]
+    },
     "Group by": {
       "library": "pandas.DataFrame.groupby",
       "kind": "SUMMARIZE",
@@ -137,10 +248,10 @@
           "help": "how to summarise: count, mean, sum ..."
         },
         {
-         "shown": "margins",
-         "value": "yes",
-         "maps_to": "margins",
-         "help": "yes adds an All row and column of totals"
+          "shown": "margins",
+          "value": "yes",
+          "maps_to": "margins",
+          "help": "yes adds an All row and column of totals"
         },
         {
           "shown": "output (dataframe)",
@@ -412,6 +523,66 @@
           "shown": "output (number)",
           "maps_to": null,
           "help": "name of the score",
+          "role": "out"
+        }
+      ]
+    },
+    "Try values": {
+      "library": "sklearn.model_selection.validation_curve",
+      "kind": "MODEL",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": "X",
+          "help": "the data the models learn from",
+          "role": "in"
+        },
+        {
+          "shown": "model",
+          "maps_to": null,
+          "help": "which kind of model, e.g. KMeans, or PolynomialFeatures then LinearRegression"
+        },
+        {
+          "shown": "features",
+          "maps_to": null,
+          "help": "the columns it uses"
+        },
+        {
+          "shown": "target",
+          "maps_to": "y",
+          "help": "the column it predicts (leave empty for clustering)"
+        },
+        {
+          "shown": "setting",
+          "maps_to": "param_name",
+          "help": "the setting to vary, e.g. n_clusters or degree"
+        },
+        {
+          "shown": "values",
+          "maps_to": "param_range",
+          "help": "the values to try, e.g. 1 to 7"
+        },
+        {
+          "shown": "score",
+          "maps_to": "scoring",
+          "help": "how to judge each one, e.g. inertia or R squared"
+        },
+        {
+          "shown": "folds",
+          "maps_to": "cv",
+          "help": "for cross-validation: how many parts the rows are split into"
+        },
+        {
+          "shown": "columns made",
+          "maps_to": null,
+          "help": "one row per value and set",
+          "value": "value, set (training or validation), score"
+        },
+        {
+          "shown": "output (dataframe)",
+          "maps_to": null,
+          "help": "name of the table of scores",
           "role": "out"
         }
       ]
@@ -805,6 +976,30 @@
           "shown": "rows to show",
           "maps_to": "n",
           "help": "how many rows"
+        }
+      ]
+    },
+    "Picture": {
+      "library": "matplotlib.pyplot.imshow",
+      "kind": "VISUALIZE",
+      "prefill": true,
+      "keywords": [
+        {
+          "shown": "input (dataframe)",
+          "maps_to": null,
+          "help": "pixels: one row each, with row and column",
+          "role": "in"
+        },
+        {
+          "shown": "colour of each pixel",
+          "maps_to": null,
+          "help": "which columns or rule give the colour",
+          "value": "red, green, blue"
+        },
+        {
+          "shown": "title",
+          "maps_to": null,
+          "help": "the title of the picture"
         }
       ]
     },
