@@ -185,6 +185,9 @@ function inspector() {
     '<div class="r">' +
     (isDet ? '' : '<button class="btn" id="inside" title="Add a new box inside this one">+ Inside</button>') +
     (isF || isDet ? '' : '<button class="btn" id="dup">Duplicate</button>') +
+    (!isDet && d.links.some((l) => l.a === it.id)
+      ? '<button class="btn" id="dupfrom" title="Copy this box and everything its arrows lead to">Duplicate from here</button>'
+      : '') +
     '<button class="btn danger" id="del">Delete</button>' +
     (isDet ? '' : '<button class="btn" id="more">More ▾</button>') +
     '</div>' +
@@ -255,6 +258,7 @@ function inspector() {
       };
     }
   }
+  if ($('dupfrom')) $('dupfrom').onclick = () => duplicateFrom(cur().id);
   armDelete(
     $('del'),
     () => {

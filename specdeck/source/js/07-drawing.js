@@ -39,9 +39,10 @@ const dn = (it) => (it.ph ? 'Name this' : it.name); // a placeholder shows short
 const canAdd = (it) => lab(it) !== 'Detail'; // the bottom + adds a new box inside; the questions list lives in the bar's More ▾
 const BOXPLUS =
   '<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><rect x="1" y="1" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v6M6 7h6" stroke="currentColor" stroke-width="1.6"/></svg>';
+const untyped = (d, it) => it.kind === 'card' && !lab(it) && !it.text && !d.items.some((x) => x.parent === it.id); // no type yet
 const foot = (d, it) =>
   '<div class="ffoot">' +
-  (leftOf(d, it).length ? '<button class="fdet star" data-det="1" title="Prompts">*</button>' : '') +
+  (leftOf(d, it).length || untyped(d, it) ? '<button class="fdet star" data-det="1" title="Prompts">*</button>' : '') +
   '<button class="fdet" data-add="1" title="Add a box inside">' +
   BOXPLUS +
   '</button></div>';
@@ -447,6 +448,128 @@ function tagSVG(p, q, names, ra, rb) {
     names.map((n, i) => `<text class="ltxt" x="${x}" y="${y - h / 2 + 18 + i * 17}">${esc(n)}</text>`).join('')
   );
 }
+// Does a line run behind some box other than the two the arrow joins (or the boxes holding them)?
+function blocker(d, m, a, b) {
+  const skip = new Set();
+  [a, b].forEach((end) => {
+    for (let i = end; i; i = m.get(i.parent)) skip.add(i.id);
+  });
+  const hid = hiddenSet(d),
+    rects = d.items.filter((o) => !skip.has(o.id) && !hid.has(o.id) && (o.kind === 'card' || o.collapsed)).map(vr);
+  return (s, t) =>
+    rects.some((r) => {
+      // clip the line s–t to the box, side by side
+      let lo = 0,
+        hi = 1;
+      for (const [at, to, min, max] of [
+        [s.x, t.x - s.x, r.x + 1, r.x + r.w - 1],
+        [s.y, t.y - s.y, r.y + 1, r.y + r.h - 1]
+      ]) {
+        if (!to) {
+          if (at < min || at > max) return false;
+          continue;
+        }
+        const u = (min - at) / to,
+          v = (max - at) / to;
+        lo = Math.max(lo, Math.min(u, v));
+        hi = Math.min(hi, Math.max(u, v));
+      }
+      return lo < hi;
+    });
+}
+// Where a straight arrow starts and ends. Normally it aims centre to centre. If that would run behind another box, and
+// the boxes are one left of the other, it goes from side to side instead, which stays in the space between their columns.
+function route(d, m, a, b) {
+  const ra = vr(a),
+    rb = vr(b),
+    p = edge(ra, { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }),
+    q = edge(rb, { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 });
+  if (rb.x < ra.x + ra.w) return { p, q };
+  const blocked = blocker(d, m, a, b);
+  if (!blocked(p, q)) return { p, q };
+  const s = { x: ra.x + ra.w, y: ra.y + ra.h / 2 },
+    t = { x: rb.x, y: rb.y + rb.h / 2 };
+  return blocked(s, t) ? { p, q } : { p: s, q: t };
+}
+// Two or more arrows leaving one box for boxes to its right share a trunk and turn at right angles. A name they all
+// carry is written once, on the trunk; different names go on their own branches.
+function trunks(d, m) {
+  const out = new Map();
+  if (state.burgers) return out;
+  const from = new Map();
+  d.links.forEach((l) => {
+    if (!m.has(l.a) || !m.has(l.b)) return;
+    const a = proxyOf(m, m.get(l.a)),
+      b = proxyOf(m, m.get(l.b));
+    if (a === b || vr(b).x < vr(a).x + vr(a).w + 40) return;
+    const g = from.get(a.id) || { a, to: [] };
+    g.to.push({ b, key: l.a + '>' + l.b });
+    from.set(a.id, g);
+  });
+  const columns = new Map(); // forks into the same column get their own trunk, a little apart
+  [...from.values()]
+    .sort((u, v) => vr(u.a).y - vr(v.a).y)
+    .forEach(({ a, to }) => {
+      const ra = vr(a),
+        s = { x: ra.x + ra.w, y: ra.y + ra.h / 2 },
+        near = Math.min(...to.map((o) => vr(o.b).x)),
+        same = new Set(to.map((o) => passed(d, m, a, o.b).join())).size === 1,
+        col = Math.round(near / 40),
+        i = columns.get(col) || 0,
+        x = same ? near - 22 - 12 * i : s.x + 14 + 12 * i;
+      if (x < s.x + 8 || x > near - 12) return;
+      const ok = to.filter((o) => {
+        const rb = vr(o.b),
+          y = rb.y + rb.h / 2,
+          blocked = blocker(d, m, a, o.b);
+        return !blocked(s, { x, y: s.y }) && !blocked({ x, y: s.y }, { x, y }) && !blocked({ x, y }, { x: rb.x, y });
+      });
+      if (new Set(ok.map((o) => o.b.id)).size < 2) return;
+      columns.set(col, i + 1);
+      ok.forEach((o, n) => {
+        const rb = vr(o.b),
+          y = rb.y + rb.h / 2;
+        out.set(o.key, {
+          pts: [s, { x, y: s.y }, { x, y }, { x: rb.x, y }],
+          tag: !same ? { x: (x + rb.x) / 2, y } : n ? null : { x: (s.x + x) / 2, y: s.y }
+        });
+      });
+    });
+  return out;
+}
+const tagAt = (x, y, names) => {
+  const { w, h } = tagSize(names);
+  return (
+    `<rect class="ltag" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="9"/>` +
+    names.map((n, i) => `<text class="ltxt" x="${x}" y="${y - h / 2 + 18 + i * 17}">${esc(n)}</text>`).join('')
+  );
+};
+// The blue → sits mid-way down the right side. Where an arrow or a name is already there, it moves along that side.
+function placeHandles() {
+  const m = mapOf(deck()),
+    k = parseFloat(getComputedStyle(cv).getPropertyValue('--ik')) || 1;
+  const segs = [];
+  linksSvg.querySelectorAll('[data-lk]').forEach((l) => {
+    const v = l.tagName === 'line' ? ['x1', 'y1', 'x2', 'y2'].map((a) => +l.getAttribute(a)) : l.getAttribute('points').split(/[ ,]+/).map(Number);
+    for (let i = 0; i + 3 < v.length; i += 2) segs.push(v.slice(i, i + 4));
+  });
+  const names = [...tagsSvg.querySelectorAll('rect.ltag')].map((r) => ['x', 'y', 'width', 'height'].map((a) => +r.getAttribute(a)));
+  const busy = (x, y) =>
+    segs.some(([px, py, qx, qy]) => {
+      const dx = qx - px,
+        dy = qy - py,
+        t = Math.max(0, Math.min(1, ((x - px) * dx + (y - py) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.hypot(px + t * dx - x, py + t * dy - y) < 14 * k;
+    }) || names.some(([nx, ny, w, h]) => x > nx - 9 * k && x < nx + w + 9 * k && y > ny - 9 * k && y < ny + h + 9 * k);
+  els.forEach((el, id) => {
+    const h = el.querySelector(':scope > .h.link'),
+      it = m.get(id);
+    if (!h || !it) return;
+    const r = vr(it);
+    const f = [0.5, 0.75, 0.25, 0.9, 0.1].find((f) => !busy(r.x + r.w + 18 * k, r.y + r.h * f));
+    h.style.top = f && f !== 0.5 ? f * 100 + '%' : '';
+  });
+}
 function renderLinks() {
   const d = deck(),
     m = mapOf(d);
@@ -457,6 +580,8 @@ function renderLinks() {
     '</defs>',
     '<marker id="arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4148"/></marker></defs>'
   );
+  const fork = trunks(d, m);
+  let top = ''; // the selected arrow is drawn last, over any trunk it shares
   d.links.forEach((l) => {
     const a0 = m.get(l.a),
       b0 = m.get(l.b);
@@ -465,11 +590,8 @@ function renderLinks() {
       b = proxyOf(m, b0);
     if (a === b) return;
     const ra = vr(a),
-      rb = vr(b),
-      ca = { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 },
-      cb = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
-    let p = edge(ra, cb),
-      q = edge(rb, ca);
+      rb = vr(b);
+    let { p, q } = route(d, m, a, b);
     const big = (x) => state.burgers && x.kind === 'frame' && !x.collapsed && isStep(x); // an open Step box in burger view: wide buns just outside its edges, where its arrows end
     if (isBurger(a, d) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h - 14 };
     if (isBurger(b, d) && ra.x + ra.w <= rb.x) q = { x: rb.x, y: rb.y + (b.kind === 'frame' ? 39 : 14) };
@@ -479,17 +601,13 @@ function renderLinks() {
     const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
       dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '',
       names = passed(d, m, a, b);
-    if (names.length) tags += tagSVG(p, q, names, ra, rb);
-    h +=
-      '<line x1="' +
-      p.x +
-      '" y1="' +
-      p.y +
-      '" x2="' +
-      q.x +
-      '" y2="' +
-      q.y +
-      '" stroke="' +
+    const t = fork.get(key),
+      at = t ? t.pts.map((o) => o.x + ',' + o.y).join(' ') : '';
+    if (names.length && (!t || t.tag)) tags += t ? tagAt(t.tag.x, t.tag.y, names) : tagSVG(p, q, names, ra, rb);
+    const shape = t ? '<polyline fill="none" points="' + at + '"' : '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y + '"';
+    const drawn =
+      shape +
+      ' stroke="' +
       (sel ? '#2f5fb3' : '#3b4148') +
       '" stroke-width="' +
       (names.length ? 5 : sel ? 3.5 : 2.2) +
@@ -497,22 +615,16 @@ function renderLinks() {
       dash +
       ' marker-end="url(#' +
       (sel ? 'ars' : names.length ? 'arf' : 'ar') +
-      ')"/>' +
-      '<line class="lk" data-lk="' +
-      key +
-      '" x1="' +
-      p.x +
-      '" y1="' +
-      p.y +
-      '" x2="' +
-      q.x +
-      '" y2="' +
-      q.y +
-      '" stroke="transparent" stroke-width="16"/>';
+      ')"/>';
+    if (sel) top += drawn;
+    else h += drawn;
+    h += shape + ' class="lk" data-lk="' + key + '" stroke="transparent" stroke-width="16"/>';
   });
+  h += top;
   tagsSvg.innerHTML = tags;
   h += '<line id="tmp" stroke="#2f5fb3" stroke-width="2.5" stroke-dasharray="6 4" style="display:none"/>';
   linksSvg.innerHTML = h;
+  placeHandles();
 }
 const rectOf = () => cv.getBoundingClientRect();
 function toWorld(e) {
