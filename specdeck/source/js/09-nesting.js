@@ -409,7 +409,7 @@ $('expAll').onclick = () => {
   fit();
 };
 
-// Burgers has no names on its arrows, so boxes side by side can sit closer: each column moves left until it is `gap` clear of whatever is level with it on its left.
+// Burgers are narrow, so boxes side by side can sit closer (roomForNames then widens a gap that a name needs): each column moves left until it is `gap` clear of whatever is level with it on its left.
 function tighten(d, gap = 80) {
   const hid = hiddenSet(d),
     tops = d.items.filter((i) => !i.parent && !hid.has(i.id)),
@@ -488,7 +488,7 @@ $('burg').onclick = () => {
     }
     $('burg').classList.toggle('on', state.burgers);
     cv.classList.toggle('burgers', state.burgers);
-    if (!state.burgers) roomForNames(d); // burger arrows carry no names, so they need no room for them
+    roomForNames(d); // arrows carry their names in burger view too
   });
   inspector();
   fit();
