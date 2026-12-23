@@ -163,12 +163,12 @@ function burgerSize(it) {
 function burgerNames(d, it) {
   const m = mapOf(d),
     ns = d.items.filter((i) => up(m, i.id).some((x) => x.id === it.id)).map(namesIn),
-    made = new Set(ns.flatMap((n) => n.made)),
-    used = new Set(ns.flatMap((n) => n.used)),
-    makes = new Set(ns.flatMap((n) => n.outOnly)); // a step that only changes a data frame does not make it
-  let out = [...made].filter((n) => !used.has(n));
-  if (!out.length) out = [...made].filter((n) => !makes.has(n)); // a step that only changes a data frame hands on the same name
-  return { inn: [...used].filter((n) => !makes.has(n)), out };
+    made = [...new Set(ns.flatMap((n) => n.made))],
+    used = [...new Set(ns.flatMap((n) => n.used))];
+  // A step may change a data frame under the same name (input: x, output: x): that name goes in and comes out.
+  const inn = used.filter((n) => !ns.some((b) => b.made.includes(n) && !b.used.includes(n))), // not first made in here
+    out = made.filter((n) => !ns.some((b) => b.used.includes(n) && !b.made.includes(n))); // not used up in here
+  return { inn, out };
 }
 function burgerHTML(it, d, h) {
   const { inn, out } = burgerNames(d, it),

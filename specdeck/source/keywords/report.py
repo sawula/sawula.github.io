@@ -63,7 +63,7 @@ const INDEX = {}, ITEMS = [];
 for (const [lib, v] of Object.entries(DATA.inv)) for (const i of v.items) { const it = {...i, lib, version: v.version}; INDEX[i.name] = it; ITEMS.push(it); }
 let state = {};
 for (const [name, op] of Object.entries(DATA.kw.operations))
-  state[name] = {library: op.library, kind: op.kind, prefill: op.prefill, shown: op.keywords.map(k => ({...k}))};
+  state[name] = {library: op.library, kind: op.kind, prefill: op.prefill, parent: op.parent, shown: op.keywords.map(k => ({...k}))};
 const genOf = name => { const it = INDEX[state[name].library];
   return {library_version: it ? it.lib + ' ' + it.version : 'not in inventory', parameters: it ? it.params.map(p => ({name: p[0], default: p[1], doc: p[2]})) : []}; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -81,7 +81,7 @@ function problems() {
       if (k.role && ROLES[k.role] !== b) out.push(`${name}: "${k.shown}" is read by the tool, so it must start with ${ROLES[k.role]}`);
       if (!k.role && (b === ROLES.in || b === ROLES.out)) out.push(`${name}: "${k.shown}" is a word the tool reads for arrows, so it cannot be used for something else`);
     });
-    if (op.prefill && !op.shown.length) out.push(`${name}: pre-fill is on but no keyword is shown`);
+    if (op.prefill && !op.shown.length && (DATA.kw.operations[name]?.keywords || []).length) out.push(`${name}: pre-fill is on but no keyword is shown`);   // a step born with no keywords is fine
   }
   return out;
 }
@@ -195,8 +195,8 @@ function cover() {
 cover();
 function result() {
   const ops = {};
-  for (const [name, op] of Object.entries(state)) ops[name] = {library: op.library, kind: op.kind, prefill: op.prefill,
-    keywords: op.shown.map(k => { const o = {shown: k.shown.trim(), maps_to: k.maps_to ?? null, help: k.help}; if (k.role) o.role = k.role; return o; })};
+  for (const [name, op] of Object.entries(state)) ops[name] = {library: op.library, kind: op.kind, ...(op.parent ? {parent: op.parent} : {}), prefill: op.prefill,
+    keywords: op.shown.map(k => { const o = {shown: k.shown.trim(), maps_to: k.maps_to ?? null, help: k.help}; if (k.role) o.role = k.role; if (k.value) o.value = k.value; return o; })};
   return JSON.stringify({_about: DATA.kw._about, kinds: DATA.kw.kinds, operations: ops}, null, 2) + '\n';
 }
 document.getElementById('dl').onclick = () => {
