@@ -273,6 +273,7 @@ cv.addEventListener('dblclick', (e) => {
     return;
   }
   addBox(w);
+  askType(state.sel.id);
 });
 
 // A card grows to fit what is written in it (never shrinks): boxes below it in the same group slide down, parents stretch.

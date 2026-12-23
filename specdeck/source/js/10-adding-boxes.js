@@ -106,6 +106,96 @@ function openStepMenu(rect, pick, kind) {
     pick(list[+b.dataset.i]);
   });
 }
+// ----- threads: a box and everything its arrows lead to -----
+function threadOf(d, id) {
+  const ids = new Set([id]);
+  for (let n = 0; n !== ids.size; ) {
+    n = ids.size;
+    d.links.forEach((l) => ids.has(l.a) && ids.add(l.b));
+  }
+  return ids;
+}
+const overlaps = (p, q, m) => p.x < q.x + q.w + m && p.x + p.w + m > q.x && p.y < q.y + q.h + m && p.y + p.h + m > q.y;
+const shiftDown = (d, o, dy) => [o, ...descendants(d, o)].forEach((c) => (c.y += dy));
+// Where the next step goes: to the right of `from`. If `from` already leads somewhere, the new branch goes under all of
+// those boxes, so arrows leaving the same box do not cross; a box in that spot moves down, with everything below it.
+function placeNext(d, from, it) {
+  const tops = d.items.filter((o) => !o.parent && o !== it),
+    next = d.links.filter((l) => l.a === from.id).map((l) => tops.find((o) => o.id === l.b)).filter(Boolean);
+  it.x = next.length ? Math.min(...next.map((o) => o.x)) : from.x + from.w + 70; // in line with the other branches
+  it.y = from.y;
+  const kin = threadOf(d, from.id);
+  kin.delete(from.id);
+  const branches = tops.filter((o) => kin.has(o.id));
+  if (branches.length) it.y = Math.max(...branches.map((o) => vr(o).y + vr(o).h)) + 40;
+  for (let n = 0; n < 60; n++) {
+    const hit = tops.find((o) => overlaps(it, vr(o), 10));
+    if (!hit) return;
+    const top = vr(hit).y;
+    if (branches.length && top >= it.y - 10) {
+      const dy = it.y + it.h + 40 - top;
+      tops.filter((o) => vr(o).y >= top).forEach((o) => shiftDown(d, o, dy));
+    } else it.y = top + vr(hit).h + 40;
+  }
+}
+// "Duplicate from here": copies the box and everything after it, arrows too, and puts the copy underneath, fed by the
+// same boxes. A name the copied boxes make gets a number, so the two threads do not overwrite each other.
+function duplicateFrom(id) {
+  const d = deck(),
+    ids = threadOf(d, id);
+  [...ids].forEach((i) => byId(i) && descendants(d, byId(i)).forEach((c) => ids.add(c.id)));
+  const set = d.items.filter((o) => ids.has(o.id)),
+    roots = set.filter((o) => !ids.has(o.parent));
+  if (!set.length) return;
+  const x0 = Math.min(...roots.map((o) => vr(o).x)),
+    x1 = Math.max(...roots.map((o) => vr(o).x + vr(o).w)),
+    y0 = Math.min(...roots.map((o) => vr(o).y)),
+    others = d.items.filter((o) => !o.parent && !ids.has(o.id));
+  let below = Math.max(...roots.map((o) => vr(o).y + vr(o).h));
+  for (let n = -1; n !== below; ) {
+    n = below; // a box that reaches into the thread's rows pushes the copy under it
+    others.forEach((o) => {
+      const r = vr(o);
+      if (r.x < x1 && r.x + r.w > x0 && r.y < below && r.y + r.h > y0) below = Math.max(below, r.y + r.h);
+    });
+  }
+  const dy = below + 40 - y0,
+    height = Math.max(...roots.map((o) => vr(o).y + vr(o).h)) - y0;
+  const map = new Map(set.map((o) => [o.id, nid()]));
+  const titles = new Set(d.items.map((o) => o.name));
+  const words = new Set(d.items.flatMap((o) => String(o.text || '').match(/\w+/g) || []));
+  const fresh = (base, taken, gap) => {
+    let n = 2;
+    while (taken.has(base + gap + n)) n++;
+    taken.add(base + gap + n);
+    return base + gap + n;
+  };
+  const renamed = new Map();
+  set.forEach((o) => {
+    const { made, used } = namesIn(o);
+    made.forEach((n) => !used.includes(n) && !renamed.has(n) && renamed.set(n, fresh(n, words, '')));
+  });
+  const LINE = /^([ \t]*(?:input|output|merge with|data|test|from|new dataframe)(?:[ \t]*\([^)\n]*\))?:[ \t]*)([A-Za-z_]\w*)/gim;
+  const copies = set.map((o) => {
+    const c = { ...o, id: map.get(o.id) };
+    delete c.step;
+    if (c.text) c.text = c.text.replace(LINE, (all, head, n) => head + (renamed.get(n) || n));
+    if (!o.parent || !ids.has(o.parent)) c.name = fresh(o.name.replace(/ \d+$/, ''), titles, ' ');
+    else c.parent = map.get(o.parent);
+    c.y += dy;
+    return c;
+  });
+  commit(() =>
+    growTracked(d, () => {
+      others.filter((o) => vr(o).y >= below - 1).forEach((o) => shiftDown(d, o, height + 40));
+      d.items.push(...copies);
+      d.links.filter((l) => ids.has(l.b)).forEach((l) => d.links.push({ a: map.get(l.a) || l.a, b: map.get(l.b) }));
+      growFrames(d);
+    })
+  );
+  select({ kind: 'card', id: map.get(id) });
+  reveal(map.get(id));
+}
 // The next step of a chain: a new Step to the right of `fromId`, joined to it by an arrow and already told what it is given.
 // With `beforeId` it goes between the two: the arrow from `fromId` to `beforeId` becomes two.
 function addNext(fromId, p, beforeId) {
@@ -118,8 +208,10 @@ function addNext(fromId, p, beforeId) {
   it.text = b.text;
   it.h = b.h;
   const before = beforeId && byId(beforeId);
-  if (!before) place0(it, { x: from.x + from.w + 70 + it.w / 2, y: from.y + it.h / 2 });
+  const inBox = from.parent; // inside a box the new step stays beside it, as before
+  if (!before && inBox) place0(it, { x: from.x + from.w + 70 + it.w / 2, y: from.y + it.h / 2 });
   commit(() => {
+    if (!before && !inBox) placeNext(d, from, it);
     if (before) {
       // between two steps: it takes the place of the one after, which and everything to its right slide over to make room
       const top = (o) => (o.parent ? top(byId(o.parent)) : o),
@@ -134,6 +226,7 @@ function addNext(fromId, p, beforeId) {
     settle(d, [it]);
   });
   select({ kind: 'card', id: it.id });
+  reveal(it.id);
   focusTitle();
 }
 // Click the → handle of a Step: a new, empty Step joins it by an arrow (named after what the first one hands on), and the step menu opens on it.
@@ -142,17 +235,36 @@ function addBlankNext(fromId) {
     from = byId(fromId);
   if (!from) return;
   const it = newBox('');
-  place0(it, { x: from.x + from.w + 70 + it.w / 2, y: from.y + it.h / 2 });
+  if (from.parent) place0(it, { x: from.x + from.w + 70 + it.w / 2, y: from.y + it.h / 2 });
   commit(() => {
+    if (!from.parent) placeNext(d, from, it);
     d.items.push(it);
     d.links.push({ a: fromId, b: it.id });
     settle(d, [it]);
   });
   select({ kind: 'card', id: it.id });
+  reveal(it.id);
+  askType(it.id);
+}
+// Ask a new box what it is: the list of kinds, then that kind's steps.
+function askType(id) {
   setTimeout(() => {
-    const el = els.get(it.id);
-    if (el) openStepMenu(el.getBoundingClientRect(), (p) => fillStep(byId(it.id), p));
+    const el = els.get(id);
+    if (el) openStepMenu(el.getBoundingClientRect(), (p) => fillStep(byId(id), p));
   }, 60);
+}
+// Slide the canvas just far enough that a box made out of sight can be seen.
+function reveal(id) {
+  const el = els.get(id);
+  if (!el) return;
+  const r = rectOf(),
+    b = el.getBoundingClientRect();
+  const by = (lo, hi, min, max) => (hi > max ? Math.max(max - hi, min - lo) : lo < min ? min - lo : 0);
+  const dx = by(b.left, b.right, r.left + 20, r.right - 40),
+    dy = by(b.top, b.bottom, r.top + 20, r.bottom - 60);
+  if (!dx && !dy) return;
+  state.v = { k: state.v.k, x: state.v.x + dx, y: state.v.y + dy };
+  applyView();
 }
 function addPrompts(fid, names) {
   const d = deck(),
@@ -241,6 +353,7 @@ function openDetMenu(id, btn) {
   const d = deck(),
     f = byId(id);
   if (!f) return;
+  if (untyped(d, f)) return openStepMenu(btn.getBoundingClientRect(), (p) => fillStep(byId(id), p));
   if (isStep(f) && kindFor(f) !== 'visualize') return openStepMenu(btn.getBoundingClientRect(), (p) => addPrompts(id, [p]), (partsOf(f) || lab(f)).toUpperCase());
   const left = leftOf(d, f);
   if (!left.length) return;
@@ -356,7 +469,11 @@ function buildPalette() {
     else if (it) {
       const r = vr(it);
       addBox({ x: r.x + r.w + 40 + CW / 2, y: r.y + r.h / 2 }, it.label);
+      askType(state.sel.id);
     } // top-level: to the right of it
-    else addBox();
+    else {
+      addBox();
+      askType(state.sel.id);
+    }
   };
 }
