@@ -343,7 +343,9 @@ function edge(r, toward) {
 }
 // ----- names on arrows: what one box hands to the next, read from what is already typed -----
 const OUT_WORD = /^output$/i,
-  IN_WORD = /^input$/i;
+  IN_WORD = /^(input|merge with)$/i;
+// a second data frame: "data (dataframe):" is read and "test (dataframe):" is made (the bracket keeps a Data box or a plain "test:" line out of it)
+const SECOND = { data: 'input', test: 'output' };
 // {made, used}: the names in one box, from "word: name" lines (the name may be on the next line) or a box titled by the word
 function namesIn(it) {
   const made = [],
@@ -360,7 +362,8 @@ function namesIn(it) {
   lines.forEach((line, i) => {
     const m = line.match(/^\s*(?:[•*]\s*)?([A-Za-z_ ]+?)\s*(?:\([^)]*\))?\s*:\s*(.*)$/); // "output (dataframe): name": the parentheses name the type
     const next = lines[i + 1] || '';
-    if (m) put(m[1], m[2] || (next.includes(':') ? '' : next)); // an empty field does not take the next field's word
+    const two = m && /\(\s*dataframe\s*\)\s*:/i.test(line) && SECOND[m[1].toLowerCase()];
+    if (m) put(two || m[1], m[2] || (next.includes(':') ? '' : next)); // an empty field does not take the next field's word
   });
   if (!(lines[0] || '').includes(':')) put((it.name || '').replace(/\s*\([^)]*\)\s*$/, '').trim(), lines[0] || '');
   return { made, used, outOnly };
@@ -467,8 +470,7 @@ function renderLinks() {
       cb = { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 };
     let p = edge(ra, cb),
       q = edge(rb, ca);
-    const big = (x) => state.burgers && x.kind === 'frame' && !x.collapsed && isStep(x); // an open Step box in burger view: wide buns just outside its edges
-    const bg = isBurger(a, d) || isBurger(b, d) || big(a) || big(b); // burger view: the arrow leaves the bottom bun and enters the top bun, and the buns carry the names
+    const big = (x) => state.burgers && x.kind === 'frame' && !x.collapsed && isStep(x); // an open Step box in burger view: wide buns just outside its edges, where its arrows end
     if (isBurger(a, d) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h - 14 };
     if (isBurger(b, d) && ra.x + ra.w <= rb.x) q = { x: rb.x, y: rb.y + (b.kind === 'frame' ? 39 : 14) };
     if (big(a) && rb.x >= ra.x + ra.w) p = { x: ra.x + ra.w, y: ra.y + ra.h + 21 };
@@ -476,7 +478,7 @@ function renderLinks() {
     const key = l.a + '>' + l.b;
     const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
       dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '',
-      names = bg ? [] : passed(d, m, a, b);
+      names = passed(d, m, a, b);
     if (names.length) tags += tagSVG(p, q, names, ra, rb);
     h +=
       '<line x1="' +
