@@ -105,6 +105,48 @@ function renderAll(skipInspector) {
   if (document.activeElement !== $('deckName')) $('deckName').value = deck().name;
   if (document.activeElement !== $('deckFolder')) $('deckFolder').value = deck().folder || '';
 }
+// ---- backup: one text file holding every deck. The page can tell what changed since the last one it made,
+// but not whether that file was saved or still exists, so no deck is ever marked as safe.
+const BACKUP_KEY = KEY + '-backup';
+const deckText = (d) => toText(d, { layout: true });
+function fingerprint(s) {
+  let a = 0xdeadbeef,
+    b = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    a = Math.imul(a ^ c, 2654435761);
+    b = Math.imul(b ^ c, 1597334677);
+  }
+  return (a >>> 0).toString(36) + '.' + (b >>> 0).toString(36) + '.' + s.length;
+}
+function lastBackup() {
+  try {
+    const b = JSON.parse(localStorage.getItem(BACKUP_KEY));
+    if (b && b.at && Array.isArray(b.prints)) return b;
+  } catch {
+    /* not available here: carry on */
+  }
+  return null;
+}
+function backupAll() {
+  const texts = state.lib.map(deckText),
+    now = new Date(),
+    two = (n) => String(n).padStart(2, '0'),
+    name =
+      'spec-deck-backup ' + now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate()) +
+      ' ' + two(now.getHours()) + two(now.getMinutes()) + '.txt';
+  if (!download(name, texts.join('\n\n\n') + '\n', 'text/plain')) {
+    $('backupNote').textContent = 'This page cannot download files. Use the Text tab, Copy all decks, instead.';
+    return;
+  }
+  try {
+    localStorage.setItem(BACKUP_KEY, JSON.stringify({ at: now.getTime(), name, prints: texts.map(fingerprint) }));
+  } catch {
+    /* not available here: carry on */
+  }
+  renderHome();
+}
+$('backupBtn').onclick = backupAll;
 let armDel = -1,
   armT = null;
 function renderHome() {
@@ -125,6 +167,18 @@ function renderHome() {
     ? 'Each circle is a deck. Click one to open its canvas, or start a new deck with the dashed circle.'
     : 'No decks yet. Click “+ New deck” to start, or drop a deck text file or notebook anywhere on the page.';
   p.style.color = '';
+  // inside a notebook the notebook holds the decks, so there is nothing to back up from here
+  $('backup').hidden = IN_NB;
+  const last = IN_NB ? null : lastBackup(),
+    had = new Set(last ? last.prints : []),
+    stale = new Set(IN_NB ? [] : state.lib.filter((d) => !had.has(fingerprint(deckText(d)))));
+  $('backupBtn').disabled = !state.lib.length;
+  $('backupNote').textContent = last
+    ? 'Last backup downloaded ' +
+      new Date(last.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) +
+      ' as “' + last.name + '”. Spec Deck can’t check that the file still exists.'
+    : 'No backup downloaded from this browser yet.';
+  const NOT_IN = '#9a5b00';
   const rOf = (d) => Math.min(112, 66 + 2.5 * d.items.length),
     gap = 22,
     groups = new Map(),
@@ -236,6 +290,8 @@ function renderHome() {
         mk(hit, 'circle', { r, fill: 'transparent' });
         mk(hit, 'text', { 'text-anchor': 'middle', y: -6, 'font-size': 16, 'font-weight': 700, fill: '#1f2328' }, '▸ ' + nm);
         mk(hit, 'text', { 'text-anchor': 'middle', y: 16, 'font-size': 12.5, fill: '#5b636b' }, plural(it.kids.length, 'deck'));
+        const n = it.kids.filter((k) => stale.has(k.d)).length;
+        if (n) mk(hit, 'text', { 'text-anchor': 'middle', y: 36, 'font-size': 11, fill: NOT_IN }, n + ' not in last backup');
       } else {
         mk(hit, 'rect', { x: -90, y: -r + 8, width: 180, height: 28, fill: 'transparent' });
         mk(hit, 'text', { 'text-anchor': 'middle', y: -r + 28, 'font-size': 15, 'font-weight': 700, fill: '#1f2328' }, '▾ ' + nm);
@@ -259,8 +315,8 @@ function renderHome() {
     mk(g, 'circle', {
       class: 'main',
       r,
-      fill: it.add ? 'none' : '#fff',
-      stroke: it.add ? '#9a9784' : '#b9b5a2',
+      fill: it.add ? 'none' : stale.has(it.d) ? '#fff1d6' : '#fff',
+      stroke: it.add ? '#9a9784' : stale.has(it.d) ? '#c98a1b' : '#b9b5a2',
       'stroke-width': 2,
       'stroke-dasharray': it.add ? '7 6' : null
     });
@@ -289,6 +345,13 @@ function renderHome() {
       { 'text-anchor': 'middle', y: y0 + L.length * fs * 1.15 + 18, 'font-size': 12.5, fill: '#5b636b' },
       plural(it.d.items.length, 'box')
     );
+    if (stale.has(it.d))
+      mk(
+        g,
+        'text',
+        { 'text-anchor': 'middle', y: y0 + L.length * fs * 1.15 + 34, 'font-size': 11, fill: NOT_IN },
+        'not in last backup'
+      );
     mk(g, 'title', {}, it.d.name + (it.d.desc ? ' — ' + it.d.desc : ''));
     const armed = armDel === it.i,
       x = mk(g, 'g', {
