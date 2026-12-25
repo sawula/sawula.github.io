@@ -43,6 +43,11 @@
 
   <div id="homeView">
     <p>Each circle is a deck. Click one to open its canvas, or start a new deck with the dashed circle.</p>
+    <div id="backup">
+      <p>Your decks are stored only in this browser. It can erase them, and they are not a file on your computer.</p>
+      <button class="btn" id="backupBtn" title="Download every deck in one text file">Back up all decks</button>
+      <span class="muted" id="backupNote" aria-live="polite"></span>
+    </div>
     <svg id="homeSvg" role="group" aria-label="Decks"></svg>
   </div>
 

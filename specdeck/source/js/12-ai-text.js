@@ -323,21 +323,35 @@ function tmsg(m, bad) {
 }
 function addDecks(list) {
   if (!list.length) throw new Error('Nothing to add.');
+  const decks = list.map(normalizeDeck);
+  if (decks.some((d) => !d.name)) throw new Error('A deck needs a name.');
+  // each deck already here can be matched once, so two loaded decks with the same name are both kept
+  const taken = new Set();
+  const spots = decks.map((d) => {
+    const k = state.lib.findIndex((x, i) => x.name === d.name && !taken.has(i));
+    if (k >= 0) taken.add(k);
+    return k;
+  });
+  // never write over a different version without asking
+  const differ = IN_NB ? [] : decks.filter((d, j) => spots[j] >= 0 && deckText(state.lib[spots[j]]) !== deckText(d));
+  if (differ.length) {
+    const names = differ.slice(0, 12).map((d) => '  • ' + d.name);
+    if (differ.length > 12) names.push('  … and ' + (differ.length - 12) + ' more');
+    const msg =
+      plural(differ.length, 'deck') + ' here would be replaced by a different version from what you are loading:\n\n' +
+      names.join('\n') + '\n\nOK replaces. Cancel loads nothing.';
+    if (!confirm(msg)) throw new Error('Nothing was loaded. Your decks are unchanged.');
+  }
   let first = -1;
-  list.map(normalizeDeck).forEach((d) => {
-    if (!d.name) throw new Error('A deck needs a name.');
-    const k = state.lib.findIndex((x) => x.name === d.name);
-    if (k >= 0) {
-      state.lib[k] = d;
-      if (first < 0) first = k;
-    } else {
-      state.lib.push(d);
-      if (first < 0) first = state.lib.length - 1;
-    }
+  decks.forEach((d, j) => {
+    let k = spots[j];
+    if (k >= 0) state.lib[k] = d;
+    else k = state.lib.push(d) - 1;
+    if (first < 0) first = k;
   });
   save();
   openDeck(first);
-  return list.length;
+  return decks.length;
 }
 function readFile(file) {
   const r = new FileReader();

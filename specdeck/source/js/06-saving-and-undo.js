@@ -11,7 +11,7 @@ function save() {
     localStorage.setItem(KEY, JSON.stringify(state.lib));
     const n = $('savedNote');
     if (n)
-      n.textContent = 'Saved in this browser only · ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      n.textContent = 'Only in this browser, not a file · ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   } catch {
     /* not available here: carry on */
   }
