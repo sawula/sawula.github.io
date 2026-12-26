@@ -54,7 +54,7 @@ button {
 }
 #savedNote {
   flex: 1 1 0;
-  min-width: 40px;
+  min-width: 76px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
