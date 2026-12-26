@@ -274,6 +274,7 @@ function inspector() {
   positionBar();
 }
 document.addEventListener('keydown', (e) => {
+  if ($('ask').open) return; // the replace question is up: keys must not reach the deck behind it
   const tg = e.target.tagName,
     typing = tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || !!e.target.isContentEditable;
   if (e.key === 'Escape' && $('side').classList.contains('open')) {

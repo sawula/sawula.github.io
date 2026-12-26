@@ -321,7 +321,19 @@ function tmsg(m, bad) {
   e.className = 'status' + (bad ? ' err' : '');
   e.textContent = m;
 }
-function addDecks(list) {
+// A question asked inside the page: some frames block the browser's own pop-ups without showing anything.
+function askReplace(msg) {
+  const box = $('ask');
+  if (box.open) return Promise.resolve(false);
+  $('askText').textContent = msg;
+  box.returnValue = '';
+  box.showModal();
+  return new Promise((done) => box.addEventListener('close', () => done(box.returnValue === 'replace'), { once: true }));
+}
+// plain clicks, not a form: a restricted frame blocks form buttons as well as pop-ups
+$('askNo').onclick = () => $('ask').close();
+$('askYes').onclick = () => $('ask').close('replace');
+async function addDecks(list) {
   if (!list.length) throw new Error('Nothing to add.');
   const decks = list.map(normalizeDeck);
   if (decks.some((d) => !d.name)) throw new Error('A deck needs a name.');
@@ -339,8 +351,8 @@ function addDecks(list) {
     if (differ.length > 12) names.push('  … and ' + (differ.length - 12) + ' more');
     const msg =
       plural(differ.length, 'deck') + ' here would be replaced by a different version from what you are loading:\n\n' +
-      names.join('\n') + '\n\nOK replaces. Cancel loads nothing.';
-    if (!confirm(msg)) throw new Error('Nothing was loaded. Your decks are unchanged.');
+      names.join('\n') + '\n\nCancel loads nothing.';
+    if (!(await askReplace(msg))) throw new Error('Nothing was loaded. Your decks are unchanged.');
   }
   let first = -1;
   decks.forEach((d, j) => {
@@ -355,9 +367,9 @@ function addDecks(list) {
 }
 function readFile(file) {
   const r = new FileReader();
-  r.onload = () => {
+  r.onload = async () => {
     try {
-      const n = addDecks(decksFromAny(r.result));
+      const n = await addDecks(decksFromAny(r.result));
       tmsg('Added ' + plural(n, 'deck') + ' from ' + file.name + '.');
     } catch (e) {
       alert0(file.name + ': ' + e.message);
@@ -418,9 +430,9 @@ $('repl').onclick = () => {
     tmsg('Could not apply: ' + e.message, true);
   }
 };
-$('addj').onclick = () => {
+$('addj').onclick = async () => {
   try {
-    addDecks(decksFromAny($('txt').value));
+    await addDecks(decksFromAny($('txt').value));
     tmsg('Added.');
   } catch (e) {
     tmsg('Could not add: ' + e.message, true);
