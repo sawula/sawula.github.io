@@ -24,7 +24,7 @@ function dlDeckNow() {
   const n = $('savedNote');
   if (n)
     n.textContent = ok
-      ? 'Deck downloaded to your Downloads folder.'
+      ? 'Downloaded'
       : 'This page cannot download files. Use the Text tab to copy your deck instead.';
 }
 $('dlDeck2').onclick = dlDeckNow;
@@ -495,6 +495,49 @@ function deckSVG(d0) {
   o.push('</svg>');
   return o.join('\n');
 }
+// ---- save as Mermaid: one way out, for Miro or mermaid.live. Positions are left to Mermaid's own layout. ----
+// Mermaid reads its own #name; codes inside quoted labels; "#" goes first so the codes themselves survive.
+const MM_CODES = [['#', '#35;'], ['&', '#amp;'], ['"', '#quot;'], ['<', '#lt;'], ['>', '#gt;'], ['`', '#96;']];
+const mmText = (s) => MM_CODES.reduce((t, [c, code]) => t.split(c).join(code), s);
+function toMermaid(d) {
+  const ids = new Map(),
+    out = ['%% ' + d.name, 'flowchart LR'];
+  const label = (it) => {
+    const body = (it.text || '').split('\n').map((l) => l.trim()).filter(Boolean),
+      name = (it.name || '').trim();
+    const lines = name && !(name === 'New box' && body.length) ? [name, ...body] : body;
+    return mmText(lines.join('\n') || 'New box').replace(/\n/g, '<br/>');
+  };
+  (function walk(n, ind) {
+    n.children.forEach((c) => {
+      const id = 'n' + (ids.size + 1);
+      ids.set(c.it.id, id);
+      if (!c.children.length) out.push(ind + id + '["' + label(c.it) + '"]');
+      else {
+        out.push(ind + 'subgraph ' + id + ' ["' + label(c.it) + '"]');
+        walk(c, ind + '  ');
+        out.push(ind + 'end');
+      }
+    });
+  })(treeOf(d), '  ');
+  const m = mapOf(d);
+  d.links.forEach((l) => {
+    const a = m.get(l.a),
+      b = m.get(l.b);
+    // Mermaid cannot draw an arrow between a box and a box that holds it
+    if (!a || !b || up(m, a.id).some((x) => x.id === b.id && x.id !== a.id) || up(m, b.id).some((x) => x.id === a.id && x.id !== b.id)) return;
+    const names = passed(d, m, a, b);
+    out.push('  ' + ids.get(a.id) + ' -->' + (names.length ? '|"' + mmText(names.join(', ')) + '"|' : '') + ' ' + ids.get(b.id));
+  });
+  return out.join('\n') + '\n';
+}
+$('mmdBtn').onclick = () => {
+  if (state.ix < 0) return;
+  const ok = download(slug(deck().name) + '.mmd', toMermaid(deck()), 'text/plain');
+  $('menuMsg').textContent = ok
+    ? 'Mermaid file downloaded. Open it, copy everything, and paste it into Miro or mermaid.live.'
+    : 'This page cannot download files.';
+};
 $('dlImg').onclick = () => {
   if (state.ix < 0) return;
   saveImage(null);
