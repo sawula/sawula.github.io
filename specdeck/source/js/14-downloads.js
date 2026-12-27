@@ -120,7 +120,18 @@ function saveImage(rootId) {
   const set = (root ? [root, ...descendants(d, root)] : d.items).filter((i) => !hid.has(i.id)),
     ids = new Set(set.map((i) => i.id));
   if (!set.length) return false;
-  const rs = set.map(vr),
+  // the arrows are worked out first: a name can sit outside the boxes, and the picture has to hold it
+  const shapeOf = exportArrows(d, m),
+    shapes = new Map();
+  d.links.forEach((l) => {
+    const a0 = m.get(l.a),
+      b0 = m.get(l.b);
+    if (!a0 || !b0) return;
+    const a = proxyOf(m, a0),
+      b = proxyOf(m, b0);
+    if (a !== b && ids.has(a.id) && ids.has(b.id)) shapes.set(l, shapeOf(l, a, b));
+  });
+  const rs = set.map(vr).concat([...shapes.values()].filter((s) => s.tag).map(tagRect)),
     pad = 24;
   const x0 = Math.min(...rs.map((r) => r.x)) - pad,
     y0 = Math.min(...rs.map((r) => r.y)) - pad;
@@ -198,6 +209,7 @@ function saveImage(rootId) {
     });
   g.strokeStyle = '#3b4148';
   g.fillStyle = '#3b4148';
+  const labels = []; // drawn after the boxes, so nothing crosses a name
   d.links.forEach((l) => {
     const a0 = m.get(l.a),
       b0 = m.get(l.b);
@@ -205,22 +217,22 @@ function saveImage(rootId) {
     const a = proxyOf(m, a0),
       b = proxyOf(m, b0);
     if (a === b || !ids.has(a.id) || !ids.has(b.id)) return;
-    const ra = vrPlain(a),
-      rb = vrPlain(b),
-      p = edge(ra, { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }),
-      q = edge(rb, { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 });
-    g.lineWidth = 2.2;
+    const { pts, names, tag } = shapes.get(l),
+      p = pts[pts.length - 2],
+      q = pts[pts.length - 1],
+      head = names.length ? 17 : 11;
+    if (tag) labels.push({ names, tag });
+    g.lineWidth = names.length ? 5 : 2.2;
     g.setLineDash(a !== a0 || b !== b0 ? [7, 5] : []);
     g.beginPath();
-    g.moveTo(p.x, p.y);
-    g.lineTo(q.x, q.y);
+    pts.forEach((o, i) => (i ? g.lineTo(o.x, o.y) : g.moveTo(o.x, o.y)));
     g.stroke();
     g.setLineDash([]);
     const ang = Math.atan2(q.y - p.y, q.x - p.x);
     g.beginPath();
     g.moveTo(q.x, q.y);
-    g.lineTo(q.x - 11 * Math.cos(ang - 0.4), q.y - 11 * Math.sin(ang - 0.4));
-    g.lineTo(q.x - 11 * Math.cos(ang + 0.4), q.y - 11 * Math.sin(ang + 0.4));
+    g.lineTo(q.x - head * Math.cos(ang - 0.4), q.y - head * Math.sin(ang - 0.4));
+    g.lineTo(q.x - head * Math.cos(ang + 0.4), q.y - head * Math.sin(ang + 0.4));
     g.closePath();
     g.fill();
   });
@@ -285,6 +297,31 @@ function saveImage(rootId) {
       }
       g.restore();
     });
+  labels.forEach(({ names, tag }) => {
+    const { w, h } = tagSize(names);
+    if (tag.stem) {
+      g.strokeStyle = '#3b4148';
+      g.lineWidth = 1.5;
+      g.setLineDash([3, 3]);
+      g.beginPath();
+      g.moveTo(tag.stem[0], tag.stem[1]);
+      g.lineTo(tag.stem[2], tag.stem[3]);
+      g.stroke();
+      g.setLineDash([]);
+    }
+    rr({ x: tag.x - w / 2, y: tag.y - h / 2, w, h }, 9);
+    g.fillStyle = '#fff';
+    g.fill();
+    g.strokeStyle = '#3b4148';
+    g.lineWidth = 2;
+    g.stroke();
+    g.fillStyle = '#1f2328';
+    g.font = '600 13px ui-monospace, Menlo, Consolas, monospace';
+    g.textAlign = 'center';
+    g.textBaseline = 'alphabetic';
+    names.forEach((t, i) => g.fillText(t, tag.x, tag.y - h / 2 + 18 + i * 17));
+    g.textAlign = 'left';
+  });
   cvs.toBlob((b) => {
     if (b) downloadBlob(slug(d.name) + (root ? '-' + slug(root.name) : '') + '.png', b);
   }, 'image/png');
@@ -302,7 +339,16 @@ function deckSVG(d0) {
     reflow(d, old, true);
     settle(d);
   }
-  const rs = d.items.map(vr),
+  const m = mapOf(d),
+    shapeOf = exportArrows(d, m),
+    shapes = [];
+  d.links.forEach((l) => {
+    const a = m.get(l.a),
+      b = m.get(l.b);
+    if (a && b && a !== b) shapes.push(shapeOf(l, a, b));
+  });
+  const labels = shapes.filter((s) => s.tag);
+  const rs = d.items.map(vrPlain).concat(labels.map(tagRect)),
     pad = 20;
   const x0 = Math.min(...rs.map((r) => r.x)) - pad,
     y0 = Math.min(...rs.map((r) => r.y)) - pad;
@@ -382,7 +428,7 @@ function deckSVG(d0) {
       "'>"
   );
   o.push(
-    "<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#3b4148'/></marker></defs>"
+    "<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#3b4148'/></marker><marker id='ahf' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0,0L10,5L0,10z' fill='#3b4148'/></marker></defs>"
   );
   o.push("<rect x='" + n(x0) + "' y='" + n(y0) + "' width='" + n(W) + "' height='" + n(H) + "' fill='#ffffff'/>");
   d.items
@@ -432,25 +478,12 @@ function deckSVG(d0) {
         });
       }
     });
-  const m = mapOf(d);
-  d.links.forEach((l) => {
-    const a = m.get(l.a),
-      b = m.get(l.b);
-    if (!a || !b || a === b) return;
-    const ra = vrPlain(a),
-      rb = vrPlain(b),
-      p = edge(ra, { x: rb.x + rb.w / 2, y: rb.y + rb.h / 2 }),
-      q = edge(rb, { x: ra.x + ra.w / 2, y: ra.y + ra.h / 2 });
+  shapes.forEach(({ pts, names }) => {
     o.push(
-      "<line x1='" +
-        n(p.x) +
-        "' y1='" +
-        n(p.y) +
-        "' x2='" +
-        n(q.x) +
-        "' y2='" +
-        n(q.y) +
-        "' stroke='#3b4148' stroke-width='2.2' marker-end='url(#ah)'/>"
+      "<polyline points='" +
+        pts.map((pt) => n(pt.x) + ',' + n(pt.y)).join(' ') +
+        "' fill='none' stroke='#3b4148' stroke-width='" +
+        (names.length ? "5' marker-end='url(#ahf)'/>" : "2.2' marker-end='url(#ah)'/>")
     );
   });
   d.items
@@ -492,6 +525,43 @@ function deckSVG(d0) {
         });
       }
     });
+  labels.forEach(({ names, tag }) => {
+    const { w, h } = tagSize(names);
+    if (tag.stem)
+      o.push(
+        "<polyline points='" +
+          n(tag.stem[0]) +
+          ',' +
+          n(tag.stem[1]) +
+          ' ' +
+          n(tag.stem[2]) +
+          ',' +
+          n(tag.stem[3]) +
+          "' stroke='#3b4148' stroke-width='1.5' stroke-dasharray='3 3'/>"
+      );
+    o.push(
+      "<rect x='" +
+        n(tag.x - w / 2) +
+        "' y='" +
+        n(tag.y - h / 2) +
+        "' width='" +
+        n(w) +
+        "' height='" +
+        n(h) +
+        "' rx='9' fill='#ffffff' stroke='#3b4148' stroke-width='2'/>"
+    );
+    names.forEach((t, i) =>
+      o.push(
+        "<text x='" +
+          n(tag.x) +
+          "' y='" +
+          n(tag.y - h / 2 + 18 + i * 17) +
+          "' font-family='monospace' font-size='13' font-weight='600' text-anchor='middle' fill='#1f2328'>" +
+          X(t) +
+          '</text>'
+      )
+    );
+  });
   o.push('</svg>');
   return o.join('\n');
 }

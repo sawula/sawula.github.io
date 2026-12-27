@@ -426,26 +426,28 @@ function roomForNames(d) {
 }
 // The names on an arrow, one per line: on the arrow where there is room, else just clear of the two boxes
 // (the boxes are never moved to make room)
-function tagSVG(p, q, names, ra, rb) {
+function tagSpot(p, q, names, ra, rb) {
   const { w, h } = tagSize(names);
   let x = (p.x + q.x) / 2,
     y = (p.y + q.y) / 2,
-    stem = '';
+    stem = null;
   if (Math.abs(q.x - p.x) < w + 16 && Math.abs(q.y - p.y) < h + 16) {
     if (Math.abs(q.x - p.x) >= Math.abs(q.y - p.y)) {
       const top = Math.min(ra.y, rb.y) - h / 2 - 8;
-      stem = `<line class="lstem" x1="${x}" y1="${y}" x2="${x}" y2="${top}"/>`;
+      stem = [x, y, x, top];
       y = top;
     } else {
       const side = Math.max(ra.x + ra.w, rb.x + rb.w) + w / 2 + 8;
-      stem = `<line class="lstem" x1="${x}" y1="${y}" x2="${side}" y2="${y}"/>`;
+      stem = [x, y, side, y];
       x = side;
     }
   }
+  return { x, y, stem };
+}
+function tagSVG(p, q, names, ra, rb) {
+  const { x, y, stem } = tagSpot(p, q, names, ra, rb);
   return (
-    stem +
-    `<rect class="ltag" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="9"/>` +
-    names.map((n, i) => `<text class="ltxt" x="${x}" y="${y - h / 2 + 18 + i * 17}">${esc(n)}</text>`).join('')
+    (stem ? `<line class="lstem" x1="${stem[0]}" y1="${stem[1]}" x2="${stem[2]}" y2="${stem[3]}"/>` : '') + tagAt(x, y, names)
   );
 }
 // Does a line run behind some box other than the two the arrow joins (or the boxes holding them)?
@@ -537,6 +539,49 @@ function trunks(d, m) {
     });
   return out;
 }
+// One arrow that would slant steeply (more than about 15 degrees) turns at right angles instead, half way across the gap.
+// It stays straight where the turns would run behind a box, or where its name would not fit in the gap.
+function elbow(d, m, a, b, p, q, names) {
+  const ra = vr(a),
+    rb = vr(b),
+    gap = rb.x - ra.x - ra.w;
+  if (state.burgers || gap < 40 || Math.abs(q.y - p.y) <= 0.27 * Math.abs(q.x - p.x)) return null;
+  if (names.length && tagSize(names).w > gap - 16) return null;
+  const s = { x: ra.x + ra.w, y: ra.y + ra.h / 2 },
+    t = { x: rb.x, y: rb.y + rb.h / 2 },
+    x = s.x + gap / 2,
+    blocked = blocker(d, m, a, b);
+  if (blocked(s, { x, y: s.y }) || blocked({ x, y: s.y }, { x, y: t.y }) || blocked({ x, y: t.y }, t)) return null;
+  return { pts: [s, { x, y: s.y }, { x, y: t.y }, t], tag: { x, y: (s.y + t.y) / 2 } };
+}
+// The saved pictures (PNG and notebook diagram) draw the same arrow shapes as the screen. They never show burgers,
+// so the shapes are worked out with burger view off. Returns, for a link a → b, the points its line runs through,
+// the data names it carries and where their label goes (null when another branch of a fork carries it).
+function exportArrows(d, m) {
+  const plain = (fn) => {
+    const was = state.burgers;
+    state.burgers = false;
+    try {
+      return fn();
+    } finally {
+      state.burgers = was;
+    }
+  };
+  const fork = plain(() => trunks(d, m));
+  return (l, a, b) =>
+    plain(() => {
+      const names = passed(d, m, a, b),
+        { p, q } = route(d, m, a, b),
+        t = fork.get(l.a + '>' + l.b) || elbow(d, m, a, b, p, q, names),
+        tag = !names.length ? null : t ? t.tag : tagSpot(p, q, names, vr(a), vr(b));
+      return { pts: t ? t.pts : [p, q], names, tag };
+    });
+}
+// the space one arrow's label takes, so a saved picture is made big enough to hold it
+const tagRect = ({ names, tag }) => {
+  const { w, h } = tagSize(names);
+  return { x: tag.x - w / 2, y: tag.y - h / 2, w, h };
+};
 const tagAt = (x, y, names) => {
   const { w, h } = tagSize(names);
   return (
@@ -601,7 +646,7 @@ function renderLinks() {
     const sel = state.sel && state.sel.kind === 'link' && state.sel.key === key,
       dash = a !== a0 || b !== b0 ? ' stroke-dasharray="7 5"' : '',
       names = passed(d, m, a, b);
-    const t = fork.get(key),
+    const t = fork.get(key) || elbow(d, m, a, b, p, q, names),
       at = t ? t.pts.map((o) => o.x + ',' + o.y).join(' ') : '';
     if (names.length && (!t || t.tag)) tags += t ? tagAt(t.tag.x, t.tag.y, names) : tagSVG(p, q, names, ra, rb);
     const shape = t ? '<polyline fill="none" points="' + at + '"' : '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y + '"';
