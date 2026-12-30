@@ -384,7 +384,7 @@ function passed(d, m, a, b) {
   return [...new Set(made)].filter((n) => wanted.has(n));
 }
 const tagSize = (names) => ({ w: Math.max(...names.map((n) => n.length)) * 7.9 + 18, h: names.length * 17 + 9 });
-// After folding: where the arrow or its names do not fit between two boxes side by side (or one above the other), move the
+// After loading or folding: where the arrow or its names do not fit between two boxes side by side (or one above the other), move the
 // later one along, with everything level with it or beyond it, so order and rows stay as they were.
 function dropRoom(d) {
   d.items.forEach((c) => {
@@ -400,8 +400,10 @@ function roomForNames(d) {
     if (!m.has(l.a) || !m.has(l.b)) return;
     const a = proxyOf(m, m.get(l.a)),
       b = proxyOf(m, m.get(l.b));
-    if (a === b || a.parent !== b.parent || !(a.collapsed || b.collapsed)) return;
+    if (a === b || a.parent !== b.parent) return;
+    const folded = a.collapsed || b.collapsed;
     const names = passed(d, m, a, b);
+    if (!names.length && !folded) return; // open boxes move only for a name
     const size = names.length ? tagSize(names) : { w: 24, h: 24 }; // a bare arrow still needs to be seen
     for (const [pos, len, cross, side] of [
       ['x', 'w', 'y', 'h'],
