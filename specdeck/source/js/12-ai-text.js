@@ -363,6 +363,10 @@ async function addDecks(list) {
   });
   save();
   openDeck(first);
+  roomForNames(deck()); // a loaded deck may have boxes too close for the names on their arrows
+  save();
+  renderCanvas();
+  fit();
   return decks.length;
 }
 function readFile(file) {
