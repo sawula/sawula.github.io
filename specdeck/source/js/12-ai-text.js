@@ -483,3 +483,26 @@ $('cellBtn').onclick = async () => {
     ? 'Copied. In your notebook add a text cell, delete any older "My spec deck" cell, and paste.'
     : 'The browser blocked copying. Use Edit this deck as text instead.';
 };
+
+// A code cell that shows the deck as it is now: a snapshot to leave in the notebook as the deck grows.
+$('picBtn').onclick = async () => {
+  const svg = deckSVG(deck()),
+    msg = $('menuMsg');
+  if (!svg) {
+    msg.textContent = 'This deck has no boxes yet.';
+    return;
+  }
+  // a JSON string is also a Python string, whatever quotes or backslashes the boxes hold
+  const text =
+    '#@title The deck at this point { display-mode: "form" }\n' +
+    'from IPython.display import SVG, display\n' +
+    'display(SVG(data=' +
+    JSON.stringify(svg) +
+    '))\n';
+  try {
+    await navigator.clipboard.writeText(text);
+    msg.textContent = 'Copied. In your notebook add a code cell, paste, and run it.';
+  } catch {
+    msg.textContent = 'The browser blocked copying.';
+  }
+};
